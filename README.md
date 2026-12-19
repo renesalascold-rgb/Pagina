@@ -37,7 +37,7 @@ Todo está en un solo archivo: `index.html`.
 ## Botón «Descargar APK»
 
 La página revisa sola los Releases de cada repo (campo `r`). Si el último Release trae un archivo `.apk`,
-el botón «Descargar APK» aparece sin tocar `index.html`. Hoy publican su APK en Releases `DeportesMovil`, `Music`
+el botón «Descargar APK» aparece sin tocar `index.html`. Hoy publican su APK en Releases `Music`
 y `Ejercicio` (Rep, uno nuevo con cada cambio en `main`); los demás lo dejan como artefacto de Actions, que no se puede enlazar para visitantes.
 
 ### Enlace corto para descargar Rep
