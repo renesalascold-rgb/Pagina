@@ -1,7 +1,7 @@
 /* Sonidos de la página — efectos hechos con ElevenLabs.
    Uso: poner los MP3 en /sonidos/ y antes de </body>:
    <script src="sonidos.js" defer></script>
-   Añade un botón flotante 🔊/🔇 que recuerda la elección. */
+   Añade un botón flotante de bocina que recuerda la elección. */
 (() => {
   const RUTA = 'sonidos/';
   const VOL = { clic: .5, hover: .18, tema: .55, pasar: .45, abrir: .5, cerrar: .45, filtro: .5 };
@@ -11,7 +11,7 @@
   // Qué suena en cada elemento (el primero que coincide gana)
   const REGLAS = [
     ['#tema', 'tema'],
-    ['#vprev, #vnext, #lbp, #lbn', 'pasar'],
+    ['.fx-item, #lbp, #lbn', 'pasar'],
     ['#vcerrar, #lbc', 'cerrar'],
     ['.cov, .pola, .fr, #vfull', 'abrir'],
     ['[aria-pressed], [data-g], .mas', 'filtro'],
@@ -42,6 +42,9 @@
     s.start();
   }
 
+  // Para que la página pida un sonido, por ejemplo al cambiar de proyecto en la vitrina
+  window.sonido = n => tocar(n);
+
   const cual = el => { for (const [sel, n] of REGLAS) if (el.closest(sel)) return n; };
 
   // El navegador solo deja sonar después del primer toque
@@ -67,11 +70,11 @@
   const b = document.createElement('button');
   b.id = 'sonido-btn'; b.type = 'button';
   const pintar = () => {
-    b.textContent = mudo ? '🔇' : '🔊';
+    b.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/>' + (mudo ? '<path d="m16 9.5 5 5m0-5-5 5"/>' : '<path d="M16 9a4.5 4.5 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/>') + '</svg>';
     b.setAttribute('aria-label', mudo ? 'Activar sonidos' : 'Silenciar sonidos');
     b.setAttribute('aria-pressed', String(mudo));
   };
-  b.style.cssText = 'position:fixed;right:14px;bottom:14px;z-index:9999;width:44px;height:44px;border-radius:50%;color:inherit;border:1px solid rgba(255,255,255,.35);background:rgba(128,128,128,.18);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font-size:20px;cursor:pointer';
+  b.style.cssText = 'position:fixed;right:14px;bottom:14px;z-index:9999;width:44px;height:44px;border-radius:50%;color:inherit;border:1px solid rgba(255,255,255,.35);background:rgba(128,128,128,.18);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:grid;place-items:center;cursor:pointer';
   b.onclick = async () => {
     mudo = !mudo; pintar();
     try { localStorage.setItem('sonido', mudo ? 'off' : 'on'); } catch (e) {}

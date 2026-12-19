@@ -9,6 +9,11 @@ Todo está en un solo archivo: `index.html`.
 - El color lo ponen los proyectos: la luz de fondo toma el color (`c`) y los tonos de la captura del proyecto
   que se está viendo. En la portada manda la vitrina; al bajar, la tarjeta que queda al centro de la pantalla.
 - Las fotos salen en blanco y negro y toman color al pasar por el centro de la tira.
+- Estilo editorial: el nombre a todo lo ancho en la portada, secciones numeradas con una línea arriba y esquinas menos redondas.
+- Justo después de la portada está la **vitrina**: scroll a pantalla completa donde cada pantalla es un proyecto con su captura de fondo,
+  su nombre al centro y la lista de proyectos a los lados (tocar un nombre te lleva a ese). Salen solos los proyectos con captura (`i`)
+  que no están «En diseño». Es la versión en JavaScript normal del componente de React FullScreenScrollFX y usa GSAP,
+  guardado en `vendor/gsap/` (sin internet ni compilar nada).
 - La letra es Bricolage Grotesque y va dentro del repo, en `fuentes/` (licencia libre SIL OFL).
 
 ## Agregar un juego o una app
