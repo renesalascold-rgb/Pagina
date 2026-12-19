@@ -11,9 +11,15 @@ Todo está en un solo archivo: `index.html`.
 - Las fotos salen en blanco y negro y toman color al pasar por el centro de la tira.
 - Estilo editorial: el nombre a todo lo ancho en la portada, secciones numeradas con una línea arriba y esquinas menos redondas.
 - Justo después de la portada está la **vitrina**: scroll a pantalla completa donde cada pantalla es un proyecto con su captura de fondo,
-  su nombre al centro y la lista de proyectos a los lados (tocar un nombre te lleva a ese). Salen solos los proyectos con captura (`i`)
-  que no están «En diseño». Es la versión en JavaScript normal del componente de React FullScreenScrollFX y usa GSAP,
+  su nombre al centro y la lista de proyectos a los lados (tocar un nombre te lleva a ese). Solo salen tus favoritos: los que tienen
+  `v:1` y captura (`i`). Para sumar o quitar uno, pon o borra `v:1` en su renglón. Es la versión en JavaScript normal del componente de React FullScreenScrollFX y usa GSAP,
   guardado en `vendor/gsap/` (sin internet ni compilar nada).
+- Movimiento: telón de entrada (una vez por visita), números que cuentan en la portada, una cinta de palabras gigantes que se mueve
+  con el scroll, títulos que entran letra por letra, tarjetas que se inclinan hacia el cursor, un ecualizador en Sopren y una barra
+  de avance arriba. Todo se apaga solo si el sistema pide «reducir movimiento».
+- En celular: las secciones están en una barra abajo, al alcance del pulgar; la vitrina cambia su lista por una fila de botones;
+  y hay un «modo ligero» (menos desenfoque, fondo sin animar) para que corra bien en teléfonos sencillos.
+- El botón de sonido vive en el menú de arriba, junto al de tema.
 - La letra es Bricolage Grotesque y va dentro del repo, en `fuentes/` (licencia libre SIL OFL).
 
 ## Agregar un juego o una app

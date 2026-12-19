@@ -1,7 +1,7 @@
 /* Sonidos de la página — efectos hechos con ElevenLabs.
    Uso: poner los MP3 en /sonidos/ y antes de </body>:
    <script src="sonidos.js" defer></script>
-   Añade un botón flotante de bocina que recuerda la elección. */
+   Añade un botón de bocina en el menú que recuerda la elección. */
 (() => {
   const RUTA = 'sonidos/';
   const VOL = { clic: .5, hover: .18, tema: .55, pasar: .45, abrir: .5, cerrar: .45, filtro: .5 };
@@ -74,14 +74,18 @@
     b.setAttribute('aria-label', mudo ? 'Activar sonidos' : 'Silenciar sonidos');
     b.setAttribute('aria-pressed', String(mudo));
   };
-  b.style.cssText = 'position:fixed;right:14px;bottom:14px;z-index:9999;width:44px;height:44px;border-radius:50%;color:inherit;border:1px solid rgba(255,255,255,.35);background:rgba(128,128,128,.18);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:grid;place-items:center;cursor:pointer';
+  const FLOTA = 'position:fixed;right:14px;bottom:14px;z-index:9999;width:44px;height:44px;border-radius:50%;color:inherit;border:1px solid rgba(255,255,255,.35);background:rgba(128,128,128,.18);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:grid;place-items:center;cursor:pointer';
   b.onclick = async () => {
     mudo = !mudo; pintar();
     try { localStorage.setItem('sonido', mudo ? 'off' : 'on'); } catch (e) {}
     await cargar(); tocar('clic');
   };
   pintar();
-  document.readyState === 'loading'
-    ? addEventListener('DOMContentLoaded', () => document.body.appendChild(b))
-    : document.body.appendChild(b);
+  // Va dentro del menú de arriba, junto al botón de tema; si no hay menú, queda flotando
+  const poner = () => {
+    const tema = document.querySelector('.nav #tema');
+    if (tema) { b.className = 'btn ic tema'; tema.before(b); }
+    else { b.style.cssText = FLOTA; document.body.appendChild(b); }
+  };
+  document.readyState === 'loading' ? addEventListener('DOMContentLoaded', poner) : poner();
 })();
