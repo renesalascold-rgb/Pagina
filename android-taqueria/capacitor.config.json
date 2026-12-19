@@ -1,0 +1,6 @@
+{
+  "appId": "io.github.renesalascold.taqueria",
+  "appName": "La taquería",
+  "webDir": "www",
+  "android": { "backgroundColor": "#1b1020" }
+}

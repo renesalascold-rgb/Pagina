@@ -1,0 +1,71 @@
+# Arma el APK de La taquería con Capacitor cada vez que cambia el juego
+# y lo publica en el Release «taqueria» de este repo (enlace fijo para la página).
+name: APK de La taquería
+
+on:
+  push:
+    branches: [main, 'taqueria-*']
+    paths:
+      - 'juegos/taqueria/**'
+      - 'android-taqueria/**'
+      - '.github/workflows/taqueria-apk.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: taqueria-apk
+  cancel-in-progress: true
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Preparar proyecto de Capacitor
+        working-directory: android-taqueria
+        run: |
+          rm -rf www && cp -r ../juegos/taqueria www
+          rm -f www/sw.js
+          npm install --no-audit --no-fund
+          npx cap add android
+          npx --yes @capacitor/assets@3 generate --android
+          cp MainActivity.java android/app/src/main/java/io/github/renesalascold/taqueria/MainActivity.java
+          # solo horizontal
+          sed -i 's|android:name=".MainActivity"|android:name=".MainActivity"\n            android:screenOrientation="sensorLandscape"|' android/app/src/main/AndroidManifest.xml
+          # versión: un número nuevo en cada compilación para que el APK se pueda actualizar encima
+          sed -i "s/versionCode 1$/versionCode ${{ github.run_number }}/; s/versionName \"1.0\"/versionName \"1.${{ github.run_number }}\"/" android/app/build.gradle
+          npx cap sync android
+
+      - name: Compilar APK
+        working-directory: android-taqueria/android
+        run: |
+          # misma firma siempre, para que el teléfono acepte las actualizaciones
+          mkdir -p ~/.android && cp ../debug.keystore ~/.android/debug.keystore
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+          cp app/build/outputs/apk/debug/app-debug.apk ../../LaTaqueria.apk
+
+      - name: Publicar en el Release «taqueria»
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete taqueria --yes --cleanup-tag || true
+          gh release create taqueria LaTaqueria.apk --title "La taquería (Android)" --latest=false \
+            --notes "APK de La taquería, compilado desde \`juegos/taqueria/\` (commit ${GITHUB_SHA::7}). Descárgalo en el celular y ábrelo para instalarlo."
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: LaTaqueria-apk
+          path: LaTaqueria.apk
