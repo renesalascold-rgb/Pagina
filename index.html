@@ -173,8 +173,6 @@ button.cov{cursor:pointer}
 .filt button{min-height:46px;padding:0 17px;border-radius:999px;border:1px solid var(--line);background:var(--glass);color:var(--ink);font:500 15px/1 var(--f);cursor:pointer;transition:background .2s,color .2s}
 .filt button:hover{background:var(--line)}
 .filt button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
-.lab{margin-top:clamp(28px,4vw,44px);font-size:15.5px;color:var(--mute);line-height:2}
-.lab a{margin-right:14px;font-weight:600;color:var(--ink);text-underline-offset:4px;white-space:nowrap}
 
 /* ===== Paneles ===== */
 .panel{padding:clamp(20px,3.6vw,44px);border-radius:36px}
@@ -217,8 +215,11 @@ button.cov{cursor:pointer}
 .reach span{color:var(--mute);font-size:15.5px}
 .reach strong{font-size:clamp(20px,2.6vw,30px);font-weight:700;font-stretch:80%;letter-spacing:-.02em;transition:translate .3s var(--ease)}
 .reach a:hover strong{translate:-8px 0}
-.kofi{margin-top:22px;max-width:52ch;color:var(--mute)}
-.kofi a{color:var(--ink);font-weight:600;text-underline-offset:4px}
+.kofi{margin-top:22px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 24px;padding:clamp(18px,2.6vw,28px) clamp(20px,3.6vw,44px);border-radius:36px}
+.kofi p{margin:0;max-width:46ch;color:var(--mute)}
+.nav .kofi-b{flex:none;min-height:42px;padding:0 16px;gap:7px;background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.nav .kofi-b:hover{background:var(--glass);color:var(--ink)}
+@media(max-width:560px){.nav .kofi-b{width:42px;padding:0}.nav .kofi-b span{display:none}}
 footer{padding:clamp(64px,9vw,120px) var(--pad) 32px;font-size:14px;color:var(--mute)}
 
 /* ===== Ventanas: para jugar o usar un proyecto, y para ver fotos ===== */
@@ -254,7 +255,7 @@ dialog[open]::backdrop{animation:velo .45s ease}
 <body>
 <div class="amb" aria-hidden="true"><i class="on"></i><i></i></div>
 
-<nav class="nav glass frost" aria-label="Secciones"><a class="logo" href="#top">René Salas</a><div class="links" id="links"><a href="#juegos">Juegos</a><a href="#apps">Apps</a><a href="#sopren">Música</a><a href="#foto">Foto</a><a href="#contacto">Contacto</a></div><button type="button" class="btn ic tema" id="tema" aria-label="Cambiar a tema claro"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg></button></nav>
+<nav class="nav glass frost" aria-label="Secciones"><a class="logo" href="#top">René Salas</a><div class="links" id="links"><a href="#juegos">Juegos</a><a href="#apps">Apps</a><a href="#sopren">Música</a><a href="#foto">Foto</a><a href="#contacto">Contacto</a></div><a class="btn kofi-b" href="https://ko-fi.com/srcoldplaysp" aria-label="Apóyame en Ko-fi"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h12v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3.5c0 1.2 1 1.2 1 2.5M12 3.5c0 1.2 1 1.2 1 2.5"/><path d="M10 11.4c-.8-.9-2.4-.3-2.4.9 0 1.3 2.4 2.7 2.4 2.7s2.4-1.4 2.4-2.7c0-1.2-1.6-1.8-2.4-.9z" fill="#ff5e5b" stroke="none"/></svg><span>Ko-fi</span></a><button type="button" class="btn ic tema" id="tema" aria-label="Cambiar a tema claro"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg></button></nav>
 
 <header class="hero" id="top">
  <div class="wrap hgrid">
@@ -289,7 +290,6 @@ dialog[open]::backdrop{animation:velo .45s ease}
    <div class="filt" id="filt" role="group" aria-label="Filtrar apps por tema"><button type="button" aria-pressed="true" data-f="">Todas</button><button type="button" aria-pressed="false" data-f="estudio">Estudio</button><button type="button" aria-pressed="false" data-f="musica">Música</button><button type="button" aria-pressed="false" data-f="vida">Día a día</button><button type="button" aria-pressed="false" data-f="taller">Taller</button><button type="button" aria-pressed="false" data-f="foto">Foto</button></div>
   </div>
   <div class="grid g3" id="la"></div>
-  <p class="lab">Más experimentos en GitHub: <span id="lab"></span><a href="https://github.com/renesalascold-rgb">Ver todo mi perfil</a></p>
  </div>
 </section>
 
@@ -329,12 +329,11 @@ dialog[open]::backdrop{animation:velo .45s ease}
   <div class="sh"><h2>Contacto</h2><p>Para contrataciones, sesiones de fotos o cualquier cosa sobre mis apps y juegos, escríbeme.</p></div>
   <ul class="reach glass rv" style="border-radius:36px">
    <li><a href="https://wa.me/525658105056"><span>WhatsApp y llamadas</span><strong>56 5810 5056</strong></a></li>
-   <li><a href="https://github.com/renesalascold-rgb"><span>GitHub</span><strong>renesalascold-rgb</strong></a></li>
    <li><a href="https://www.instagram.com/sopren_m/"><span>Instagram de música</span><strong>@Sopren_M</strong></a></li>
    <li><a href="https://www.instagram.com/rene.iso/"><span>Instagram de foto</span><strong>@rene.iso</strong></a></li>
    <li><a href="https://www.tiktok.com/@sopren.0"><span>TikTok</span><strong>@Sopren.0</strong></a></li>
   </ul>
-  <p class="kofi">Si alguno de mis juegos o apps te sirve, puedes <a href="https://ko-fi.com/srcoldplaysp">invitarme un café en Ko-fi</a> para que siga creando.</p>
+  <div class="kofi glass rv"><p>Si alguno de mis juegos o apps te sirve, puedes invitarme un café para que siga creando.</p><a class="btn k" href="https://ko-fi.com/srcoldplaysp"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h12v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3.5c0 1.2 1 1.2 1 2.5M12 3.5c0 1.2 1 1.2 1 2.5"/><path d="M10 11.4c-.8-.9-2.4-.3-2.4.9 0 1.3 2.4 2.7 2.4 2.7s2.4-1.4 2.4-2.7c0-1.2-1.6-1.8-2.4-.9z" fill="#ff5e5b" stroke="none"/></svg>Invítame un café en Ko-fi</a></div>
  </div>
 </section>
 </main>
@@ -381,7 +380,6 @@ const APPS=[
  {n:'HerreroApp',c:'#455a64',k:'taller',p:'Android',d:'Diseña tus propios muebles y estructuras de herrería minimalistas, con planos y cortes.',r:'HerreroApp',i:'img/herreroapp.webp'},
  {n:'FotoShow',c:'#00a6c8',k:'foto',p:'Android',d:'Presenta tus fotos solas en el celular y ponles globos de cómic editables.',r:'FotoShow',i:'img/fotoshow.webp'}
 ];
-const LAB=['BarcoQuest','Barco','CuestionarioGame','Quesqui','Kahho'];
 
 /* Tus fotos. FOTOS sale en la tira de «Fotografía»: un cuadro por álbum.
    t = título, k = tema (retratos, halloween, muertos, box, lugares, arte), l = lugar (opcional), d = fecha,
@@ -491,7 +489,6 @@ const luzPon=x=>{if(luzDe===x)return;luzDe=x;const sig=capas[capa^=1];
 const acts=(x,j)=>{let h='';
  if(x.w)h+=`<button type="button" class="btn k" data-w="${esc(x.w)}" data-n="${esc(x.n)}">${j?'Jugar aquí':'Usar aquí'}</button>`;
  if(x.a)h+=`<a class="btn${x.w?'':' k'}" href="${esc(x.a)}">Descargar APK</a>`;
- if(x.r)h+=`<a class="tx" href="${GH+encodeURIComponent(x.r)}">Ver código</a>`;
  return h?`<div class="acts">${h}</div>`:'<p class="soon">Próximamente</p>'};
 const cov=(x,j)=>{
  const dentro=(x.i?`<img src="${esc(x.i)}" alt="${x.w?'':'Captura de '+esc(x.n)}" loading="lazy" decoding="async">`:`<span class="word" aria-hidden="true">${esc(x.n.split(' ')[0])}</span>`)+(x.w?`<span class="here glass frost">${j?'Se juega aquí':'Se usa aquí'}</span>`:'');
@@ -503,7 +500,6 @@ $('lj-play').innerHTML=jugables.map(card(1)).join('');
 $('lj-idea').innerHTML=ideas.map(x=>`<li${x.i?' class="con"':''}>${x.i?`<img src="${esc(x.i)}" alt="" loading="lazy" decoding="async">`:''}<strong>${esc(x.n)}</strong><p>${esc(x.d)}</p><span>${esc(x.p)}</span></li>`).join('');
 $('lj-idea').hidden=$('lj-sub').hidden=!ideas.length;
 $('la').innerHTML=APPS.map(card(0)).join('');
-$('lab').innerHTML=LAB.map(n=>`<a href="${GH+encodeURIComponent(n)}">${esc(n)}</a>`).join(' ')+' ';
 /* Capturas: las verticales (de celular) se acomodan distinto que las horizontales */
 const mide=(img,x)=>{const ok=()=>{img.classList.toggle('tall',img.naturalHeight>img.naturalWidth);muestra(x,img)};img.complete&&img.naturalWidth?ok():img.addEventListener('load',ok,{once:true})};
 document.querySelectorAll('.card').forEach(c=>{const x=TODO[c.dataset.p][0],img=c.querySelector('.cov img');if(img)mide(img,x)});
@@ -533,7 +529,7 @@ const vshow=i=>{si=(i+SHOW.length)%SHOW.length;const [x,j]=SHOW[si],img=vimgs[vc
  const listo=()=>{if(SHOW[si][0]!==x)return;img.classList.toggle('tall',img.naturalHeight>img.naturalWidth);void img.offsetWidth;img.classList.add('on');old.classList.remove('on');muestra(x,img)};
  img.complete&&img.naturalWidth?listo():(img.onload=listo);
  $('vn').textContent=x.n;$('vk').textContent=(j?'Juego':'App')+'. '+x.p;
- $('vgo').innerHTML=x.w?`<button type="button" class="btn k" data-w="${esc(x.w)}" data-n="${esc(x.n)}">${j?'Jugar aquí':'Usar aquí'}</button>`:x.a?`<a class="btn k" href="${esc(x.a)}">Descargar APK</a>`:x.r?`<a class="btn k" href="${GH+encodeURIComponent(x.r)}">Ver código</a>`:'';
+ $('vgo').innerHTML=x.w?`<button type="button" class="btn k" data-w="${esc(x.w)}" data-n="${esc(x.n)}">${j?'Jugar aquí':'Usar aquí'}</button>`:x.a?`<a class="btn k" href="${esc(x.a)}">Descargar APK</a>`:'';
  if(enPortada)luzPon(x);vrun(true)};
 function vrun(reinicia){clearTimeout(vt);const va=!calm&&enPortada&&!quieto&&!vis.open&&!document.hidden&&SHOW.length>1;
  if(reinicia){vit.classList.remove('run');void vit.offsetWidth}

@@ -15,7 +15,7 @@ Todo está en un solo archivo: `index.html`.
 
 1. Abre `index.html` y busca `EDITA AQUÍ`.
 2. Copia un renglón de `JUEGOS` o de `APPS` y cambia los datos.
-3. En `r` pon el nombre del repo de GitHub, o `null` si todavía no tiene.
+3. En `r` pon el nombre del repo de GitHub, o `null` si todavía no tiene. La página ya no muestra enlaces a GitHub: `r` solo sirve para buscar el APK en sus Releases.
 4. Si corre en el navegador, pon en `w` su carpeta (por ejemplo `apps/memo/`): sale el botón para abrirlo en una ventana.
 5. Si tiene APK, pon en `a` el enlace de descarga: sale el botón «Descargar APK».
 6. Si tienes una captura, guárdala en `img/` y pon su ruta en `i` (por ejemplo `img/memo.webp`): las horizontales se muestran completas
@@ -76,3 +76,7 @@ En la página se abre como las demás, con el botón «Usar aquí» de su tarjet
 Cuando uno cambie, vuelve a copiar su carpeta. Para Linaje: en Godot, Proyecto > Exportar > Web, y de lo exportado
 copia `index.pck` como `juegos/linaje/linaje.pck` (y actualiza su tamaño en `fileSizes` dentro de `juegos/linaje/index.html`).
 Si cambias de versión de Godot, también hay que cambiar `juegos/motor/`.
+
+## Ko-fi
+
+El botón de la barra de arriba y el de Contacto llevan a https://ko-fi.com/srcoldplaysp.
