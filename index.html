@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>René Salas</title>
+<meta name="claude:search" content="Página de trabajo de René Salas. Diseño minimalista en blanco y negro con paneles de cristal esmerilado; el color sale de las capturas de sus videojuegos y apps. Tiene una vitrina con sus proyectos, tarjetas para jugarlos o usarlos en el navegador y descargar su APK, su música como Sopren, su fotografía y sus datos de contacto.">
+<meta name="description" content="René Salas (Sopren): apps y videojuegos hechos con IA, música en vivo y fotografía en la Ciudad de México.">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#000000" id="tc">
+<script>document.documentElement.classList.add('js');try{if(localStorage.getItem('tema')==='claro')document.documentElement.dataset.tema='claro'}catch(e){}</script>
+<link rel="preload" href="fuentes/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* ===== Base: blanco y negro. El color lo ponen los proyectos (ver «Luz de fondo»). ===== */
+@font-face{font-family:'Bricolage Grotesque';font-style:normal;font-display:swap;font-weight:200 800;font-stretch:75% 100%;src:url(fuentes/bricolage-grotesque.woff2) format('woff2')}
+:root{
+ color-scheme:dark;
+ --paper:#000;--ink:#fff;--mute:#b4b4b4;--line:rgba(255,255,255,.17);
+ --glass:rgba(34,34,34,.5);--solid:rgba(20,20,20,.9);--edge:rgba(255,255,255,.17);--rim:rgba(255,255,255,.04);--shade:rgba(0,0,0,.7);
+ --amb:.55;--n1:#444;--n2:#1c1c1c;--n3:#585858;--n4:#2b2b2b;--brillo:rgba(255,255,255,.13);
+ --f:'Bricolage Grotesque',ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;
+ --pad:clamp(16px,5vw,56px);
+ --ease:cubic-bezier(.2,.7,.2,1);
+}
+/* Tema claro: se elige con el botón del menú y se recuerda en ese navegador */
+:root[data-tema=claro]{
+ color-scheme:light;
+ --paper:#fff;--ink:#000;--mute:#4a4a4a;--line:rgba(0,0,0,.13);
+ --glass:rgba(255,255,255,.55);--solid:rgba(255,255,255,.88);--edge:rgba(255,255,255,.9);--rim:rgba(0,0,0,.06);--shade:rgba(0,0,0,.18);
+ --amb:.7;--n1:#c9c9c9;--n2:#ececec;--n3:#b4b4b4;--n4:#dcdcdc;--brillo:rgba(255,255,255,.4);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{overflow-x:clip;scroll-behavior:smooth;scroll-padding-top:92px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);transition:background .5s,color .5s;font:400 17px/1.55 var(--f);-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{max-width:100%}
+a{color:inherit}
+h1,h2,h3,p{margin:0}
+h1,h2{font-weight:800;font-stretch:75%;letter-spacing:-.04em;text-wrap:balance}
+h3{font-weight:700;font-stretch:85%;letter-spacing:-.02em;line-height:1.1}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+[hidden]{display:none!important}
+.wrap{width:min(100%,1240px);margin-inline:auto}
+
+/* ===== Luz de fondo: manchas de color que toman el tono del proyecto que estás viendo ===== */
+.amb{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.amb i{position:absolute;inset:-22%;opacity:0;transition:opacity 1.3s ease;will-change:opacity,transform;
+ --c1:var(--n1);--c2:var(--n2);--c3:var(--n3);--c4:var(--n4);
+ background:
+  radial-gradient(36% 40% at 22% 30%,var(--c1),transparent 72%),
+  radial-gradient(38% 42% at 80% 24%,var(--c2),transparent 72%),
+  radial-gradient(44% 44% at 64% 78%,var(--c3),transparent 72%),
+  radial-gradient(34% 38% at 14% 82%,var(--c4),transparent 72%);
+ animation:deriva 24s ease-in-out infinite alternate}
+.amb i+i{animation-duration:31s;animation-direction:alternate-reverse}
+.amb i.on{opacity:var(--amb)}
+@keyframes deriva{from{transform:translate3d(-4%,-3%,0) rotate(-6deg)}to{transform:translate3d(4%,4%,0) rotate(7deg) scale(1.14)}}
+.enc .amb i{animation-play-state:paused}
+
+/* ===== Cristal ===== */
+.glass{background:var(--glass);border:1px solid var(--edge);box-shadow:inset 0 1px 0 var(--edge),0 0 0 1px var(--rim),0 30px 60px -34px var(--shade)}
+.frost{-webkit-backdrop-filter:blur(22px) saturate(1.8);backdrop-filter:blur(22px) saturate(1.8)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.frost{background:var(--solid)}}
+
+/* ===== Botones ===== */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;border:1px solid var(--line);background:var(--glass);color:var(--ink);font:600 15px/1 var(--f);text-decoration:none;white-space:nowrap;cursor:pointer;transition:background .2s,color .2s,border-color .2s,transform .15s}
+.btn:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.btn:active{transform:scale(.96)}
+.btn.k{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.btn.k:hover{background:var(--glass);color:var(--ink)}
+.btn.ic{width:46px;padding:0}
+.tx{display:inline-flex;align-items:center;min-height:46px;padding:0 6px;font-size:14.5px;font-weight:600;color:var(--mute);text-underline-offset:4px}
+.tx:hover{color:var(--ink)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+
+/* ===== Menú ===== */
+.nav{position:fixed;top:12px;left:50%;translate:-50% 0;z-index:30;width:min(100% - 20px,860px);display:flex;align-items:center;gap:10px;padding:5px 5px 5px 20px;border-radius:999px}
+.logo{flex:none;font-weight:800;font-stretch:75%;font-size:21px;letter-spacing:-.02em;text-decoration:none;line-height:46px}
+.links{flex:1;min-width:0;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;border-radius:999px}
+.links a:first-child{margin-left:auto}
+.links::-webkit-scrollbar{display:none}
+.nav .tema{flex:none;background:none;border-color:transparent}
+.nav .tema:hover{background:var(--line);color:var(--ink)}
+.links a{flex:none;display:grid;place-items:center;min-height:46px;padding:0 15px;border-radius:999px;font-size:15px;font-weight:500;text-decoration:none;transition:background .25s,color .25s}
+.links a:hover{background:var(--line)}
+.links a[aria-current]{background:var(--ink);color:var(--paper)}
+@media(max-width:560px){.nav{padding-left:16px}.links a{padding:0 12px}}
+
+/* ===== Portada ===== */
+.hero{min-height:100svh;display:grid;align-items:end;padding:108px var(--pad) clamp(24px,5vh,56px)}
+.hgrid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,4vw,64px);align-items:end}
+h1{font-size:clamp(92px,15.5vw,224px);line-height:.8;margin-left:-.04em}
+h1 span{display:block;white-space:nowrap}
+h1 b{display:inline-block;font-weight:inherit;animation:enfoca 1s var(--ease) backwards;animation-delay:calc(var(--i)*60ms + .1s)}
+@keyframes enfoca{from{opacity:0;filter:blur(22px);transform:translateY(.14em) scale(1.06)}}
+.lead{margin-top:clamp(20px,3vw,34px);max-width:27ch;font-size:clamp(19px,2vw,25px);line-height:1.3;font-weight:500;letter-spacing:-.01em}
+.hero .btns{margin-top:clamp(20px,3vw,30px)}
+.hero .lead,.hero .btns,.vit{animation:enfoca .9s var(--ease) backwards .7s}
+.vit{animation-delay:.45s}
+@media(max-width:900px){.hero{align-items:start;padding-top:96px}.hgrid{grid-template-columns:minmax(0,1fr)}h1{font-size:clamp(88px,26vw,190px)}}
+
+/* Vitrina: el proyecto que se muestra le da su color a toda la página */
+.vit{position:relative;padding:8px;border-radius:36px}
+.vimg{position:relative;aspect-ratio:16/10;border-radius:28px;overflow:hidden;background:var(--c,#888)}
+.vimg::before{content:"";position:absolute;inset:0;background:radial-gradient(120% 100% at 15% 0%,rgba(255,255,255,.35),transparent 55%),linear-gradient(180deg,transparent 40%,rgba(0,0,0,.35));transition:opacity .6s}
+.vimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.05);filter:blur(14px);transition:opacity .8s var(--ease),transform 1.2s var(--ease),filter .8s var(--ease)}
+.vimg img.tall{inset:7% auto auto 50%;width:auto;height:118%;translate:-50% 0;border-radius:22px;box-shadow:0 30px 60px rgba(0,0,0,.4)}
+.vimg img.on{opacity:1;transform:none;filter:none}
+.vcap{position:absolute;left:18px;right:18px;bottom:18px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:8px 8px 8px 20px;border-radius:26px;overflow:hidden}
+.vcap div{flex:1 1 140px;min-width:0;line-height:1.2}
+.vcap strong{display:block;font-size:20px;font-weight:700;font-stretch:85%;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vcap small{font-size:13.5px;color:var(--mute)}
+.vcap .bar{position:absolute;left:0;top:0;height:2px;width:100%;background:var(--ink);transform-origin:0 50%;transform:scaleX(0)}
+.vit.run .bar{animation:avance var(--t,5.5s) linear forwards}
+.vit.hold .bar{animation-play-state:paused}
+@keyframes avance{to{transform:scaleX(1)}}
+@media(max-width:560px){.vimg{aspect-ratio:4/5}.vcap{left:10px;right:10px;bottom:10px;padding-left:16px}.vimg img.tall{height:92%;inset:5% auto auto 50%}}
+
+/* ===== Secciones ===== */
+section{padding:clamp(80px,12vw,160px) var(--pad) 0}
+.sh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px 48px;align-items:end;margin-bottom:clamp(24px,4vw,48px)}
+h2{font-size:clamp(52px,9vw,128px);line-height:.86;margin-left:-.03em}
+.sh>p{max-width:44ch;font-size:18px;color:var(--mute)}
+.sh>.filt{justify-self:end}
+@media(max-width:820px){.sh{grid-template-columns:minmax(0,1fr)}.sh>.filt{justify-self:start}}
+.sub{margin-top:clamp(36px,5vw,64px);font-size:22px}
+
+/* ===== Tarjetas de proyecto ===== */
+.grid{display:grid;gap:clamp(12px,1.8vw,22px)}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr))}
+.g3{grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr))}
+.card{position:relative;display:flex;flex-direction:column;padding:8px;border-radius:32px;transition:transform .45s var(--ease),box-shadow .45s var(--ease)}
+.card>*{position:relative;z-index:1}
+.card::after{content:"";position:absolute;inset:0;z-index:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .35s;background:radial-gradient(380px circle at var(--mx,50%) var(--my,0%),var(--brillo),transparent 62%)}
+@media(hover:hover){.card:hover{transform:translateY(-4px);box-shadow:inset 0 1px 0 var(--edge),0 0 0 1px var(--rim),0 44px 70px -36px var(--shade)}.card:hover::after{opacity:1}}
+.cov{position:relative;display:block;width:100%;aspect-ratio:11/7;padding:0;border:0;border-radius:24px;overflow:hidden;container-type:inline-size;color:#fff;font:inherit;text-align:left;
+ background:radial-gradient(130% 100% at 12% 0%,color-mix(in srgb,var(--c),#fff 38%),var(--c) 52%,color-mix(in srgb,var(--c),#000 40%))}
+button.cov{cursor:pointer}
+.g3 .cov{aspect-ratio:4/3}
+.cov img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease),translate .6s var(--ease)}
+.cov img.tall{inset:13% auto auto 50%;width:46%;height:auto;translate:-50% 0;border-radius:16px 16px 0 0;box-shadow:0 24px 44px rgba(0,0,0,.4)}
+@media(hover:hover){.card:hover .cov img{transform:scale(1.045)}.card:hover .cov img.tall{transform:none;translate:-50% -7%}}
+.word{position:absolute;left:5cqw;bottom:-.14em;font-weight:800;font-stretch:75%;font-size:25cqw;line-height:1;letter-spacing:-.05em;white-space:nowrap;opacity:.92;transition:translate .6s var(--ease)}
+@media(hover:hover){.card:hover .word{translate:-3cqw 0}}
+.here{position:absolute;left:10px;top:10px;padding:7px 13px;border-radius:999px;font-size:13px;font-weight:600;line-height:1;color:var(--ink)}
+.bd{display:flex;flex-direction:column;flex:1;gap:7px;padding:16px 12px 8px}
+.bd h3{font-size:27px}
+.g3 .bd h3{font-size:23px}
+.meta{font-size:14px;color:var(--mute)}
+.d{font-size:15.5px;line-height:1.5;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+.card.open .d{display:block;-webkit-line-clamp:unset;overflow:visible}
+.mas{align-self:start;min-height:32px;padding:0;border:0;background:none;color:var(--mute);font:600 14px var(--f);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.mas:hover{color:var(--ink)}
+.acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:auto;padding-top:10px}
+.soon{margin-top:auto;padding-top:10px;min-height:56px;display:flex;align-items:center;font-size:14.5px;color:var(--mute)}
+
+/* Las tarjetas entran «desempañándose», como un vidrio que se aclara */
+.js .rv{opacity:0;filter:blur(12px);transform:translateY(16px) scale(.985)}
+.js .rv.in{opacity:1;filter:none;transform:none;transition:opacity .8s var(--ease),filter .8s var(--ease),transform .8s var(--ease);transition-delay:calc(var(--i,0)*80ms)}
+
+/* En diseño: lista sin portadas */
+.ideas{list-style:none;margin:16px 0 0;padding:0;border-top:1px solid var(--line)}
+.ideas li{display:grid;grid-template-columns:minmax(0,15rem) minmax(0,1fr) auto;gap:4px 28px;align-items:baseline;padding:18px 0;border-bottom:1px solid var(--line)}
+.ideas strong{font-size:21px;font-weight:700;font-stretch:85%;letter-spacing:-.02em}
+.ideas p{font-size:15.5px;color:var(--mute);max-width:62ch}
+.ideas span{font-size:13.5px;color:var(--mute);white-space:nowrap}
+.ideas li.con{grid-template-columns:132px minmax(0,13rem) minmax(0,1fr) auto;align-items:center}
+.ideas img{display:block;width:132px;aspect-ratio:11/7;object-fit:cover;border-radius:16px}
+@media(max-width:820px){.ideas li{grid-template-columns:minmax(0,1fr) auto}.ideas p{grid-column:1/-1;grid-row:2}
+ .ideas li.con{grid-template-columns:96px minmax(0,1fr);align-items:center}.ideas li.con img{width:96px;grid-row:span 2}.ideas li.con p{grid-column:1/-1;grid-row:3}.ideas li.con span{grid-column:2;grid-row:2}}
+
+/* Filtros */
+.filt{display:flex;flex-wrap:wrap;gap:6px}
+.filt button{min-height:46px;padding:0 17px;border-radius:999px;border:1px solid var(--line);background:var(--glass);color:var(--ink);font:500 15px/1 var(--f);cursor:pointer;transition:background .2s,color .2s}
+.filt button:hover{background:var(--line)}
+.filt button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.lab{margin-top:clamp(28px,4vw,44px);font-size:15.5px;color:var(--mute);line-height:2}
+.lab a{margin-right:14px;font-weight:600;color:var(--ink);text-underline-offset:4px;white-space:nowrap}
+
+/* ===== Paneles ===== */
+.panel{padding:clamp(20px,3.6vw,44px);border-radius:36px}
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(12px,1.8vw,22px)}
+.panel h3{font-size:26px}
+.panel>p{margin-top:8px;color:var(--mute)}
+
+/* Sopren */
+.gen{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.gen button{min-height:46px;padding:0 17px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--ink);font:500 15px/1 var(--f);cursor:pointer;transition:background .2s,color .2s}
+.gen button:hover{background:var(--line)}
+.gen button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.frase{min-height:1.6em;margin-top:14px;font-size:19px;font-weight:500;letter-spacing:-.01em;color:var(--ink)!important}
+.frase.cambia{animation:enfoca .5s var(--ease)}
+.tel{display:block;margin-top:18px;font-weight:800;font-stretch:75%;font-size:clamp(44px,6.4vw,76px);line-height:1;letter-spacing:-.03em;text-decoration:none;white-space:nowrap}
+.polas{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:12px;margin-top:clamp(12px,1.8vw,22px)}
+.pola{padding:6px 6px 10px;border-radius:24px;color:var(--ink);font:500 14px var(--f);cursor:pointer}
+.pola img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:18px;margin-bottom:8px}
+
+/* Fotografía: en blanco y negro hasta que pasan por el centro */
+.foto-top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}
+.fcuenta{margin-top:12px;font-size:14.5px;color:var(--mute)}
+.rollo{display:flex;align-items:flex-start;gap:14px;margin:18px calc(var(--pad)*-1) 0;padding:6px var(--pad) 18px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;cursor:grab}
+.rollo::-webkit-scrollbar{display:none}
+.rollo.drag{cursor:grabbing;scroll-snap-type:none}
+.fr{flex:none;width:clamp(168px,21vw,248px);padding:0;border:0;background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer;scroll-snap-align:center}
+.fr .ph{position:relative;display:block;aspect-ratio:3/4;border-radius:24px;overflow:hidden;background:var(--line)}
+.fr img{display:block;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05);transition:filter .7s var(--ease),transform .8s var(--ease);-webkit-user-drag:none;user-select:none}
+.fr.c img{filter:none}
+@media(hover:hover){.fr:hover img{filter:none;transform:scale(1.04)}}
+.fr .num{position:absolute;right:8px;top:8px;padding:6px 10px;border-radius:999px;background:var(--solid);font-size:12.5px;font-weight:600;line-height:1}
+.fr .pie{display:block;margin-top:10px;font-size:15px;font-weight:600;line-height:1.25}
+.fr small{display:block;font-size:13px;font-weight:400;color:var(--mute)}
+.aviso{margin-top:18px;color:var(--mute)}
+
+/* Contacto */
+.reach{list-style:none;margin:0;padding:clamp(6px,1.4vw,14px) clamp(20px,3.6vw,44px)}
+.reach li+li{border-top:1px solid var(--line)}
+.reach a{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 20px;padding:18px 0;text-decoration:none}
+.reach span{color:var(--mute);font-size:15.5px}
+.reach strong{font-size:clamp(20px,2.6vw,30px);font-weight:700;font-stretch:80%;letter-spacing:-.02em;transition:translate .3s var(--ease)}
+.reach a:hover strong{translate:-8px 0}
+.kofi{margin-top:22px;max-width:52ch;color:var(--mute)}
+.kofi a{color:var(--ink);font-weight:600;text-underline-offset:4px}
+footer{padding:clamp(64px,9vw,120px) var(--pad) 32px;font-size:14px;color:var(--mute)}
+
+/* ===== Ventanas: para jugar o usar un proyecto, y para ver fotos ===== */
+dialog{border:0;padding:0;color:var(--ink);background:none;max-width:none;max-height:none}
+dialog::backdrop{background:color-mix(in srgb,var(--paper),transparent 45%);-webkit-backdrop-filter:blur(26px) saturate(1.5);backdrop-filter:blur(26px) saturate(1.5)}
+dialog[open]{animation:abre .45s var(--ease)}
+dialog[open]::backdrop{animation:velo .45s ease}
+@keyframes abre{from{opacity:0;transform:scale(.96);filter:blur(10px)}}
+@keyframes velo{from{opacity:0}}
+.vis{width:min(100vw - 16px,1500px);height:calc(100dvh - 16px);border-radius:32px;padding:8px}
+.vis[open]{display:flex;flex-direction:column;gap:8px}
+.vbar{display:flex;align-items:center;gap:8px;padding-left:16px}
+.vbar h2{flex:1;min-width:0;margin:0;font-size:22px;line-height:1.1;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vis iframe{flex:1;width:100%;border:0;border-radius:24px;background:#000}
+@media(max-width:560px){.vbar .full{display:none}}
+.lb{width:100vw;height:100dvh}
+.lb[open]{display:grid;grid-template-rows:minmax(0,1fr) auto;gap:10px;padding:12px}
+.lb img{justify-self:center;align-self:center;max-width:100%;max-height:100%;min-height:0;border-radius:22px;box-shadow:0 40px 80px -30px var(--shade)}
+.lbar{justify-self:center;width:min(100%,720px);display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:6px 6px 6px 20px;border-radius:999px}
+.lbar p{flex:1 1 140px;min-width:0;font-weight:600;font-size:15px;line-height:1.2}
+.lbar small{font-size:13.5px;color:var(--mute)}
+.lctl{display:flex;align-items:center;gap:6px}
+@media(max-width:560px){.lbar{border-radius:28px;padding:12px 8px 8px 18px}}
+
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *,*::before,*::after{animation-duration:.01s!important;animation-iteration-count:1!important;transition-duration:.01s!important}
+ .amb i{animation:none}
+ .js .rv{opacity:1;filter:none;transform:none}
+}
+</style>
+</head>
+<body>
+<div class="amb" aria-hidden="true"><i class="on"></i><i></i></div>
+
+<nav class="nav glass frost" aria-label="Secciones"><a class="logo" href="#top">René Salas</a><div class="links" id="links"><a href="#juegos">Juegos</a><a href="#apps">Apps</a><a href="#sopren">Música</a><a href="#foto">Foto</a><a href="#contacto">Contacto</a></div><button type="button" class="btn ic tema" id="tema" aria-label="Cambiar a tema claro"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg></button></nav>
+
+<header class="hero" id="top">
+ <div class="wrap hgrid">
+  <div>
+   <h1 id="nombre"><span>René</span><span>Salas</span></h1>
+   <p class="lead">Hago mis propias apps y videojuegos con ayuda de la IA. También canto como Sopren y hago fotografía.</p>
+   <div class="btns"><a class="btn k" href="#juegos">Ver juegos</a><a class="btn" href="#apps">Ver apps</a></div>
+  </div>
+  <div class="vit glass" id="vit">
+   <div class="vimg" id="vimg"><img alt=""><img alt=""></div>
+   <div class="vcap glass frost"><i class="bar" aria-hidden="true"></i>
+    <div aria-live="polite"><strong id="vn"></strong><small id="vk"></small></div>
+    <button type="button" class="btn ic" id="vprev" aria-label="Proyecto anterior"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button><button type="button" class="btn ic" id="vnext" aria-label="Proyecto siguiente"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></button><span id="vgo"></span>
+   </div>
+  </div>
+ </div>
+</header>
+
+<main>
+<section id="juegos">
+ <div class="wrap">
+  <div class="sh"><h2>Juegos</h2><p>Pixel art, Godot y muchas ideas. Unos ya se juegan aquí mismo, otros se descargan para Android y otros siguen en diseño.</p></div>
+  <div class="grid g2" id="lj-play"></div>
+  <h3 class="sub" id="lj-sub">En diseño</h3>
+  <ul class="ideas" id="lj-idea"></ul>
+ </div>
+</section>
+
+<section id="apps">
+ <div class="wrap">
+  <div class="sh"><h2>Apps</h2>
+   <div class="filt" id="filt" role="group" aria-label="Filtrar apps por tema"><button type="button" aria-pressed="true" data-f="">Todas</button><button type="button" aria-pressed="false" data-f="estudio">Estudio</button><button type="button" aria-pressed="false" data-f="musica">Música</button><button type="button" aria-pressed="false" data-f="vida">Día a día</button><button type="button" aria-pressed="false" data-f="taller">Taller</button><button type="button" aria-pressed="false" data-f="foto">Foto</button></div>
+  </div>
+  <div class="grid g3" id="la"></div>
+  <p class="lab">Más experimentos en GitHub: <span id="lab"></span><a href="https://github.com/renesalascold-rgb">Ver todo mi perfil</a></p>
+ </div>
+</section>
+
+<section id="sopren">
+ <div class="wrap">
+  <div class="sh"><h2>Sopren</h2><p>Así me llamo como cantante. Soy versátil: llevo muchos años cantando en eventos, también compongo y me encanta lo antiguo.</p></div>
+  <div class="duo">
+   <div class="glass panel rv">
+    <h3>Lo que canto</h3>
+    <div class="gen" id="gen" role="group" aria-label="Géneros que canto"></div>
+    <p class="frase" id="frase" aria-live="polite">Toca un género.</p>
+    <div class="btns"><a class="btn" href="https://www.instagram.com/sopren_m/">Instagram @Sopren_M</a><a class="btn" href="https://www.tiktok.com/@sopren.0">TikTok @Sopren.0</a></div>
+   </div>
+   <div class="glass panel rv">
+    <h3>Lleva a Sopren a tu evento</h3>
+    <p>Contrataciones por WhatsApp o llamada.</p>
+    <a class="tel" href="tel:+525658105056">56 5810 5056</a>
+    <div class="btns"><a class="btn k" href="https://wa.me/525658105056">Escribir por WhatsApp</a></div>
+   </div>
+  </div>
+  <div class="polas" id="polas" hidden></div>
+ </div>
+</section>
+
+<section id="foto">
+ <div class="wrap">
+  <div class="sh"><h2>Fotografía</h2><p>Trabajo por mi cuenta como fotógrafo: retratos, eventos y lugares. Toca un álbum para verlo completo.</p></div>
+  <div class="foto-top"><div class="filt" id="ffilt" role="group" aria-label="Filtrar fotos por tema" hidden></div><a class="btn" href="https://www.instagram.com/rene.iso/">Instagram @rene.iso</a></div>
+  <p class="fcuenta" id="fcuenta" aria-live="polite"></p>
+  <div class="rollo" id="rollo" tabindex="0" role="group" aria-label="Álbumes de fotos, se deslizan hacia los lados"></div>
+  <p class="aviso" id="aviso" hidden>Pronto verás aquí mis fotos. Mientras tanto están en mi Instagram.</p>
+ </div>
+</section>
+
+<section id="contacto">
+ <div class="wrap">
+  <div class="sh"><h2>Contacto</h2><p>Para contrataciones, sesiones de fotos o cualquier cosa sobre mis apps y juegos, escríbeme.</p></div>
+  <ul class="reach glass rv" style="border-radius:36px">
+   <li><a href="https://wa.me/525658105056"><span>WhatsApp y llamadas</span><strong>56 5810 5056</strong></a></li>
+   <li><a href="https://github.com/renesalascold-rgb"><span>GitHub</span><strong>renesalascold-rgb</strong></a></li>
+   <li><a href="https://www.instagram.com/sopren_m/"><span>Instagram de música</span><strong>@Sopren_M</strong></a></li>
+   <li><a href="https://www.instagram.com/rene.iso/"><span>Instagram de foto</span><strong>@rene.iso</strong></a></li>
+   <li><a href="https://www.tiktok.com/@sopren.0"><span>TikTok</span><strong>@Sopren.0</strong></a></li>
+  </ul>
+  <p class="kofi">Si alguno de mis juegos o apps te sirve, puedes <a href="https://ko-fi.com/srcoldplaysp">invitarme un café en Ko-fi</a> para que siga creando.</p>
+ </div>
+</section>
+</main>
+<footer><div class="wrap">René Salas, Ciudad de México.</div></footer>
+
+<dialog class="vis glass" id="vis" aria-labelledby="vt"><div class="vbar"><h2 id="vt"></h2><a class="btn full" id="vfull" href="#">Abrir en pantalla completa</a><button type="button" class="btn k" id="vcerrar">Cerrar</button></div><iframe id="vfr" title="" allow="fullscreen; autoplay; microphone; camera; gamepad; accelerometer; gyroscope"></iframe></dialog>
+<dialog class="lb" id="lb" aria-label="Foto ampliada"><img id="lbi" alt=""><div class="lbar glass frost"><p><span id="lbt"></span> <small id="lbk"></small></p><div class="lctl"><button type="button" class="btn ic" id="lbp" aria-label="Foto anterior"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button><button type="button" class="btn ic" id="lbn" aria-label="Foto siguiente"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></button><button type="button" class="btn k" id="lbc">Cerrar</button></div></div></dialog>
+
+<script>{
+const GH='https://github.com/renesalascold-rgb/';
+
+/* ===== EDITA AQUÍ =====
+   Para agregar un juego o app, copia un renglón y cambia los datos:
+   n = nombre,
+   c = color del proyecto: pinta su portada y la luz de fondo de la página cuando se está viendo,
+   p = plataforma, s = estado ('En diseño' lo manda a la lista «En diseño», con su imagen en chico),
+   d = descripción,
+   r = nombre del repo en GitHub (o null si aún no tiene),
+   k = tema de la app (estudio, musica, vida, taller, foto),
+   i = captura para la portada, guardada en la carpeta img/ (opcional). Con captura, el proyecto también sale en la vitrina de la portada;
+       sin captura, la portada muestra su nombre en grande sobre su color,
+   w = carpeta o dirección donde corre en el navegador (se abre en una ventana),
+   a = enlace para descargar el APK (opcional). Si el repo publica un .apk en sus Releases de GitHub,
+       el botón «Descargar APK» sale solo y no hace falta ponerlo aquí. */
+const JUEGOS=[
+ {n:'Última Fogata',c:'#ff7a00',p:'Web y Android · Godot',d:'Supervivencia zombie en pixel art: juntas recursos, construyes tu refugio y lo defiendes de noche. Armas que se rompen, objetos escondidos al azar, perks y multijugador en red local y por internet.',r:'UltimaFogata',w:'https://renesalascold-rgb.github.io/UltimaFogata/',i:'img/ultima-fogata.webp'},
+ {n:'Ha lugar',c:'#1d4ed8',p:'Web · Android y PC',d:'Duelo de preguntas reales de Derecho en un juzgado, con un profesor como host. Pixel art, power-ups y humor mexicano: divertido pero educativo.',r:'ha-lugar',w:'juegos/ha-lugar/',i:'img/ha-lugar.webp'},
+ {n:'Linaje',c:'#2a9d4b',p:'Web y Android · Godot',d:'Evolución de especies en pixel art: empiezas como célula en el mar y llegas a la tierra, la tribu, las naciones y el espacio. Lo que haces decide en qué te conviertes. Versión 0.8: el espacio trae guías, minijuegos y regatear en el mercado.',r:'Linaje',w:'juegos/linaje/',i:'img/linaje.webp'},
+ {n:'Batalla dialéctica',c:'#e63946',p:'Pixel art',s:'En diseño',d:'Aprende cómo funciona la dialéctica de Hegel y Marx con batallas por turnos y animaciones.',r:null,i:'img/dialectica.webp'},
+ {n:'Juego del bosque',c:'#33553d',p:'Pixel art',s:'En diseño',d:'Una historia corta, grotesca y de decisiones sobre la soledad en el trabajo, con una crítica al estoicismo de internet.',r:null,i:'img/bosque.webp'},
+ {n:'La taquería',c:'#ff4fa3',p:'Pixel art · Gestión',s:'En diseño',d:'Administra taquerías en la CDMX con vista desde arriba: un mapa con Polanco y otras zonas, tu casa de Infonavit, coches y carreras.',r:null,i:'img/taqueria.webp'},
+ {n:'DeportesMóvil',c:'#00a6c8',p:'Android · Multijugador',d:'Deportes para jugar con amigos usando el celular como raqueta o bat, gracias a sus sensores.',r:'DeportesMovil',a:'https://github.com/renesalascold-rgb/DeportesMovil/releases/download/ultima/DeportesMovil.apk',i:'img/deportes.webp'}
+];
+const APPS=[
+ {n:'Teixnematli',c:'#1d4ed8',k:'estudio',p:'Android',s:'En prueba en Google Play',d:'Apuntes conectados por materia, como un mapa: notas enlazadas, imágenes y tarjetas de repaso.',r:null,w:'teixnematli/index.html',i:'img/teixnematli.webp'},
+ {n:'Amoxcalli',c:'#7b5cff',k:'estudio',p:'Android',d:'«Casa de los libros» en náhuatl. Tu biblioteca de EPUB, PDF y videos, sin anuncios ni cuentas: pasas página con las teclas de volumen, eliges el estilo del cambio de hoja (deslizar, hoja que gira o fundido), lees PDF página por página y la portada crece hasta volverse el libro.',r:null,i:'img/amoxcalli.webp'},
+ {n:'Memo',c:'#e63946',k:'musica',p:'Web y Android',d:'Memoriza letras de canciones con repaso activo: oculta palabras, deja solo las primeras letras, tarjetas de repaso y modo escenario. Ahora con look de escenario retro, 4 minijuegos de memoria (Arma el verso, Memorama, Palabra perdida y Ordena las líneas), XP y niveles de Aficionado a Leyenda, y un widget con tu verso del día.',r:'Memo-',w:'apps/memo/',i:'img/memo-portada.webp'},
+ {n:'Cuicacalli',c:'#ff7a00',k:'musica',p:'Android',d:'«Casa del canto» en náhuatl. Tu música sin anuncios ni internet: carpetas y playlists, letras sincronizadas, ecualizador y temporizador. Personalízala a tu gusto: temas con nombres en náhuatl, color libre, fondo vivo con la portada o una foto tuya, y portadas como disco que gira.',r:'Music',a:'https://github.com/renesalascold-rgb/Music/releases/latest/download/Cuicacalli.apk',i:'img/cuicacalli.webp'},
+ {n:'Arco',c:'#8a4b2a',k:'musica',p:'Web y Android',d:'Aprende violín: lecciones, afinador, metrónomo y práctica con el micrófono.',r:'Arco',w:'apps/arco/',i:'img/arco.webp'},
+ {n:'Grabadora con teleprompter',c:'#c1121f',k:'musica',p:'Linux y Android',d:'Graba leyendo tu guion en un teleprompter y mejora las frecuencias de tu voz.',r:null,i:'img/grabadora.webp'},
+ {n:'Rep',c:'#2a9d4b',k:'vida',p:'Web y Android',d:'Registra tus rutinas de calistenia y gym: más de 120 ejercicios animados, con las máquinas más usadas del gimnasio.',r:'Ejercicio',w:'apps/rep/',i:'img/rep.webp',a:'https://github.com/renesalascold-rgb/Ejercicio/releases/latest/download/Rep.apk'},
+ {n:'Ahorro a golpes',c:'#ffb703',k:'vida',p:'Web',d:'Tus metas de ahorro son villanos de cómic: véncelos con XP, rachas y notificaciones.',r:'ahorro-a-golpes',w:'apps/ahorro-a-golpes/',i:'img/ahorro.webp'},
+ {n:'Costup',c:'#ff4fa3',k:'taller',p:'Android · Sin internet',d:'Aprende costura: tutoriales, moldes según tus medidas, perfiles de medidas y trucos. Más de 50 diseños de mujer y hombre.',r:'costuapp',i:'img/costup.webp'},
+ {n:'HerreroApp',c:'#455a64',k:'taller',p:'Android',d:'Diseña tus propios muebles y estructuras de herrería minimalistas, con planos y cortes.',r:'HerreroApp',i:'img/herreroapp.webp'},
+ {n:'FotoShow',c:'#00a6c8',k:'foto',p:'Android',d:'Presenta tus fotos solas en el celular y ponles globos de cómic editables.',r:'FotoShow',i:'img/fotoshow.webp'}
+];
+const LAB=['BarcoQuest','Barco','CuestionarioGame','Quesqui','Kahho'];
+
+/* Tus fotos. FOTOS sale en la tira de «Fotografía»: un cuadro por álbum.
+   t = título, k = tema (retratos, halloween, muertos, box, lugares, arte), l = lugar (opcional), d = fecha,
+   f = fotos del álbum: un nombre de fotos/ig/ sin .webp (su miniatura va en fotos/ig/min/)
+       o la ruta completa de otra foto, por ejemplo 'fotos/centro-1.jpg'.
+   Ejemplo:  {t:'Madero de noche',k:'lugares',d:'2026-12-20',f:['fotos/centro-1.jpg','fotos/centro-2.jpg']},
+   SOPREN_FOTOS sale como fotos debajo de la sección de Sopren: {f:'fotos/sopren-1.jpg',t:'En el salón'}. */
+const FOTO_TEMAS={retratos:'Retratos',halloween:'Halloween',muertos:'Día de Muertos',box:'Box',lugares:'Lugares',arte:'Artística'};
+const FOTOS=[
+ {t:'Fabián en el ring',k:'box',l:'Campeonato de box',d:'2026-10-01',f:['2026-10-01-1','2026-10-01-2','2026-10-01-3','2026-10-01-4','2026-10-01-5','2026-10-01-6','2026-10-01-7','2026-10-01-8','2026-10-01-9']},
+ {t:'Katia',k:'retratos',d:'2026-11-18',f:['2026-11-18-1','2026-11-18-2','2026-11-18-3','2026-11-18-4','2026-11-18-5']},
+ {t:'Entre cempasúchil',k:'muertos',l:'Paseo de la Reforma',d:'2026-11-16',f:['2026-11-16-1','2026-11-16-2','2026-11-16-3','2026-11-16-4','2026-11-16-5','2026-11-16-6']},
+ {t:'La Catrina',k:'muertos',l:'Centro Histórico',d:'2026-11-15',f:['2026-11-15-1','2026-11-15-2']},
+ {t:'El amor es un milagro',k:'retratos',d:'2026-11-11',f:['2026-11-11-1','2026-11-11-2']},
+ {t:'Arquitectura',k:'lugares',d:'2026-11-10',f:['2026-11-10-1','2026-11-10-2','2026-11-10-3','2026-11-10-4','2026-11-10-5','2026-11-10-6','2026-11-10-7','2026-11-10-8','2026-11-10-9']},
+ {t:'Piratas',k:'halloween',d:'2026-11-02',f:['2026-11-02-1','2026-11-02-2']},
+ {t:'Fuerza vikinga',k:'halloween',d:'2026-11-02',f:['2026-11-02-2-1','2026-11-02-2-2']},
+ {t:'Calaca vaquera',k:'halloween',d:'2026-11-01',f:['2026-11-01-1']},
+ {t:'Extraterrestre',k:'halloween',d:'2026-11-01',f:['2026-11-01-2-1']},
+ {t:'Robin',k:'halloween',d:'2026-11-01',f:['2026-11-01-3-1']},
+ {t:'Sombrero rojo',k:'halloween',d:'2026-11-01',f:['2026-11-01-4-1']},
+ {t:'Jessica Rabbit',k:'halloween',d:'2026-11-01',f:['2026-11-01-5-1','2026-11-01-5-2']},
+ {t:'Dúo rockero',k:'halloween',d:'2026-11-01',f:['2026-11-01-6-1']},
+ {t:'Look verde',k:'halloween',d:'2026-11-01',f:['2026-11-01-7-1']},
+ {t:'Jasmín',k:'halloween',d:'2026-11-01',f:['2026-11-01-8-1','2026-11-01-8-2']},
+ {t:'Calavera de traje',k:'halloween',d:'2026-11-01',f:['2026-11-01-9-1']},
+ {t:'Kick Buttowski',k:'halloween',d:'2026-11-01',f:['2026-11-01-10-1','2026-11-01-10-2','2026-11-01-10-3']},
+ {t:'Luchadores',k:'halloween',d:'2026-11-01',f:['2026-11-01-11-1','2026-11-01-11-2']},
+ {t:'Cepillín',k:'halloween',d:'2026-11-01',f:['2026-11-01-12-1','2026-11-01-12-2']},
+ {t:'Pa’ que te lo sepas',k:'halloween',d:'2026-11-01',f:['2026-11-01-13-1','2026-11-01-13-2']},
+ {t:'Daredevil',k:'halloween',d:'2026-11-01',f:['2026-11-01-14-1','2026-11-01-14-2']},
+ {t:'Las fórmulas',k:'halloween',d:'2026-11-01',f:['2026-11-01-15-1','2026-11-01-15-2']},
+ {t:'Bakugo',k:'halloween',d:'2026-11-01',f:['2026-11-01-16-1','2026-11-01-16-2']},
+ {t:'La banda',k:'halloween',d:'2026-11-01',f:['2026-11-01-17-1']},
+ {t:'Rock de los 70',k:'halloween',d:'2026-11-01',f:['2026-11-01-18-1','2026-11-01-18-2']},
+ {t:'Chucky',k:'halloween',d:'2026-11-01',f:['2026-11-01-19-1','2026-11-01-19-2']},
+ {t:'Calcetín con Rombos Man',k:'halloween',d:'2026-11-01',f:['2026-11-01-20-1','2026-11-01-20-2']},
+ {t:'Vampira',k:'halloween',d:'2026-11-01',f:['2026-11-01-21-1']},
+ {t:'Gumball',k:'halloween',d:'2026-11-01',f:['2026-11-01-22-1','2026-11-01-22-2']},
+ {t:'Spidey taquero',k:'halloween',d:'2026-11-01',f:['2026-11-01-23-1','2026-11-01-23-2','2026-11-01-23-3','2026-11-01-23-4']},
+ {t:'Shrek',k:'halloween',d:'2026-11-01',f:['2026-11-01-24-1','2026-11-01-24-2','2026-11-01-24-3']},
+ {t:'Modo incógnito',k:'halloween',d:'2026-11-01',f:['2026-11-01-25-1','2026-11-01-25-2']},
+ {t:'Zeus',k:'halloween',d:'2026-10-31',f:['2026-10-31-1','2026-10-31-2']},
+ {t:'El jeque',k:'halloween',d:'2026-10-31',f:['2026-10-31-2-1','2026-10-31-2-2']},
+ {t:'Kung Fu Panda',k:'halloween',d:'2026-10-31',f:['2026-10-31-3-1','2026-10-31-3-2']},
+ {t:'Hogwarts',k:'halloween',d:'2026-10-31',f:['2026-10-31-4-1','2026-10-31-4-2']},
+ {t:'Modo chamba',k:'halloween',d:'2026-10-31',f:['2026-10-31-5-1','2026-10-31-5-2']},
+ {t:'Superheroínas',k:'halloween',d:'2026-10-31',f:['2026-10-31-6-1','2026-10-31-6-2']},
+ {t:'Mundo DC',k:'halloween',d:'2026-10-30',f:['2026-10-30-1','2026-10-30-2']},
+ {t:'Los Increíbles',k:'halloween',d:'2026-10-30',f:['2026-10-30-2-1','2026-10-30-2-2']},
+ {t:'Superman',k:'halloween',d:'2026-10-30',f:['2026-10-30-3-1','2026-10-30-3-2']},
+ {t:'Fuerzas especiales',k:'halloween',d:'2026-10-30',f:['2026-10-30-4-1','2026-10-30-4-2']},
+ {t:'Bacardí y Coca',k:'halloween',d:'2026-10-30',f:['2026-10-30-5-1','2026-10-30-5-2']},
+ {t:'Noche gótica',k:'halloween',d:'2026-10-30',f:['2026-10-30-6-1']},
+ {t:'Un día cualquiera',k:'halloween',d:'2026-10-30',f:['2026-10-30-7-1','2026-10-30-7-2']},
+ {t:'Dr. Simi',k:'halloween',d:'2026-10-30',f:['2026-10-30-8-1']},
+ {t:'Star Wars',k:'halloween',d:'2026-10-30',f:['2026-10-30-9-1','2026-10-30-9-2']},
+ {t:'Ratatouille',k:'halloween',d:'2026-10-30',f:['2026-10-30-10-1','2026-10-30-10-2']},
+ {t:'El Lorax',k:'halloween',d:'2026-10-30',f:['2026-10-30-11-1','2026-10-30-11-2']},
+ {t:'Cantinflas',k:'halloween',d:'2026-10-26',f:['2026-10-26-1']},
+ {t:'Blanco y negro',k:'arte',d:'2026-10-18',f:['2026-10-18-1','2026-10-18-2','2026-10-18-3']},
+ {t:'El amor nos vuelve humanos',k:'retratos',l:'Coyoacán',d:'2026-08-16',f:['2026-08-16-1','2026-08-16-2','2026-08-16-3','2026-08-16-4','2026-08-16-5']},
+ {t:'Historias de superación',k:'box',d:'2026-08-15',f:['2026-08-15-1','2026-08-15-2','2026-08-15-3','2026-08-15-4','2026-08-15-5','2026-08-15-6','2026-08-15-7','2026-08-15-8']},
+ {t:'Coyoacán',k:'lugares',l:'Coyoacán',d:'2026-06-01',f:['2026-06-01-1','2026-06-01-2']},
+ {t:'Un placer conocerte',k:'retratos',l:'Centro Histórico',d:'2026-05-26',f:['2026-05-26-1','2026-05-26-2','2026-05-26-3','2026-05-26-4']},
+ {t:'Familia real',k:'retratos',l:'Centro Histórico',d:'2026-05-25',f:['2026-05-25-1','2026-05-25-2','2026-05-25-3','2026-05-25-4']},
+ {t:'Lo más bonito',k:'retratos',l:'Centro Histórico',d:'2026-05-24',f:['2026-05-24-1','2026-05-24-2','2026-05-24-3']},
+ {t:'Talento venezolano',k:'retratos',l:'Centro Histórico',d:'2026-05-24',f:['2026-05-24-2-1','2026-05-24-2-2','2026-05-24-2-3']},
+];
+const SOPREN_FOTOS=[
+];
+/* ===== FIN DE LO EDITABLE ===== */
+
+const K={estudio:'Estudio',musica:'Música',vida:'Día a día',taller:'Taller',foto:'Foto'};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const $=i=>document.getElementById(i);
+const root=document.documentElement;
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const hover=matchMedia('(hover:hover)').matches;
+const TODO=[...JUEGOS.map(x=>[x,1]),...APPS.map(x=>[x,0])];
+
+/* ---- Tema: oscuro de entrada; el botón del menú cambia a claro y se recuerda ---- */
+const tb=$('tema'),ponTema=c=>{c?root.dataset.tema='claro':delete root.dataset.tema;tb.setAttribute('aria-label',c?'Cambiar a tema oscuro':'Cambiar a tema claro');$('tc').content=c?'#ffffff':'#000000'};
+ponTema(root.dataset.tema==='claro');
+tb.addEventListener('click',()=>{const c=root.dataset.tema!=='claro';ponTema(c);try{localStorage.setItem('tema',c?'claro':'oscuro')}catch(e){}});
+
+/* ---- Luz de fondo: cada proyecto tiene su paleta, sacada de su color (c) y de su captura (i) ---- */
+const hsl=hex=>{const n=parseInt(hex.slice(1),16),r=(n>>16&255)/255,g=(n>>8&255)/255,b=(n&255)/255,M=Math.max(r,g,b),m=Math.min(r,g,b),d=M-m,l=(M+m)/2;
+ let h=0;if(d){h=M===r?(g-b)/d%6:M===g?(b-r)/d+2:(r-g)/d+4;h=(h*60+360)%360}
+ return [h,d?d/(1-Math.abs(2*l-1))*100:0,l*100]};
+const luz=(h,s,l)=>`hsl(${h.toFixed(0)} ${Math.min(96,Math.max(s,58)).toFixed(0)}% ${l}%)`;
+const pal=x=>{if(!x.pal){const [h,s]=hsl(x.c);x.pal=[luz(h,s,60),luz((h+32)%360,s,68),luz((h+325)%360,s,64),luz(h,s,76)]}return x.pal};
+/* Con la captura ya cargada, tres de las manchas toman los colores más vivos de la imagen */
+const muestra=(x,img)=>{if(x.vista)return;x.vista=1;try{
+ const c=document.createElement('canvas');c.width=c.height=6;const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(img,0,0,6,6);
+ const d=g.getImageData(0,0,6,6).data,px=[];
+ for(let i=0;i<d.length;i+=4){const [h,s,l]=hsl('#'+((1<<24)|(d[i]<<16)|(d[i+1]<<8)|d[i+2]).toString(16).slice(1));if(l>8&&l<94)px.push([h,s,l])}
+ px.sort((a,b)=>b[1]-a[1]);const p=pal(x),usados=[hsl(x.c)[0]];let n=1;
+ for(const [h,s] of px){if(n>3||s<16)break;if(usados.some(u=>Math.min(Math.abs(u-h),360-Math.abs(u-h))<24))continue;usados.push(h);p[n]=luz(h,s,[68,64,74][n-1]);n++}
+ if(luzDe===x){luzDe=null;luzPon(x)}}catch(e){}};
+const capas=[...document.querySelectorAll('.amb i')];let capa=0,luzDe=0,genLuz=null;
+const luzPon=x=>{if(luzDe===x)return;luzDe=x;const sig=capas[capa^=1];
+ for(let i=0;i<4;i++)x?sig.style.setProperty('--c'+(i+1),(x.pal||pal(x))[i]):sig.style.removeProperty('--c'+(i+1));
+ sig.classList.add('on');capas[capa^1].classList.remove('on')};
+
+/* ---- Tarjetas ---- */
+const acts=(x,j)=>{let h='';
+ if(x.w)h+=`<button type="button" class="btn k" data-w="${esc(x.w)}" data-n="${esc(x.n)}">${j?'Jugar aquí':'Usar aquí'}</button>`;
+ if(x.a)h+=`<a class="btn${x.w?'':' k'}" href="${esc(x.a)}">Descargar APK</a>`;
+ if(x.r)h+=`<a class="tx" href="${GH+encodeURIComponent(x.r)}">Ver código</a>`;
+ return h?`<div class="acts">${h}</div>`:'<p class="soon">Próximamente</p>'};
+const cov=(x,j)=>{
+ const dentro=(x.i?`<img src="${esc(x.i)}" alt="${x.w?'':'Captura de '+esc(x.n)}" loading="lazy" decoding="async">`:`<span class="word" aria-hidden="true">${esc(x.n.split(' ')[0])}</span>`)+(x.w?`<span class="here glass frost">${j?'Se juega aquí':'Se usa aquí'}</span>`:'');
+ return x.w?`<button type="button" class="cov" style="--c:${esc(x.c)}" data-w="${esc(x.w)}" data-n="${esc(x.n)}" aria-label="${j?'Jugar':'Usar'} ${esc(x.n)} aquí">${dentro}</button>`:`<div class="cov" style="--c:${esc(x.c)}">${dentro}</div>`};
+const tier=x=>x.s==='En diseño'?'idea':'play';
+const card=j=>(x,n)=>`<article class="card glass rv" data-p="${TODO.findIndex(t=>t[0]===x)}"${x.r&&!x.a?` data-r="${esc(x.r)}"`:''}${x.k?` data-k="${esc(x.k)}" style="view-transition-name:app${n}"`:''}>${cov(x,j)}<div class="bd"><h3>${esc(x.n)}</h3><p class="meta">${esc(x.p)}. ${esc(x.s||'En desarrollo')}.</p><p class="d">${esc(x.d)}</p>${acts(x,j)}</div></article>`;
+const jugables=JUEGOS.filter(x=>tier(x)==='play').sort((a,b)=>!!b.w-!!a.w),ideas=JUEGOS.filter(x=>tier(x)==='idea');
+$('lj-play').innerHTML=jugables.map(card(1)).join('');
+$('lj-idea').innerHTML=ideas.map(x=>`<li${x.i?' class="con"':''}>${x.i?`<img src="${esc(x.i)}" alt="" loading="lazy" decoding="async">`:''}<strong>${esc(x.n)}</strong><p>${esc(x.d)}</p><span>${esc(x.p)}</span></li>`).join('');
+$('lj-idea').hidden=$('lj-sub').hidden=!ideas.length;
+$('la').innerHTML=APPS.map(card(0)).join('');
+$('lab').innerHTML=LAB.map(n=>`<a href="${GH+encodeURIComponent(n)}">${esc(n)}</a>`).join(' ')+' ';
+/* Capturas: las verticales (de celular) se acomodan distinto que las horizontales */
+const mide=(img,x)=>{const ok=()=>{img.classList.toggle('tall',img.naturalHeight>img.naturalWidth);muestra(x,img)};img.complete&&img.naturalWidth?ok():img.addEventListener('load',ok,{once:true})};
+document.querySelectorAll('.card').forEach(c=>{const x=TODO[c.dataset.p][0],img=c.querySelector('.cov img');if(img)mide(img,x)});
+/* «Leer más» solo donde la descripción no cabe en tres renglones */
+const masTexto=()=>document.querySelectorAll('.card:not(.open) .d').forEach(d=>{const sobra=d.scrollHeight>d.clientHeight+2,b=d.nextElementSibling;
+ if(sobra&&!b.classList.contains('mas'))d.insertAdjacentHTML('afterend','<button type="button" class="mas" aria-expanded="false">Leer más</button>');
+ else if(!sobra&&b.classList.contains('mas'))b.remove()});
+document.addEventListener('click',e=>{const b=e.target.closest('.mas');if(!b)return;const on=b.closest('.card').classList.toggle('open');b.textContent=on?'Leer menos':'Leer más';b.setAttribute('aria-expanded',on)});
+(document.fonts?document.fonts.ready:Promise.resolve()).then(masTexto);let rz=0;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(masTexto,200)});
+
+/* ---- Nombre: las letras se enfocan una por una ---- */
+{let i=0;$('nombre').setAttribute('aria-label','René Salas');$('nombre').querySelectorAll('span').forEach(s=>{s.setAttribute('aria-hidden','true');s.innerHTML=[...s.textContent].map(c=>`<b style="--i:${i++}">${esc(c)}</b>`).join('')})}
+
+/* ---- Ventana para jugar o usar ---- */
+const vis=$('vis'),vfr=$('vfr');
+const pausa=()=>{root.classList.toggle('enc',vis.open);vrun()};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(!b)return;
+ $('vt').textContent=b.dataset.n;vfr.title=b.dataset.n;vfr.src=b.dataset.w;$('vfull').href=b.dataset.w;vis.showModal();pausa();vfr.focus()});
+$('vcerrar').addEventListener('click',()=>vis.close());
+vis.addEventListener('close',()=>{vfr.src='about:blank';pausa()});
+
+/* ---- Vitrina de la portada: pasa sola por los proyectos con captura ---- */
+const SHOW=TODO.filter(([x])=>x.i&&x.s!=='En diseño'),vit=$('vit'),vimgs=[...$('vimg').querySelectorAll('img')];
+let si=-1,vcapa=0,vt=0,enPortada=true,quieto=false;const VT=5500;
+const vshow=i=>{si=(i+SHOW.length)%SHOW.length;const [x,j]=SHOW[si],img=vimgs[vcapa^=1],old=vimgs[vcapa^1];
+ $('vimg').style.setProperty('--c',x.c);img.className='';img.src=x.i;
+ const listo=()=>{if(SHOW[si][0]!==x)return;img.classList.toggle('tall',img.naturalHeight>img.naturalWidth);void img.offsetWidth;img.classList.add('on');old.classList.remove('on');muestra(x,img)};
+ img.complete&&img.naturalWidth?listo():(img.onload=listo);
+ $('vn').textContent=x.n;$('vk').textContent=(j?'Juego':'App')+'. '+x.p;
+ $('vgo').innerHTML=x.w?`<button type="button" class="btn k" data-w="${esc(x.w)}" data-n="${esc(x.n)}">${j?'Jugar aquí':'Usar aquí'}</button>`:x.a?`<a class="btn k" href="${esc(x.a)}">Descargar APK</a>`:x.r?`<a class="btn k" href="${GH+encodeURIComponent(x.r)}">Ver código</a>`:'';
+ if(enPortada)luzPon(x);vrun(true)};
+function vrun(reinicia){clearTimeout(vt);const va=!calm&&enPortada&&!quieto&&!vis.open&&!document.hidden&&SHOW.length>1;
+ if(reinicia){vit.classList.remove('run');void vit.offsetWidth}
+ vit.classList.toggle('run',!calm&&SHOW.length>1);vit.classList.toggle('hold',!va);
+ if(va)vt=setTimeout(()=>vshow(si+1),VT)}
+/* Al pausar y reanudar, la vuelta empieza de nuevo para que la barra y el cambio vayan a la par */
+const vpausa=q=>{quieto=q;vrun(!q)};
+vit.style.setProperty('--t',VT+'ms');
+if(SHOW.length){$('vprev').addEventListener('click',()=>vshow(si-1));$('vnext').addEventListener('click',()=>vshow(si+1));
+ vit.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')vpausa(true)});vit.addEventListener('pointerleave',()=>vpausa(false));
+ vit.addEventListener('focusin',()=>vpausa(true));vit.addEventListener('focusout',e=>{if(!vit.contains(e.relatedTarget))vpausa(false)});
+ document.addEventListener('visibilitychange',()=>vrun(true));vshow(0)}
+else vit.hidden=true;
+if(SHOW.length<2)$('vprev').hidden=$('vnext').hidden=true;
+
+/* ---- APK: si un repo publica uno en sus Releases, el botón «Descargar APK» sale solo ---- */
+const apk=async x=>{const k='apk2:'+x.r;let u;
+ try{const c=JSON.parse(localStorage.getItem(k)||'null');if(c&&Date.now()-c.t<432e5)u=c.u}catch(e){}
+ if(u===undefined){try{const r=await fetch('https://api.github.com/repos/renesalascold-rgb/'+encodeURIComponent(x.r)+'/releases/latest',{headers:{Accept:'application/vnd.github+json'}});
+   if(r.status===404)u='';else if(r.ok){const a=((await r.json()).assets||[]).find(a=>/\.apk$/i.test(a.name));u=a?a.browser_download_url:''}else return}catch(e){return}
+  try{localStorage.setItem(k,JSON.stringify({t:Date.now(),u}))}catch(e){}}
+ if(!u||!u.startsWith(GH))return;
+ document.querySelectorAll('.card[data-r]').forEach(c=>{if(c.dataset.r!==x.r||c.querySelector('.apk'))return;const b=document.createElement('a'),ac=c.querySelector('.acts');
+  b.className='btn apk'+(ac.querySelector('.btn')?'':' k');b.href=u;b.textContent='Descargar APK';const g=ac.querySelector('.tx');g?g.before(b):ac.append(b)});};
+TODO.map(t=>t[0]).filter(x=>x.r&&!x.a&&x.s!=='En diseño').forEach(apk);
+
+/* ---- Filtro de apps ---- */
+const fb=[...$('filt').querySelectorAll('button')];
+fb.forEach(b=>b.addEventListener('click',()=>{const f=b.dataset.f;
+ const go=()=>{fb.forEach(o=>o.setAttribute('aria-pressed',String(o===b)));$('la').querySelectorAll('.card').forEach(c=>{c.hidden=!!f&&c.dataset.k!==f;c.classList.remove('rv','in')});masTexto()};
+ if(!calm&&document.startViewTransition)document.startViewTransition(go);else go()}));
+
+/* ---- Entradas al bajar ---- */
+const rvs=[...document.querySelectorAll('.rv')];
+if(!calm&&'IntersectionObserver' in window){
+ const io=new IntersectionObserver(es=>{let i=0;es.forEach(e=>{if(!e.isIntersecting)return;const t=e.target;io.unobserve(t);t.style.setProperty('--i',i++);t.classList.add('in');setTimeout(()=>t.classList.remove('rv','in'),1500)})},{threshold:.12,rootMargin:'0px 0px -5% 0px'});
+ rvs.forEach(el=>io.observe(el));
+}else rvs.forEach(el=>el.classList.remove('rv'));
+
+/* ---- Menú: marca la sección donde vas ---- */
+const lks=$('links'),ln=[...lks.querySelectorAll('a')];
+const centra=a=>{if(lks.scrollWidth<=lks.clientWidth)return;const r=a.getBoundingClientRect(),l=lks.getBoundingClientRect(),x=lks.scrollLeft+r.left-l.left-(lks.clientWidth-r.width)/2;if(Math.abs(lks.scrollLeft-x)>2)lks.scrollTo({left:x,behavior:calm?'auto':'smooth'})};
+if('IntersectionObserver' in window){
+ const so=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;ln.forEach(a=>{const on=a.hash==='#'+e.target.id;if(on){if(!a.hasAttribute('aria-current')){a.setAttribute('aria-current','true');centra(a)}}else a.removeAttribute('aria-current')})}),{rootMargin:'-45% 0px -50% 0px'});
+ ln.forEach(a=>{const s=document.querySelector(a.hash);if(s)so.observe(s)});
+ so.observe($('top'));
+
+ /* La luz de fondo sigue a lo que queda al centro de la pantalla: en la portada, la vitrina; en juegos y apps, la tarjeta;
+    en lo demás vuelve a blanco y negro. */
+ new IntersectionObserver(es=>es.forEach(e=>{enPortada=e.isIntersecting;if(enPortada&&si>=0)luzPon(SHOW[si][0]);vrun(true)}),{threshold:.3}).observe($('top'));
+ const centro=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting||enPortada)return;const p=e.target.dataset.p;luzPon(p!==undefined?TODO[p][0]:e.target.id==='sopren'?genLuz:null)}),{rootMargin:'-46% 0px -46% 0px'});
+ document.querySelectorAll('.card,#lj-idea,#sopren,#foto,#contacto').forEach(el=>centro.observe(el));
+}
+
+/* ---- Brillo del cristal: sigue al cursor, y la tarjeta le da su color al fondo ---- */
+if(hover){
+ document.addEventListener('pointermove',e=>{const c=e.target.closest?.('.card');if(!c)return;const r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left).toFixed(0)+'px');c.style.setProperty('--my',(e.clientY-r.top).toFixed(0)+'px')});
+ document.addEventListener('pointerover',e=>{const c=e.target.closest?.('.card');if(c&&!enPortada)luzPon(TODO[c.dataset.p][0])});
+}
+
+/* ---- Sopren: cada género pinta el fondo de su color ---- */
+const GEN=[{k:'rock',n:'Rock',c:'#e63946',t:'Guitarras arriba y a todo volumen.'},{k:'ranchero',n:'Ranchero movido',c:'#f4b400',t:'Para que nadie se quede sentado.'},{k:'regional',n:'Regional mexicano',c:'#2a9d4b',t:'Lo de casa, con todo el sentimiento.'},{k:'bigband',n:'Big band',c:'#1d4ed8',t:'Traje, orquesta y el estilo de los crooners de antes.'}];
+const gen=$('gen'),frase=$('frase');
+gen.innerHTML=GEN.map(g=>`<button type="button" aria-pressed="false" data-g="${g.k}">${esc(g.n)}</button>`).join('');
+gen.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const g=GEN[[...gen.children].indexOf(b)];
+ [...gen.children].forEach(o=>o.setAttribute('aria-pressed',String(o===b)));frase.textContent=g.t;genLuz=g;luzPon(g);
+ if(!calm){frase.classList.remove('cambia');void frase.offsetWidth;frase.classList.add('cambia')}});
+
+/* ---- Fotos: tira de álbumes y visor ---- */
+const lb=$('lb');let set=[],at=0;
+const show=i=>{at=(i+set.length)%set.length;const p=set[at];$('lbi').src=p.f;$('lbi').alt=p.t||'Foto de René Salas';$('lbt').textContent=p.t||'';$('lbk').textContent=p.n>1?`${p.j} de ${p.n}`:'';$('lbp').hidden=$('lbn').hidden=set.length<2};
+const openLb=(s,i)=>{set=s;show(i);lb.showModal()};
+$('lbp').addEventListener('click',()=>show(at-1));$('lbn').addEventListener('click',()=>show(at+1));$('lbc').addEventListener('click',()=>lb.close());
+lb.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')show(at-1);if(e.key==='ArrowRight')show(at+1)});
+lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
+const rollo=$('rollo');
+const ruta=x=>/[/.]/.test(x)?[x,x]:[`fotos/ig/${x}.webp`,`fotos/ig/min/${x}.webp`];
+const ALB=FOTOS.map(a=>({...a,f:[].concat(a.f).map(ruta)}));
+/* Las fotos toman color al pasar por el centro de la tira */
+const color='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('c',e.isIntersecting)),{root:rollo,rootMargin:'0px -24% 0px -24%'}):null;
+let fvis=ALB,plano=[];
+const pinta=()=>{
+ plano=[];const ini=[];
+ fvis.forEach(a=>{ini.push(plano.length);a.f.forEach(([f],j)=>plano.push({f,t:[a.t,a.l].filter(Boolean).join(', '),j:j+1,n:a.f.length}))});
+ color?.disconnect();
+ rollo.innerHTML=fvis.map((a,i)=>`<button type="button" class="fr" data-i="${ini[i]}" aria-label="Ver ${a.f.length>1?a.f.length+' fotos':'foto'}: ${esc(a.t||'')}"><span class="ph"><img src="${esc(a.f[0][1])}" alt="" loading="lazy" decoding="async" draggable="false">${a.f.length>1?`<span class="num">${a.f.length} fotos</span>`:''}</span>${a.t?`<span class="pie">${esc(a.t)}${a.l?`<small>${esc(a.l)}</small>`:''}</span>`:''}</button>`).join('');
+ rollo.scrollLeft=0;rollo.querySelectorAll('.fr').forEach(b=>color?color.observe(b):b.classList.add('c'));
+ $('fcuenta').textContent=`${fvis.length} ${fvis.length===1?'álbum':'álbumes'}, ${plano.length} fotos.`};
+if(ALB.length){
+ const temas=[...new Set(ALB.map(a=>a.k).filter(Boolean))],ff=$('ffilt');
+ if(temas.length>1){ff.hidden=false;ff.innerHTML=`<button type="button" aria-pressed="true" data-k="">Todas</button>`+temas.map(k=>`<button type="button" aria-pressed="false" data-k="${esc(k)}">${esc(FOTO_TEMAS[k]||k)}</button>`).join('');
+  ff.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ff.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));const k=b.dataset.k;fvis=k?ALB.filter(a=>a.k===k):ALB;pinta()})}
+ pinta()}
+else{rollo.hidden=true;$('aviso').hidden=false}
+let mv=0;
+rollo.addEventListener('click',e=>{const b=e.target.closest('button.fr');if(b&&mv<6)openLb(plano,+b.dataset.i)});
+{let x0=0,s0=0,on=0;rollo.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;on=1;mv=0;x0=e.clientX;s0=rollo.scrollLeft});
+ addEventListener('pointermove',e=>{if(!on)return;mv=Math.abs(e.clientX-x0);if(mv>5)rollo.classList.add('drag');rollo.scrollLeft=s0-(e.clientX-x0)});
+ addEventListener('pointerup',()=>{on=0;rollo.classList.remove('drag')})}
+if(SOPREN_FOTOS.length){const p=$('polas');p.hidden=false;p.innerHTML=SOPREN_FOTOS.map((x,i)=>`<button type="button" class="pola glass" data-i="${i}" aria-label="Ampliar foto${x.t?': '+esc(x.t):''}"><img src="${esc(x.f)}" alt="${esc(x.t||'Sopren cantando')}" loading="lazy" decoding="async">${esc(x.t||'')}</button>`).join('');p.addEventListener('click',e=>{const b=e.target.closest('.pola');if(b)openLb(SOPREN_FOTOS,+b.dataset.i)})}
+
+/* ---- Si llegaron con un enlace a una sección (por ejemplo #apps), ir ahí ya con todo dibujado.
+        Los enlaces viejos a secciones que ya no existen llevan a la más cercana. ---- */
+const VIEJOS={'#teixnematli':'#apps','#probar':'#apps','#origen':'#top'};
+if(location.hash.length>1){let t=null,toco=0;try{t=document.querySelector(VIEJOS[location.hash]||location.hash)}catch(e){}
+ if(t){let yo=-1;const ir=()=>{if(toco)return;t.scrollIntoView({behavior:'instant'});yo=scrollY};['wheel','touchstart','keydown','pointerdown'].forEach(e=>addEventListener(e,()=>{toco=1},{once:true,passive:true}));
+  addEventListener('scroll',()=>{if(yo>=0&&Math.abs(scrollY-yo)>40)toco=1},{passive:true});
+  ir();addEventListener('load',ir);document.fonts&&document.fonts.ready.then(ir);setTimeout(ir,1200);setTimeout(()=>{toco=1},4000)}}
+}</script>
+</body>
+</html>

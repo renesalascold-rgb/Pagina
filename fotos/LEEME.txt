@@ -1,0 +1,17 @@
+Aquí van tus fotos.
+
+Las de Instagram ya están en fotos/ig/ (grandes) y fotos/ig/min/ (miniaturas para la tira).
+
+Para agregar más:
+1. Sube tus fotos en .jpg o .webp (de preferencia de menos de 400 KB y unos 1400 px de lado largo).
+   Si las pones en fotos/ig/ con su miniatura del mismo nombre en fotos/ig/min/, basta con el nombre sin .webp.
+   Si las pones en otra carpeta, usa la ruta completa.
+2. Abre index.html, busca «EDITA AQUÍ» y agrega un renglón por álbum en FOTOS:
+
+     {t:'Madero de noche',k:'lugares',d:'2026-12-20',f:['fotos/centro-1.jpg','fotos/centro-2.jpg']},
+
+   t = título, k = tema (retratos, halloween, muertos, box, lugares; puedes inventar otro y nombrarlo en FOTO_TEMAS),
+   d = fecha, f = las fotos del álbum (la primera es la portada).
+
+   En SOPREN_FOTOS (fotos debajo de la sección de Sopren), una foto por renglón:
+     {f:'fotos/sopren-1.jpg',t:'En el salón'},
