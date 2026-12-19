@@ -40,11 +40,10 @@ La página revisa sola los Releases de cada repo (campo `r`). Si el último Rele
 el botón «Descargar APK» aparece sin tocar `index.html`. Hoy publican su APK en Releases `Music`
 y `Ejercicio` (Rep, uno nuevo con cada cambio en `main`); los demás lo dejan como artefacto de Actions, que no se puede enlazar para visitantes.
 
-### APK de La taquería
+### La taquería
 
-Lo arma este mismo repo: cada cambio en `juegos/taqueria/` que llega a `main` dispara `.github/workflows/taqueria-apk.yml`,
-que lo empaqueta con Capacitor (carpeta `android-taqueria/`) y lo publica en el Release `taqueria`. Enlace fijo:
-https://github.com/renesalascold-rgb/Pagina/releases/download/taqueria/LaTaqueria.apk
+Vive en su propio repo, [LaTaqueria](https://github.com/renesalascold-rgb/LaTaqueria) (Godot). Ese repo publica la versión web
+en su GitHub Pages y un Release con el APK en cada cambio a `main`; la tarjeta solo apunta ahí (`r` y `w`).
 
 ### Enlace corto para descargar Rep
 
@@ -84,7 +83,6 @@ En la página se abre como las demás, con el botón «Usar aquí» de su tarjet
 | `juegos/linaje/` | Exportación web de Godot del repo `Linaje` (preset «Web», sin hilos) |
 | `juegos/motor/` | El motor de Godot 4.8 para web, compartido por los juegos de Godot |
 | `juegos/ha-lugar/` | Copia del repo `ha-lugar` (sin `arte/` ni `pruebas/`) |
-| `juegos/taqueria/` | La taquería: el juego vive aquí mismo (HTML y JavaScript, sin compilar). El APK de Android se arma con Capacitor a partir de esta carpeta |
 | `apps/memo/`, `apps/arco/`, `apps/rep/` | Copia de la carpeta `www/` de `Memo-`, `Arco` y `Ejercicio` |
 | `apps/ahorro-a-golpes/` | Copia del `index.html` de `ahorro-a-golpes` |
 
