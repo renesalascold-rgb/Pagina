@@ -26,28 +26,36 @@ Todo está en un solo archivo: `index.html`.
 
 1. Abre `index.html` y busca `EDITA AQUÍ`.
 2. Copia un renglón de `JUEGOS` o de `APPS` y cambia los datos.
-3. En `r` pon el nombre del repo de GitHub, o `null` si todavía no tiene. La página ya no muestra enlaces a GitHub: `r` solo sirve para buscar el APK en sus Releases.
-4. Si corre en el navegador, pon en `w` su carpeta (por ejemplo `apps/memo/`): sale el botón para abrirlo en una ventana.
-5. Si tiene APK, pon en `a` el enlace de descarga: sale el botón «Descargar APK».
-6. Si tienes una captura, guárdala en `img/` y pon su ruta en `i` (por ejemplo `img/memo.webp`): las horizontales se muestran completas
+3. Si corre en el navegador, pon en `w` su carpeta (por ejemplo `apps/memo/`): sale el botón para abrirlo en una ventana.
+4. Si tiene APK, guárdalo en `descargar/apk/` y pon su ruta en `a`: sale el botón «Descargar APK».
+5. Si tienes una captura, guárdala en `img/` y pon su ruta en `i` (por ejemplo `img/memo.webp`): las horizontales se muestran completas
    y las verticales como un celular. Con captura, el proyecto también entra a la vitrina de la portada.
-7. Si en `s` pones `En diseño`, el juego baja solo a la lista «En diseño», con su imagen en chico.
-8. Si no hay captura, la portada muestra el nombre en grande sobre el color `c`.
+6. Si en `s` pones `En diseño`, el juego baja solo a la lista «En diseño», con su imagen en chico.
+7. Si no hay captura, la portada muestra el nombre en grande sobre el color `c`.
 
 ## Botón «Descargar APK»
 
-La página revisa sola los Releases de cada repo (campo `r`). Si el último Release trae un archivo `.apk`,
-el botón «Descargar APK» aparece sin tocar `index.html`. Hoy publican su APK en Releases `Music`
-y `Ejercicio` (Rep, uno nuevo con cada cambio en `main`); los demás lo dejan como artefacto de Actions, que no se puede enlazar para visitantes.
+Los APK viven aquí, en `descargar/apk/`, para que los repos de las apps puedan ser privados. El nombre del archivo no lleva
+versión, así el enlace nunca cambia. Para actualizar una app, baja el APK del último Release de su repo y reemplaza el archivo.
 
-### La taquería
+| Archivo | Repo | Versión |
+| --- | --- | --- |
+| `UltimaFogata.apk` | `UltimaFogata` | v1.20 |
+| `LaTaqueria.apk` | `LaTaqueria` | v1.1 |
+| `Linaje.apk` | `Linaje` | v1.17 |
+| `Memo.apk` | `Memo-` | v1.7 |
+| `Cuicacalli.apk` | `Music` | build-7 |
+| `Arco.apk` | `Arco` | v1.11 |
+| `Rep.apk` | `Ejercicio` | v1.28 |
+| `Costup.apk` | `costuapp` | v1.9 |
+| `HerreroApp.apk` | `HerreroApp` | v1.41 |
+| `FotoShow.apk` | `FotoShow` | v1.3 |
 
-Vive en su propio repo, [LaTaqueria](https://github.com/renesalascold-rgb/LaTaqueria) (Godot). Ese repo publica la versión web
-en su GitHub Pages y un Release con el APK en cada cambio a `main`; la tarjeta solo apunta ahí (`r` y `w`).
+GitHub no acepta archivos de más de 100 MB, y cada versión nueva se queda en el historial del repo.
 
 ### Enlace corto para descargar Rep
 
-La carpeta `descargar/rep/` manda directo al APK más nuevo de Rep. Sirve para tu perfil, historias y videos:
+La carpeta `descargar/rep/` descarga `descargar/apk/Rep.apk`. Sirve para tu perfil, historias y videos:
 https://renesalascold-rgb.github.io/Pagina/descargar/rep/
 
 ## Enlace corto `probar/`
@@ -80,17 +88,15 @@ En la página se abre como las demás, con el botón «Usar aquí» de su tarjet
 
 | Carpeta | De dónde sale |
 | --- | --- |
-| `juegos/linaje/` | Exportación web de Godot del repo `Linaje` (preset «Web», sin hilos) |
+| `juegos/linaje/`, `juegos/ultima-fogata/`, `juegos/taqueria/` | Exportación web de Godot de los repos `Linaje`, `UltimaFogata` y `LaTaqueria` (preset «Web», sin hilos) |
 | `juegos/motor/` | El motor de Godot 4.8 para web, compartido por los juegos de Godot |
-| `juegos/ha-lugar/` | Copia del repo `ha-lugar` (sin `arte/` ni `pruebas/`) |
+| `juegos/ha-lugar/` | Copia del repo `ha-lugar` (sin `arte/` ni `pruebas/`). En `js/config.js`, `PUBLICO` apunta a esta página |
 | `apps/memo/`, `apps/arco/`, `apps/rep/` | Copia de la carpeta `www/` de `Memo-`, `Arco` y `Ejercicio` |
 | `apps/ahorro-a-golpes/` | Copia del `index.html` de `ahorro-a-golpes` |
 
-Última Fogata no se copia aquí: su repo la publica solo en su propio GitHub Pages
-(`https://renesalascold-rgb.github.io/UltimaFogata/`) con cada cambio en `main`, y la página la abre desde ahí.
-
-Cuando uno cambie, vuelve a copiar su carpeta. Para Linaje: en Godot, Proyecto > Exportar > Web, y de lo exportado
-copia `index.pck` como `juegos/linaje/linaje.pck` (y actualiza su tamaño en `fileSizes` dentro de `juegos/linaje/index.html`).
+Cuando uno cambie, vuelve a copiar su carpeta. Para los juegos de Godot: Proyecto > Exportar > Web, y de lo exportado copia
+`index.pck` sobre el `.pck` de su carpeta (por ejemplo `juegos/linaje/linaje.pck`) y actualiza su tamaño en `fileSizes`,
+dentro del `index.html` de esa carpeta.
 Si cambias de versión de Godot, también hay que cambiar `juegos/motor/`.
 
 ## Ko-fi

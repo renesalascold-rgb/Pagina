@@ -498,7 +498,6 @@ dialog[open]::backdrop{animation:velo .45s ease}
 <script src="vendor/gsap/gsap.min.js"></script>
 <script src="vendor/gsap/ScrollTrigger.min.js"></script>
 <script>{
-const GH='https://github.com/renesalascold-rgb/';
 
 /* ===== EDITA AQUÍ =====
    Para agregar un juego o app, copia un renglón y cambia los datos:
@@ -506,33 +505,31 @@ const GH='https://github.com/renesalascold-rgb/';
    c = color del proyecto: pinta su portada y la luz de fondo de la página cuando se está viendo,
    p = plataforma, s = estado ('En diseño' lo manda a la lista «En diseño», con su imagen en chico),
    d = descripción,
-   r = nombre del repo en GitHub (o null si aún no tiene),
    k = tema de la app (estudio, musica, vida, taller, foto),
    i = captura para la portada, guardada en la carpeta img/ (opcional). Con captura, el proyecto también sale en la vitrina de la portada;
        sin captura, la portada muestra su nombre en grande sobre su color,
    w = carpeta o dirección donde corre en el navegador (se abre en una ventana),
    v = 1 para que salga en la vitrina de favoritos (necesita captura en i),
-   a = enlace para descargar el APK (opcional). Si el repo publica un .apk en sus Releases de GitHub,
-       el botón «Descargar APK» sale solo y no hace falta ponerlo aquí. */
+   a = APK para descargar, guardado en descargar/apk/ (opcional): sale el botón «Descargar APK». */
 const JUEGOS=[
- {n:'Última Fogata',v:1,c:'#ff7a00',p:'Web y Android · Godot',d:'Supervivencia zombie en pixel art: juntas recursos, construyes tu refugio y lo defiendes de noche. Armas que se rompen, objetos escondidos al azar, perks y multijugador en red local y por internet.',r:'UltimaFogata',w:'https://renesalascold-rgb.github.io/UltimaFogata/',i:'img/ultima-fogata.webp'},
- {n:'Ha lugar',c:'#1d4ed8',p:'Web · Android y PC',d:'Duelo de preguntas reales de Derecho en un juzgado, con un profesor como host. Pixel art, power-ups y humor mexicano: divertido pero educativo.',r:'ha-lugar',w:'juegos/ha-lugar/',i:'img/ha-lugar.webp'},
- {n:'Linaje',v:1,c:'#2a9d4b',p:'Web y Android · Godot',d:'Evolución de especies en pixel art: empiezas como célula en el mar y llegas a la tierra, la tribu, las naciones y el espacio. Lo que haces decide en qué te conviertes. Versión 0.8: el espacio trae guías, minijuegos y regatear en el mercado.',r:'Linaje',w:'juegos/linaje/',i:'img/linaje.webp'},
- {n:'Casi nada',c:'#33553d',p:'Web · Pixel art · Historia',d:'Una historia corta y grotesca sobre la soledad en el trabajo. Decides una sola vez cómo vivir: ser de piedra, tenerlo todo o casi nada. Después solo vives noventa días: caminas, contestas correos, haces mole con tu mamá. Al final ves en cámara rápida las otras dos vidas.',r:'casinada',w:'juegos/casi-nada/',i:'img/casi-nada.webp'},
- {n:'La taquería',v:1,c:'#ff4fa3',p:'Web y Android · Godot · Pixel art',d:'Tycoon de taquerías con el mapa real de la CDMX: empiezas con el puesto de Doña Chela en Iztapalapa y llegas a Polanco. Contratas taqueros, armas el menú, decides precio y carne, aguantas a los rivales y tus gerentes venden aunque cierres el juego. Con voces, casa de Infonavit, coches y arrancones.',r:'LaTaqueria',w:'https://renesalascold-rgb.github.io/LaTaqueria/',i:'img/taqueria.webp'}
+ {n:'Última Fogata',v:1,c:'#ff7a00',p:'Web y Android · Godot',d:'Supervivencia zombie en pixel art: juntas recursos, construyes tu refugio y lo defiendes de noche. Armas que se rompen, objetos escondidos al azar, perks y multijugador en red local y por internet.',a:'descargar/apk/UltimaFogata.apk',w:'juegos/ultima-fogata/',i:'img/ultima-fogata.webp'},
+ {n:'Ha lugar',c:'#1d4ed8',p:'Web · Android y PC',d:'Duelo de preguntas reales de Derecho en un juzgado, con un profesor como host. Pixel art, power-ups y humor mexicano: divertido pero educativo.',w:'juegos/ha-lugar/',i:'img/ha-lugar.webp'},
+ {n:'Linaje',v:1,c:'#2a9d4b',p:'Web y Android · Godot',d:'Evolución de especies en pixel art: empiezas como célula en el mar y llegas a la tierra, la tribu, las naciones y el espacio. Lo que haces decide en qué te conviertes. Versión 0.8: el espacio trae guías, minijuegos y regatear en el mercado.',a:'descargar/apk/Linaje.apk',w:'juegos/linaje/',i:'img/linaje.webp'},
+ {n:'Casi nada',c:'#33553d',p:'Web · Pixel art · Historia',d:'Una historia corta y grotesca sobre la soledad en el trabajo. Decides una sola vez cómo vivir: ser de piedra, tenerlo todo o casi nada. Después solo vives noventa días: caminas, contestas correos, haces mole con tu mamá. Al final ves en cámara rápida las otras dos vidas.',w:'juegos/casi-nada/',i:'img/casi-nada.webp'},
+ {n:'La taquería',v:1,c:'#ff4fa3',p:'Web y Android · Godot · Pixel art',d:'Tycoon de taquerías con el mapa real de la CDMX: empiezas con el puesto de Doña Chela en Iztapalapa y llegas a Polanco. Contratas taqueros, armas el menú, decides precio y carne, aguantas a los rivales y tus gerentes venden aunque cierres el juego. Con voces, casa de Infonavit, coches y arrancones.',a:'descargar/apk/LaTaqueria.apk',w:'juegos/taqueria/',i:'img/taqueria.webp'}
 ];
 const APPS=[
- {n:'Teixnematli',v:1,c:'#1d4ed8',k:'estudio',p:'Android',s:'En prueba en Google Play',d:'Apuntes conectados por materia, como un mapa: notas enlazadas, imágenes y tarjetas de repaso.',r:null,w:'teixnematli/index.html',i:'img/teixnematli.webp'},
- {n:'Amoxcalli',c:'#7b5cff',k:'estudio',p:'Android',d:'«Casa de los libros» en náhuatl. Tu biblioteca de EPUB, PDF y videos, sin anuncios ni cuentas: pasas página con las teclas de volumen, eliges el estilo del cambio de hoja (deslizar, hoja que gira o fundido), lees PDF página por página y la portada crece hasta volverse el libro.',r:null,i:'img/amoxcalli.webp'},
- {n:'Memo',c:'#e63946',k:'musica',p:'Web y Android',d:'Memoriza letras de canciones con repaso activo: oculta palabras, deja solo las primeras letras, tarjetas de repaso y modo escenario. Ahora con look de escenario retro, 4 minijuegos de memoria (Arma el verso, Memorama, Palabra perdida y Ordena las líneas), XP y niveles de Aficionado a Leyenda, y un widget con tu verso del día.',r:'Memo-',w:'apps/memo/',i:'img/memo-portada.webp'},
- {n:'Cuicacalli',c:'#ff7a00',k:'musica',p:'Android',d:'«Casa del canto» en náhuatl. Tu música sin anuncios ni internet: carpetas y playlists, letras sincronizadas, ecualizador y temporizador. Personalízala a tu gusto: temas con nombres en náhuatl, color libre, fondo vivo con la portada o una foto tuya, y portadas como disco que gira.',r:'Music',a:'https://github.com/renesalascold-rgb/Music/releases/latest/download/Cuicacalli.apk',i:'img/cuicacalli.webp'},
- {n:'Arco',c:'#8a4b2a',k:'musica',p:'Web y Android',d:'Aprende violín: lecciones, afinador, metrónomo y práctica con el micrófono.',r:'Arco',w:'apps/arco/',i:'img/arco.webp'},
- {n:'Grabadora con teleprompter',c:'#c1121f',k:'musica',p:'Linux y Android',d:'Graba leyendo tu guion en un teleprompter y mejora las frecuencias de tu voz.',r:null,i:'img/grabadora.webp'},
- {n:'Rep',c:'#2a9d4b',k:'vida',p:'Web y Android',d:'Registra tus rutinas de calistenia y gym: más de 120 ejercicios animados, con las máquinas más usadas del gimnasio.',r:'Ejercicio',w:'apps/rep/',i:'img/rep.webp',a:'https://github.com/renesalascold-rgb/Ejercicio/releases/latest/download/Rep.apk'},
- {n:'Ahorro a golpes',c:'#ffb703',k:'vida',p:'Web',d:'Tus metas de ahorro son villanos de cómic: véncelos con XP, rachas y notificaciones.',r:'ahorro-a-golpes',w:'apps/ahorro-a-golpes/',i:'img/ahorro.webp'},
- {n:'Costup',c:'#ff4fa3',k:'taller',p:'Android · Sin internet',d:'Aprende costura: tutoriales, moldes según tus medidas, perfiles de medidas y trucos. Más de 50 diseños de mujer y hombre.',r:'costuapp',i:'img/costup.webp'},
- {n:'HerreroApp',v:1,c:'#455a64',k:'taller',p:'Android',d:'Diseña tus propios muebles y estructuras de herrería minimalistas, con planos y cortes.',r:'HerreroApp',i:'img/herreroapp.webp'},
- {n:'FotoShow',c:'#00a6c8',k:'foto',p:'Android',d:'Presenta tus fotos solas en el celular y ponles globos de cómic editables.',r:'FotoShow',i:'img/fotoshow.webp'}
+ {n:'Teixnematli',v:1,c:'#1d4ed8',k:'estudio',p:'Android',s:'En prueba en Google Play',d:'Apuntes conectados por materia, como un mapa: notas enlazadas, imágenes y tarjetas de repaso.',w:'teixnematli/index.html',i:'img/teixnematli.webp'},
+ {n:'Amoxcalli',c:'#7b5cff',k:'estudio',p:'Android',d:'«Casa de los libros» en náhuatl. Tu biblioteca de EPUB, PDF y videos, sin anuncios ni cuentas: pasas página con las teclas de volumen, eliges el estilo del cambio de hoja (deslizar, hoja que gira o fundido), lees PDF página por página y la portada crece hasta volverse el libro.',i:'img/amoxcalli.webp'},
+ {n:'Memo',c:'#e63946',k:'musica',p:'Web y Android',d:'Memoriza letras de canciones con repaso activo: oculta palabras, deja solo las primeras letras, tarjetas de repaso y modo escenario. Ahora con look de escenario retro, 4 minijuegos de memoria (Arma el verso, Memorama, Palabra perdida y Ordena las líneas), XP y niveles de Aficionado a Leyenda, y un widget con tu verso del día.',a:'descargar/apk/Memo.apk',w:'apps/memo/',i:'img/memo-portada.webp'},
+ {n:'Cuicacalli',c:'#ff7a00',k:'musica',p:'Android',d:'«Casa del canto» en náhuatl. Tu música sin anuncios ni internet: carpetas y playlists, letras sincronizadas, ecualizador y temporizador. Personalízala a tu gusto: temas con nombres en náhuatl, color libre, fondo vivo con la portada o una foto tuya, y portadas como disco que gira.',a:'descargar/apk/Cuicacalli.apk',i:'img/cuicacalli.webp'},
+ {n:'Arco',c:'#8a4b2a',k:'musica',p:'Web y Android',d:'Aprende violín: lecciones, afinador, metrónomo y práctica con el micrófono.',a:'descargar/apk/Arco.apk',w:'apps/arco/',i:'img/arco.webp'},
+ {n:'Grabadora con teleprompter',c:'#c1121f',k:'musica',p:'Linux y Android',d:'Graba leyendo tu guion en un teleprompter y mejora las frecuencias de tu voz.',i:'img/grabadora.webp'},
+ {n:'Rep',c:'#2a9d4b',k:'vida',p:'Web y Android',d:'Registra tus rutinas de calistenia y gym: más de 120 ejercicios animados, con las máquinas más usadas del gimnasio.',w:'apps/rep/',i:'img/rep.webp',a:'descargar/apk/Rep.apk'},
+ {n:'Ahorro a golpes',c:'#ffb703',k:'vida',p:'Web',d:'Tus metas de ahorro son villanos de cómic: véncelos con XP, rachas y notificaciones.',w:'apps/ahorro-a-golpes/',i:'img/ahorro.webp'},
+ {n:'Costup',c:'#ff4fa3',k:'taller',p:'Android · Sin internet',d:'Aprende costura: tutoriales, moldes según tus medidas, perfiles de medidas y trucos. Más de 50 diseños de mujer y hombre.',a:'descargar/apk/Costup.apk',i:'img/costup.webp'},
+ {n:'HerreroApp',v:1,c:'#455a64',k:'taller',p:'Android',d:'Diseña tus propios muebles y estructuras de herrería minimalistas, con planos y cortes.',a:'descargar/apk/HerreroApp.apk',i:'img/herreroapp.webp'},
+ {n:'FotoShow',c:'#00a6c8',k:'foto',p:'Android',d:'Presenta tus fotos solas en el celular y ponles globos de cómic editables.',a:'descargar/apk/FotoShow.apk',i:'img/fotoshow.webp'}
 ];
 
 /* Tus fotos. FOTOS sale en la tira de «Fotografía»: un cuadro por álbum.
@@ -650,7 +647,7 @@ const cov=(x,j)=>{
  const dentro=(x.i?`<img src="${esc(x.i)}" alt="${x.w?'':'Captura de '+esc(x.n)}" loading="lazy" decoding="async">`:`<span class="word" aria-hidden="true">${esc(x.n.split(' ')[0])}</span>`)+(x.w?`<span class="here glass frost">${j?'Se juega aquí':'Se usa aquí'}</span>`:'');
  return x.w?`<button type="button" class="cov" style="--c:${esc(x.c)}" data-w="${esc(x.w)}" data-n="${esc(x.n)}" aria-label="${j?'Jugar':'Usar'} ${esc(x.n)} aquí">${dentro}</button>`:`<div class="cov" style="--c:${esc(x.c)}">${dentro}</div>`};
 const tier=x=>x.s==='En diseño'?'idea':'play';
-const card=j=>(x,n)=>`<article class="card glass rv" data-p="${TODO.findIndex(t=>t[0]===x)}"${x.r&&!x.a?` data-r="${esc(x.r)}"`:''}${x.k?` data-k="${esc(x.k)}" style="view-transition-name:app${n}"`:''}>${cov(x,j)}<div class="bd"><h3>${esc(x.n)}</h3><p class="meta">${esc(x.p)}. ${esc(x.s||'En desarrollo')}.</p><p class="d">${esc(x.d)}</p>${acts(x,j)}</div></article>`;
+const card=j=>(x,n)=>`<article class="card glass rv" data-p="${TODO.findIndex(t=>t[0]===x)}"${x.k?` data-k="${esc(x.k)}" style="view-transition-name:app${n}"`:''}>${cov(x,j)}<div class="bd"><h3>${esc(x.n)}</h3><p class="meta">${esc(x.p)}. ${esc(x.s||'En desarrollo')}.</p><p class="d">${esc(x.d)}</p>${acts(x,j)}</div></article>`;
 const jugables=JUEGOS.filter(x=>tier(x)==='play').sort((a,b)=>!!b.w-!!a.w),ideas=JUEGOS.filter(x=>tier(x)==='idea');
 $('lj-play').innerHTML=jugables.map(card(1)).join('');
 $('lj-idea').innerHTML=ideas.map(x=>`<li${x.i?' class="con"':''}>${x.i?`<img src="${esc(x.i)}" alt="" loading="lazy" decoding="async">`:''}<strong>${esc(x.n)}</strong><p>${esc(x.d)}</p><span>${esc(x.p)}</span></li>`).join('');
@@ -749,17 +746,6 @@ if(N&&G){
  let fr=0;addEventListener('resize',()=>{clearTimeout(fr);fr=setTimeout(()=>centraTodo(false),150)});
  (document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{centraTodo(false);ScrollTrigger.refresh()});
 }else $('vitrina').hidden=true;
-
-/* ---- APK: si un repo publica uno en sus Releases, el botón «Descargar APK» sale solo ---- */
-const apk=async x=>{const k='apk2:'+x.r;let u;
- try{const c=JSON.parse(localStorage.getItem(k)||'null');if(c&&Date.now()-c.t<432e5)u=c.u}catch(e){}
- if(u===undefined){try{const r=await fetch('https://api.github.com/repos/renesalascold-rgb/'+encodeURIComponent(x.r)+'/releases/latest',{headers:{Accept:'application/vnd.github+json'}});
-   if(r.status===404)u='';else if(r.ok){const a=((await r.json()).assets||[]).find(a=>/\.apk$/i.test(a.name));u=a?a.browser_download_url:''}else return}catch(e){return}
-  try{localStorage.setItem(k,JSON.stringify({t:Date.now(),u}))}catch(e){}}
- if(!u||!u.startsWith(GH))return;
- document.querySelectorAll('.card[data-r]').forEach(c=>{if(c.dataset.r!==x.r||c.querySelector('.apk'))return;const b=document.createElement('a');let ac=c.querySelector('.acts');if(!ac){ac=document.createElement('div');ac.className='acts';const so=c.querySelector('.soon');so?so.replaceWith(ac):c.querySelector('.bd').append(ac)}
-  b.className='btn apk'+(ac.querySelector('.btn')?'':' k');b.href=u;b.textContent='Descargar APK';const g=ac.querySelector('.tx');g?g.before(b):ac.append(b)});};
-TODO.map(t=>t[0]).filter(x=>x.r&&!x.a&&x.s!=='En diseño').forEach(apk);
 
 /* ---- Filtro de apps ---- */
 const fb=[...$('filt').querySelectorAll('button')];
