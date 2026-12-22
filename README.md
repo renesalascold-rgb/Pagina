@@ -44,6 +44,7 @@ versión, así el enlace nunca cambia. Para actualizar una app, baja el APK del 
 | --- | --- | --- |
 | `UltimaFogata.apk` | `UltimaFogata` | v1.20 |
 | `LaTaqueria.apk` | `LaTaqueria` | v1.1 |
+| `LaTaqueria3D.apk` | `LaTaqueria` (Release `3d-…`) | 3d-v1.7 |
 | `Linaje.apk` | `Linaje` | v1.17 |
 | `Memo.apk` | `Memo-` | v1.7 |
 | `Cuicacalli.apk` | `Music` | build-7 |
