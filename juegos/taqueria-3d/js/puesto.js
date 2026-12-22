@@ -1,6 +1,6 @@
 // El puesto: mostrador de talavera, toldo rayado, trompo, letrero, mesas… y todo lo que cambia con las mejoras.
 import { THREE, Taller, mats, materialTela, lienzo, soltar, azarCon, uTiempo, limitar, suavizar } from "./taller.js";
-import { molcajete, vitrolero, refresco } from "./comida.js";
+import { molcajete, vitrolero, refresco, tortilla, tuesta } from "./comida.js";
 import { posMesa, X_PUESTOS } from "./simulacion.js";
 import * as Datos from "./datos.js";
 
@@ -170,7 +170,7 @@ const letreroPlano = (tex, w, h, o) => {
 function mesa(t, color, o) {
 	t.en(o, () => {
 		t.cil(0.03, 0.03, 0.74, "#8d9299", { mat: "metal", n: 8 }).cil(0.24, 0.27, 0.04, "#6d7278", { mat: "metal" });
-		t.caja(0.82, 0.05, 0.82, color, { y: 0.73, r: 0.02, mat: "brillo", base: 0.9 });
+		t.caja(0.82, 0.05, 0.82, color, { y: 0.73, r: 0.02, mat: "brillo", base: 0.9 }).caja(0.7, 0.004, 0.7, "#fff4e2", { y: 0.779, base: 1 }).caja(0.66, 0.006, 0.66, color, { y: 0.779, mat: "brillo", base: 1 });
 		t.caja(0.12, 0.13, 0.08, "#f4f1ea", { x: 0.02, y: 0.78, z: -0.26, r: 0.015 }); // Servilletas
 		t.cil(0.035, 0.035, 0.15, "#c62a1c", { x: -0.16, y: 0.78, z: -0.24, mat: "brillo", n: 8 }).cil(0.035, 0.035, 0.15, "#4f9a2c", { x: 0.19, y: 0.78, z: -0.24, mat: "brillo", n: 8 });
 		for (const l of [-1, 1]) {
@@ -197,12 +197,41 @@ export function refri(t, o, color = "#d3281f") {
 
 function perro(t) {
 	const c = "#c98a4a", c2 = "#f2dfc2";
+	t.comun = "pelo";
 	t.capsula(0.17, 0.36, c, { y: 0.2, rz: Math.PI / 2 }).esfera(0.15, c2, { x: 0.05, y: 0.13, z: 0.08, ex: 1.4, n: 10 });
-	t.esfera(0.16, c, { x: 0.42, y: 0.3, n: 12 }).capsula(0.07, 0.1, c2, { x: 0.55, y: 0.25, rz: Math.PI / 2 }).esfera(0.035, "#231a20", { x: 0.65, y: 0.27, n: 8 });
+	t.esfera(0.16, c, { x: 0.42, y: 0.3, n: 12 }).capsula(0.07, 0.1, c2, { x: 0.55, y: 0.25, rz: Math.PI / 2 }).esfera(0.035, "#231a20", { x: 0.65, y: 0.27, n: 8, mat: "ojo" }).cable([[-0.32, 0.22, 0], [-0.5, 0.16, 0.12], [-0.46, 0.08, 0.3], [-0.3, 0.06, 0.38]], 0.042, c, { n: 7, tramos: 12 }).aro(0.135, 0.022, "#d3281f", { x: 0.3, y: 0.25, ry: Math.PI / 2, rz: 0.2, n: 14, mat: "tela" });
 	for (const l of [-1, 1]) {
-		t.esfera(0.022, "#1c1418", { x: 0.53, y: 0.35, z: l * 0.075, n: 6 }).caja(0.1, 0.13, 0.03, "#9a6230", { x: 0.38, y: 0.32, z: l * 0.15, rx: l * 0.5, r: 0.014 });
+		t.capsula(0.009, 0.05, "#1c1418", { x: 0.555, y: 0.345, z: l * 0.078, rx: Math.PI / 2, ry: l * 0.5, n: 5, mat: "ojo" }).caja(0.1, 0.13, 0.03, "#9a6230", { x: 0.38, y: 0.32, z: l * 0.15, rx: l * 0.5, r: 0.014 });
 		t.capsula(0.045, 0.2, c, { x: 0.3, y: 0.06, z: l * 0.12, rz: Math.PI / 2 }).capsula(0.05, 0.16, c, { x: -0.18, y: 0.07, z: l * 0.15, rz: Math.PI / 2 });
 	}
+}
+
+// Las rebanadas del trompo: angosto abajo, ancho arriba, cada capa por su lado y con la orilla dorada.
+const anchoTrompo = (k) => 0.17 + 0.27 * Math.sin(Math.min(1, k * 1.12) * 1.45) - (k > 0.93 ? 0.05 : 0);
+function carneApilada() {
+	const capas = 27, alto = 1.24, n = 46, p = [], ix = [], r = azarCon(23);
+	for (let l = 0; l < capas; l++) {
+		const k = l / (capas - 1), R = anchoTrompo(k) * r.entre(0.95, 1.05), fx = r() * 6, fy = r() * 6, cx = r.entre(-0.014, 0.014), cz = r.entre(-0.014, 0.014), ladeo = r.entre(-0.018, 0.018);
+		for (const [u, m] of [[0, 0.935], [0.2, 1], [0.74, 1.01], [1, 0.93]]) for (let i = 0; i <= n; i++) {
+			const a = (i / n) * Math.PI * 2, q = R * (m + 0.05 * Math.sin(a * 3 + fx) + 0.04 * Math.sin(a * 7 + fy) + 0.03 * Math.sin(a * 12 + l * 0.6) + 0.02 * Math.sin(a * 17 + fx * 2));
+			p.push(cx + Math.cos(a) * q, ((l + u) / capas) * alto + ladeo * Math.sin(a + fy), cz + Math.sin(a) * q);
+		}
+	}
+	const filas = capas * 4;
+	for (let f = 0; f < filas - 1; f++) for (let i = 0; i < n; i++) { const a = f * (n + 1) + i, b = a + n + 1; ix.push(a, b, a + 1, b, b + 1, a + 1); }
+	const g = new THREE.BufferGeometry();
+	g.setAttribute("position", new THREE.Float32BufferAttribute(p, 3));
+	g.setIndex(ix);
+	g.computeVertexNormals();
+	return g;
+}
+const PIÑA = ["#ffd24a", "#8a4a10"].map((x) => new THREE.Color(x));
+const CARNE = ["#c23a12", "#de6424", "#8f2a0e", "#e88a3c", "#4e1406"].map((x) => new THREE.Color(x));
+function doraCarne(c, x, y, z) {
+	const a = Math.atan2(z, x), l = y * 21.8, capa = Math.floor(l), u = l - capa, v = 0.5 + 0.5 * Math.sin(a * 5 + capa * 2.7) * Math.sin(a * 2 - capa * 1.3), w = 0.5 + 0.5 * Math.sin(a * 11 + capa * 5.1);
+	c.copy(CARNE[Math.abs(capa) % 2]).lerp(CARNE[2], v * 0.7).lerp(CARNE[3], Math.max(0, w - 0.55) * 1.5);
+	if (u < 0.12 || u > 0.9) c.lerp(CARNE[4], 0.6); // Rendija entre capas
+	else if (w * v > 0.62) c.lerp(CARNE[4], 0.75); // Quemadito
 }
 
 // ---------------------------------------------------------------- el puesto completo
@@ -219,7 +248,7 @@ export class Puesto extends THREE.Group {
 		this.anclas = { // A dónde mira la cámara al abrir cada mejora
 			trompo: [-4.45, 1.9, 0.4], mesas: [-9.6, 0.9, 1.4], bodega: [4.4, 1.3, -1.6], salsero: [1.2, 1.35, 0.4], letrero: [0, 5.2, 0], bebidas: [4.2, 1.4, 0.4],
 		};
-		this.luces = [new THREE.PointLight("#ffb45e", 0, 11, 1.6), new THREE.PointLight("#ffb45e", 0, 11, 1.6), new THREE.PointLight("#ff6a20", 0, 5, 1.8), new THREE.PointLight("#ffc98a", 0, 20, 1.5)];
+		this.luces = [new THREE.PointLight("#ffd09a", 0, 11, 1.6), new THREE.PointLight("#ffd09a", 0, 11, 1.6), new THREE.PointLight("#ff6a20", 0, 5, 1.8), new THREE.PointLight("#ffc98a", 0, 20, 1.5)];
 		this.luces[0].position.set(-2.4, 3.1, 0.7);
 		this.luces[1].position.set(2.8, 3.1, 0.7);
 		this.luces[2].position.set(-4.75, 1.7, 0.25);
@@ -242,21 +271,21 @@ export class Puesto extends THREE.Group {
 		const t = new Taller();
 		const madera = e.madera ?? "#7a4a2c", acero = "#cfd5da";
 		// Tarima y mostrador
-		t.caja(12.1, PISO_TAQUERO, 3.5, "#6b5a50", { z: -0.95, r: 0.05 });
+		t.caja(12.1, PISO_TAQUERO, 3.5, "#7a6252", { z: -0.95, r: 0.05, mat: "madera" });
 		t.caja(9.0, 0.92, 1.0, "#f0eadc", { x: 0.85, y: 0.12, z: 0.3 }).caja(9.15, 0.07, 1.2, acero, { x: 0.85, y: 1.05, z: 0.3, r: 0.03, mat: "metal", base: 1 });
-		t.caja(9.1, 0.12, 1.06, madera, { x: 0.85, y: 0.06, z: 0.3 });
+		t.caja(9.1, 0.12, 1.06, madera, { x: 0.85, y: 0.06, z: 0.3, mat: "madera" });
 		t.caja(1.9, 0.62, 1.2, "#b9bfc5", { x: -4.6, y: 0.1, z: 0.3, r: 0.03, mat: "metal" }).caja(2.0, 0.06, 1.3, acero, { x: -4.6, y: 0.72, z: 0.3, r: 0.025, mat: "metal", base: 1 });
 		for (let i = 0; i < 3; i++) t.cil(0.045, 0.045, 0.05, "#26262c", { x: -5.15 + i * 0.3, y: 0.5, z: 0.92, rx: Math.PI / 2 }); // Perillas del gas
 		// Postes
-		for (const x of [-5.85, 5.85]) for (const z of [-2.5, 1.9]) t.cil(0.075, 0.085, z > 0 ? 3.85 : 4.05, madera, { x, z, n: 10, base: 0.7 });
-		for (const z of [-2.5, 1.9]) t.caja(11.9, 0.1, 0.1, madera, { y: z > 0 ? 3.72 : 3.95, z });
+		for (const x of [-5.85, 5.85]) for (const z of [-2.5, 1.9]) t.cil(0.075, 0.085, z > 0 ? 3.85 : 4.05, madera, { x, z, n: 12, base: 0.7, mat: "madera" });
+		for (const z of [-2.5, 1.9]) t.caja(11.9, 0.1, 0.1, madera, { y: z > 0 ? 3.72 : 3.95, z, mat: "madera" });
 		// Toldo: tiras alternadas que se cuelgan un poco
 		const n = 17, w = 12.4 / n, tela = new Telas();
 		const arriba = [[-2.85, 3.98], [-2.1, 4.42], [-1.35, 4.72], [-0.6, 4.58], [0.4, 4.24], [1.4, 3.97], [2.4, 3.8]];
 		const perfil = [...arriba, ...[...arriba].reverse().map(([z, y]) => [z, y - 0.045])];
 		for (let i = 0; i < n; i++) {
 			const x = -6.2 + w * (i + 0.5), c = e.toldo[i % e.toldo.length];
-			t.silueta(perfil, w + 0.004, c, { x, ry: -Math.PI / 2, bisel: 0, base: 0.97 });
+			t.silueta(perfil, w, c, { x, ry: -Math.PI / 2, bisel: 0, base: 0.94, mat: "tela" });
 			const f = new THREE.Shape();
 			f.moveTo(-w / 2, 0); f.lineTo(-w / 2, -0.2); f.absellipse(0, -0.2, w / 2, 0.19, Math.PI, 0, false); f.lineTo(w / 2, 0);
 			const orilla = (_, y) => limitar(-y / 0.4, 0, 1) * 0.55;
@@ -264,8 +293,26 @@ export class Puesto extends THREE.Group {
 		}
 		this.fijo.add(tela.malla(telaLisa));
 		// Pared de atrás: lona de color con repisa
-		t.caja(11.6, 3.3, 0.08, e.pared, { y: PISO_TAQUERO, z: -2.52, base: 0.66 }).caja(11.6, 0.18, 0.1, e.toldo[0], { y: 2.3, z: -2.5 });
-		t.caja(5.2, 0.06, 0.42, madera, { x: -0.4, y: 1.95, z: -2.26 });
+		t.caja(11.6, 3.3, 0.08, e.pared, { y: PISO_TAQUERO, z: -2.52, base: 0.62, mat: "muro" }).caja(11.6, 0.18, 0.1, e.toldo[0], { y: 2.3, z: -2.5, mat: "madera" });
+		t.caja(11.6, 0.95, 0.03, new THREE.Color(e.pared).multiplyScalar(0.72), { y: PISO_TAQUERO, z: -2.47, mat: "muro" }).caja(11.6, 0.05, 0.06, "#fff4e2", { y: PISO_TAQUERO + 0.95, z: -2.46 });
+		t.caja(5.2, 0.06, 0.42, madera, { x: -0.4, y: 1.95, z: -2.26, mat: "madera" });
+		for (const x of [-2.7, -0.4, 1.9]) t.silueta([[0, 0], [0.3, 0], [0, -0.28]], 0.05, madera, { x, y: 1.95, z: -2.46, ry: -Math.PI / 2, bisel: 0.008, mat: "madera" });
+		// Cucharones, palas y una olla colgando de la repisa
+		for (let i = 0; i < 7; i++) t.en({ x: -2.25 + i * 0.3, y: 1.92, z: -2.1 }, () => {
+			t.capsula(0.012, 0.3, i % 3 ? "#c9ced4" : "#7a4a2c", { y: -0.18, mat: i % 3 ? "metal" : "madera", n: 6 });
+			if (i % 3 === 0) t.caja(0.11, 0.14, 0.014, "#d5dade", { y: -0.47, mat: "metal", r: 0.006 });
+			else if (i % 3 === 1) t.cupula(0.065, "#d5dade", { y: -0.38, rx: Math.PI, mat: "metal", n: 12 });
+			else t.aro(0.055, 0.01, "#d5dade", { y: -0.4, mat: "metal", n: 14 });
+		});
+		t.en({ x: 0.55, y: 1.92, z: -2.14 }, () => t.cil(0.2, 0.19, 0.03, "#b8622e", { y: -0.42, rx: Math.PI / 2, mat: "metal", n: 20 }).aro(0.2, 0.018, "#d88a4a", { y: -0.42, z: 0.03, mat: "metal", n: 22 }).capsula(0.016, 0.2, "#b8622e", { y: -0.12, mat: "metal", n: 6 }));
+		// Taco de neón en la pared
+		const neon = (puntos, col) => t.cable(puntos, 0.024, col, { mat: "luz", n: 6, tramos: 26 });
+		t.en({ x: 2.85, y: 1.72, z: -2.38, e: 0.86 }, () => {
+			const arco = (R, a0, a1, y = 0) => Array.from({ length: 11 }, (_, i) => { const a = a0 + ((a1 - a0) * i) / 10; return [Math.cos(a) * R, y + Math.sin(a) * R, 0]; });
+			neon(arco(0.42, 0, Math.PI), "#ffb028"); neon([[-0.42, 0, 0], [0, -0.03, 0], [0.42, 0, 0]], "#ffb028");
+			for (let i = 0; i < 5; i++) { const a = 0.45 + i * 0.56; neon(arco(0.1, a - 1.4, a + 1.4).map(([x, y]) => [x + Math.cos(a) * 0.46, y + Math.sin(a) * 0.46, 0]), ["#ff3b30", "#4cff6a", "#ff3b30", "#ffffff", "#4cff6a"][i]); }
+			for (const x of [-0.2, 0, 0.2]) neon([[x, 0.66, 0], [x + 0.05, 0.74, 0], [x - 0.04, 0.82, 0], [x + 0.02, 0.92, 0]], "#ff4fa8");
+		});
 		const r = azarCon(7);
 		for (let i = 0; i < 13; i++) { // Latas, refrescos y platos
 			const x = -2.8 + i * 0.4;
@@ -275,17 +322,24 @@ export class Puesto extends THREE.Group {
 		}
 		// Comal con carne, tabla, verdura y tortillas
 		t.caja(1.95, 0.08, 0.86, "#26242a", { x: -2.5, y: 1.12, z: 0.26, r: 0.02, mat: "metal" });
-		for (let i = 0; i < 34; i++) t.caja(r.entre(0.08, 0.17), 0.05, 0.08, r.de(["#a8451f", "#c8602a", "#7a3a1e", "#d98a4a"]), { x: r.entre(-3.35, -2.55), y: 1.2 + r() * 0.03, z: r.entre(-0.05, 0.52), ry: r() * 3, r: 0.02 });
-		for (let i = 0; i < 6; i++) t.cil(0.155, 0.155, 0.018, i % 2 ? "#f0c262" : "#e8b450", { x: -2.18 + (i % 3) * 0.24, y: 1.2 + (i % 2) * 0.012, z: 0.06 + Math.floor(i / 3) * 0.36, n: 16 });
-		t.cil(0.3, 0.32, 0.13, "#a8703c", { x: -0.95, y: 1.12, z: 0.18, n: 18 }).cil(0.27, 0.27, 0.01, "#d9a366", { x: -0.95, y: 1.25, z: 0.18, n: 18 });
+		for (let i = 0; i < 56; i++) t.trozo(r.entre(0.08, 0.17), 0.055, 0.085, r.de(["#a8451f", "#c8602a", "#6a2f16", "#d98a4a", "#8a3a1c"]), { x: r.entre(-3.35, -2.55), y: 1.195 + r() * 0.06, z: r.entre(-0.08, 0.55), ry: r() * 3, rx: r.entre(-0.3, 0.3), rz: r.entre(-0.3, 0.3) });
+		for (let i = 0; i < 6; i++) t.geo(tortilla(), i % 2 ? "#f0c668" : "#e8b856", { x: -2.18 + (i % 3) * 0.24, y: 1.2 + (i % 2) * 0.012, z: 0.06 + Math.floor(i / 3) * 0.36, ry: i * 2, mat: "masa", base: 1, pinta: tuesta });
+		t.cil(0.3, 0.32, 0.13, "#9a6232", { x: -0.95, y: 1.12, z: 0.18, n: 24, mat: "madera" }).cil(0.28, 0.28, 0.012, "#dba768", { x: -0.95, y: 1.25, z: 0.18, n: 24, mat: "madera" });
 		t.caja(0.4, 0.09, 0.02, "#e4e9ee", { x: -0.88, y: 1.27, z: 0.32, ry: 0.5, mat: "metal" }).capsula(0.028, 0.14, "#3a2418", { x: -0.64, y: 1.31, z: 0.18, rz: Math.PI / 2, ry: 0.5 });
-		for (let i = 0; i < 10; i++) t.caja(0.1, 0.045, 0.06, "#a8451f", { x: -1.06 + r() * 0.2, y: 1.27, z: 0.08 + r() * 0.16, ry: r() * 3, r: 0.015 });
+		for (let i = 0; i < 10; i++) t.trozo(0.12, 0.05, 0.07, i % 2 ? "#b84a1f" : "#7a2f14", { x: -1.06 + r() * 0.2, y: 1.265, z: 0.08 + r() * 0.16, ry: r() * 3 });
 		for (const [x, c] of [[-0.4, "#3f9a34"], [-0.06, "#fbfbf4"]]) { // Cilantro y cebolla
 			t.caja(0.31, 0.12, 0.4, "#c4cad0", { x, y: 1.12, z: 0.2, r: 0.03, mat: "metal" });
-			for (let i = 0; i < 26; i++) t.caja(0.06, 0.05, 0.06, c, { x: x + r.entre(-0.1, 0.1), y: 1.2 + r() * 0.06, z: 0.2 + r.entre(-0.15, 0.15), rx: r() * 3, ry: r() * 3 });
+			for (let i = 0; i < 40; i++) t.caja(0.05, c === "#3f9a34" ? 0.012 : 0.045, 0.05, c === "#3f9a34" ? r.de(["#3f9a34", "#5cb83e", "#2c7a2a"]) : c, { mat: c === "#3f9a34" ? "hoja" : "brillo", x: x + r.entre(-0.1, 0.1), y: 1.2 + r() * 0.06, z: 0.2 + r.entre(-0.15, 0.15), rx: r() * 3, ry: r() * 3 });
 		}
 		t.torno([[0, 0], [0.13, 0.01], [0.21, 0.1], [0.2, 0.1], [0.12, 0.03]], "#2f66b8", { x: -1.42, y: 1.12, z: 0.62, mat: "brillo" });
-		for (let i = 0; i < 9; i++) t.esfera(0.06, i % 2 ? "#7ac02a" : "#9ad03a", { x: -1.42 + Math.cos(i * 2.4) * 0.09, y: 1.2 + (i % 3) * 0.045, z: 0.62 + Math.sin(i * 2.4) * 0.09, n: 8, mat: "brillo" });
+		for (let i = 0; i < 9; i++) t.esfera(0.06, i % 2 ? "#7ac02a" : "#9ad03a", { x: -1.42 + Math.cos(i * 2.4) * 0.09, y: 1.2 + (i % 3) * 0.045, z: 0.62 + Math.sin(i * 2.4) * 0.09, n: 10, mat: "brillo" });
+		// Chiquihuite con su servilleta, y el bote de las propinas
+		t.en({ x: -5.3, y: 0.78, z: 0.6 }, () => {
+			t.torno([[0, 0], [0.16, 0], [0.21, 0.09], [0.2, 0.17], [0.18, 0.17], [0.17, 0.05]], "#d8a860", { n: 18, mat: "tela" });
+			for (let i = 0; i < 4; i++) t.geo(tortilla(), "#f0c668", { y: 0.13 + i * 0.018, x: 0.01 * i, ry: i, e: 1.02, mat: "masa", base: 1, pinta: tuesta });
+			t.caja(0.3, 0.02, 0.24, "#fff6ea", { y: 0.2, x: -0.05, z: -0.05, rz: 0.12, ry: 0.4, r: 0.009, mat: "tela" }).caja(0.3, 0.022, 0.03, "#e4007c", { y: 0.2, x: -0.05, z: 0.02, rz: 0.12, ry: 0.4, mat: "tela" });
+		});
+		t.en({ x: 3.12, y: 1.12, z: 0.7 }, () => { t.cil(0.09, 0.08, 0.2, "#dfeef4", { mat: "vidrio", n: 14, base: 1 }).cil(0.078, 0.074, 0.08, "#f0b830", { y: 0.006, mat: "metal", n: 12 }).cil(0.095, 0.095, 0.02, "#d3281f", { y: 0.2, n: 14, mat: "brillo" }); });
 		// Lámparas de lámina
 		for (const x of [-3.3, 0, 3.3]) {
 			t.cable([[x, 4.2, 0.1], [x, 3.35, 0.1]], 0.012, "#26262c");
@@ -299,7 +353,7 @@ export class Puesto extends THREE.Group {
 		const tex = talavera(e.talavera);
 		tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
 		tex.repeat.set(9.6, 0.96);
-		const frente = new THREE.Mesh(new THREE.PlaneGeometry(9.0, 0.88), new THREE.MeshStandardMaterial({ map: tex, roughness: 0.28 }));
+		const frente = new THREE.Mesh(new THREE.PlaneGeometry(9.0, 0.88), new THREE.MeshStandardMaterial({ map: tex, roughness: 0.14, bumpMap: tex, bumpScale: 0.6 }));
 		frente.position.set(0.85, 0.6, 0.806);
 		frente.userData.propio = true;
 		frente.receiveShadow = true;
@@ -333,7 +387,8 @@ export class Puesto extends THREE.Group {
 		this.add(this.trompo);
 		const nivel = this.tienda.mejoras.trompo, e = 1.18 + nivel * 0.035;
 		const base = new Taller();
-		base.cil(0.5, 0.54, 0.07, "#c9ced2", { mat: "metal", n: 24 }).cil(0.44, 0.44, 0.02, "#8a4a20", { y: 0.07, n: 24 });
+		base.cil(0.5, 0.54, 0.07, "#c9ced2", { mat: "metal", n: 24 }).cil(0.44, 0.44, 0.02, "#8a3414", { y: 0.07, n: 24, mat: "jugoso" });
+		for (let i = 0; i < 16; i++) base.trozo(0.08, 0.05, 0.06, i % 2 ? "#c8481a" : "#7a2a10", { x: Math.cos(i * 2.4) * (0.2 + (i % 5) * 0.045), y: 0.085, z: Math.sin(i * 2.4) * (0.2 + (i % 5) * 0.045), ry: i });
 		// Quemador: tres rejas al rojo vivo, atrás y a un lado
 		base.en({ x: -0.56, z: -0.36, ry: 0.95 }, () => {
 			base.caja(0.66, 1.66, 0.14, "#8f959b", { y: 0.1, z: -0.09, r: 0.02, mat: "metal" });
@@ -346,28 +401,23 @@ export class Puesto extends THREE.Group {
 		this.trompo.add(base.malla());
 		// La carne: capas irregulares, angosta abajo y ancha arriba
 		const c = new Taller(), r = azarCon(41);
-		const tonos = ["#c43f18", "#d9581f", "#b03212", "#e06a28", "#8a2a10", "#c8481a"];
 		c.cil(0.02, 0.02, 1.95, "#dfe4e8", { mat: "metal", n: 8 });
-		for (let i = 0; i < 30; i++) {
-			const k = i / 29, rad = 0.17 + 0.27 * Math.sin(Math.min(1, k * 1.12) * 1.45) - (k > 0.93 ? 0.05 : 0);
-			c.cil(rad * r.entre(0.94, 1.05), rad * r.entre(0.94, 1.05), 0.05, tonos[i % 6], { x: r.entre(-0.015, 0.015), y: 0.17 + i * 0.041, z: r.entre(-0.015, 0.015), rx: r.entre(-0.05, 0.05), rz: r.entre(-0.05, 0.05), ry: r() * 6, n: 15, base: 0.72 });
-		}
-		for (let i = 0; i < 46; i++) { // Orillas doradas
-			const k = r(), rad = 0.18 + 0.27 * Math.sin(Math.min(1, k * 1.12) * 1.45), a = r() * 6.28;
-			c.caja(r.entre(0.05, 0.14), 0.035, 0.03, r.de(["#5a1f0c", "#f08a3a", "#7a2a10", "#ffb066"]), { x: Math.sin(a) * rad, y: 0.18 + k * 1.18, z: Math.cos(a) * rad, ry: a });
+		c.geo(carneApilada(), "#c8481a", { y: 0.16, mat: "jugoso", base: 1, pinta: doraCarne });
+		for (let i = 0; i < 30; i++) { // Pedacitos que ya se van a caer
+			const k = r(), rad = anchoTrompo(k) * 1.02, a = r() * 6.28;
+			c.trozo(r.entre(0.06, 0.13), r.entre(0.035, 0.055), 0.03, r.de(["#6a1f0a", "#f0924a", "#8a2a10", "#e87a34"]), { x: Math.sin(a) * rad, y: 0.2 + k * 1.18, z: Math.cos(a) * rad, ry: a, rz: r.entre(-0.4, 0.4) });
 		}
 		this.carneTrompo = c.malla();
 		this.trompo.add(this.carneTrompo);
 		// Piña (y corona cuando el trompo está al máximo)
 		const p = new Taller();
-		p.cil(0.16, 0.19, 0.09, "#f4ead2", { y: 0, n: 14 }).esfera(0.2, "#e8a01c", { y: 0.27, ey: 1.2, n: 12, base: 0.7 });
-		for (let i = 0; i < 40; i++) {
-			const y = 1 - (i / 39) * 2, a = i * 2.4, q = Math.sqrt(Math.max(0, 1 - y * y)) * 0.2;
-			p.esfera(0.03, i % 2 ? "#ffc83a" : "#c87a14", { x: Math.cos(a) * q, y: 0.27 + y * 0.225, z: Math.sin(a) * q, n: 6, base: 1 });
-		}
+		p.cil(0.16, 0.19, 0.09, "#f4ead2", { y: 0, n: 14 }).geo(new THREE.SphereGeometry(0.205, 34, 26), "#dd9216", { y: 0.27, ey: 1.2, base: 0.75, pinta: (c, x, y, z) => { // Gajos en rombo
+			const a = Math.atan2(z, x) * 6, h = y * 34, k = Math.abs(Math.sin((a + h) / 2)) * Math.abs(Math.sin((a - h) / 2));
+			c.lerp(k > 0.42 ? PIÑA[0] : PIÑA[1], k > 0.42 ? (k - 0.42) * 1.2 : (0.42 - k) * 2.1);
+		} });
 		for (let i = 0; i < 13; i++) {
 			const a = i * 2.4, q = i / 13;
-			p.cil(0, 0.045, 0.3 - q * 0.06, i % 2 ? "#2f8a3a" : "#4aa84a", { x: Math.cos(a) * 0.05 * (1 - q), y: 0.48 + q * 0.06, z: Math.sin(a) * 0.05 * (1 - q), rx: Math.sin(a) * (0.75 - q * 0.6), rz: -Math.cos(a) * (0.75 - q * 0.6), n: 5 });
+			p.cil(0, 0.045, 0.3 - q * 0.06, i % 2 ? "#2f8a3a" : "#5ab84a", { mat: "hoja", x: Math.cos(a) * 0.05 * (1 - q), y: 0.48 + q * 0.06, z: Math.sin(a) * 0.05 * (1 - q), rx: Math.sin(a) * (0.75 - q * 0.6), rz: -Math.cos(a) * (0.75 - q * 0.6), n: 5 });
 		}
 		if (nivel >= Datos.MAX_MEJORA) {
 			p.cil(0.2, 0.17, 0.09, "#ffc917", { y: 0.44, mat: "metal", n: 18 });
@@ -498,14 +548,15 @@ export class Puesto extends THREE.Group {
 		this.piña.position.y = 0.17 + 1.24 * h;
 		this.piña.rotation.y = this.carneTrompo.rotation.y;
 		const flama = 0.85 + Math.sin(t * 17) * 0.08 + Math.sin(t * 29) * 0.07;
-		this.luces[0].intensity = this.luces[1].intensity = 5 + noche * 62;
+		this.luces[0].intensity = this.luces[1].intensity = 4 + noche * 27;
 		this.luces[2].intensity = (3 + noche * 9) * flama;
-		this.luces[3].intensity = limitar(noche - 0.3, 0, 1) * 70;
+		this.luces[3].intensity = limitar(noche - 0.3, 0, 1) * 58;
 		const prende = !calma && Math.floor(t * 2.6) % 2;
-		this.focos[0].color.setScalar(prende ? 1.25 : 0.42);
-		this.focos[1].color.setScalar(prende ? 0.42 : 1.25);
-		this.rotulo.material.emissiveIntensity = noche * 0.5;
-		this.lona.material.emissiveIntensity = noche * 0.32;
+		const vivo = 1.5 + noche * 1.6;
+		this.focos[0].color.setRGB(1, 0.9, 0.7).multiplyScalar(prende ? vivo : 0.4);
+		this.focos[1].color.setRGB(1, 0.9, 0.7).multiplyScalar(prende ? 0.4 : vivo);
+		this.rotulo.material.emissiveIntensity = noche * 0.3;
+		this.lona.material.emissiveIntensity = noche * 0.24;
 		if (this.taco && !calma) this.taco.rotation.y = Math.sin(t * 0.8) * 0.5;
 		if (this.perro) this.perro.scale.y = 1 + Math.sin(t * 1.8) * 0.025;
 	}

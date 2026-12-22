@@ -29,9 +29,9 @@ export class Efectos extends THREE.Group {
 		this.humo = Array.from({ length: N_HUMO }, () => ({ vida: 0, dura: 1, x: 0, y: -99, z: 0, vx: 0, vy: 0, vz: 0, t: 0, tipo: 0 }));
 		this.cual = 0;
 		// Monedas
-		const m = new THREE.CylinderGeometry(0.11, 0.11, 0.03, 14).rotateX(Math.PI / 2);
+		const m = new THREE.CylinderGeometry(0.085, 0.085, 0.024, 16).rotateX(Math.PI / 2);
 		m.setAttribute("color", new THREE.BufferAttribute(new Float32Array(m.attributes.position.count * 3).fill(1), 3));
-		this.monedas = new THREE.InstancedMesh(m, mats.metal, N_MONEDAS);
+		this.monedas = new THREE.InstancedMesh(m, mats.moneda, N_MONEDAS);
 		this.monedas.setColorAt(0, new THREE.Color("#ffc83a"));
 		for (let i = 0; i < N_MONEDAS; i++) this.monedas.setColorAt(i, new THREE.Color(i % 4 ? "#ffc83a" : "#e8eef2"));
 		this.monedas.frustumCulled = false;

@@ -3,31 +3,47 @@ import { THREE, Taller, mats, lienzo, azarCon, limitar } from "./taller.js";
 
 const Z_BANQUETA = 5.2;
 
-function texturaBanqueta() {
-	return lienzo(512, 512, (c) => {
-		const r = azarCon(21);
-		c.fillStyle = "#cbbfae"; c.fillRect(0, 0, 512, 512);
-		for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) {
-			const k = Math.floor(r() * 16);
-			c.fillStyle = `rgb(${200 + k},${188 + k},${170 + k})`;
-			c.fillRect(i * 128 + 2, j * 128 + 2, 124, 124);
-			c.fillStyle = "#ffffff30"; c.fillRect(i * 128 + 2, j * 128 + 2, 124, 5);
-			c.fillStyle = "#6a584a40"; c.fillRect(i * 128 + 2, j * 128 + 121, 124, 5);
-		}
-		for (let i = 0; i < 900; i++) { c.fillStyle = r() < 0.5 ? "#8a7a6a26" : "#fff8ea26"; c.fillRect(r() * 512, r() * 512, 2 + r() * 3, 2 + r() * 3); }
-		c.strokeStyle = "#7d6c5e80"; c.lineWidth = 2; // Grietas: levantadas por el ahuehuete de la esquina
-		for (let i = 0; i < 4; i++) { let x = r() * 512, y = r() * 512; c.beginPath(); c.moveTo(x, y); for (let k = 0; k < 7; k++) c.lineTo((x += r.entre(-26, 34)), (y += r.entre(-20, 24))); c.stroke(); }
-	});
+// Cada piso se pinta dos veces: el color y su relieve (juntas hundidas, grietas, grava)
+function piso(n, semilla, pintar) {
+	const r = azarCon(semilla);
+	let alto;
+	const color = lienzo(n, n, (c) => { alto = lienzo(n, n, (h) => pintar(c, h, r, n)); });
+	alto.colorSpace = THREE.NoColorSpace;
+	for (const t of [color, alto]) t.anisotropy = 8;
+	return { color, alto };
 }
-function texturaAsfalto() {
-	return lienzo(512, 512, (c) => {
-		const r = azarCon(8);
-		c.fillStyle = "#5d5a62"; c.fillRect(0, 0, 512, 512);
-		for (let i = 0; i < 2600; i++) { const k = 70 + r() * 60; c.fillStyle = `rgba(${k},${k},${k + 6},0.35)`; c.fillRect(r() * 512, r() * 512, 2 + r() * 2, 2); }
-		for (let i = 0; i < 3; i++) { c.fillStyle = "#54515980"; c.save(); c.translate(r() * 400 + 50, r() * 400 + 50); c.rotate(r() * 0.4); c.fillRect(-50, -28, 60 + r() * 70, 40 + r() * 30); c.restore(); } // Parches
-	});
-}
-const repetir = (t, x, y) => { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(x, y); return t; };
+const grieta = (c, h, r, n, tono, largo) => {
+	let x = r() * n, y = r() * n;
+	const p = [[x, y]];
+	for (let k = 0; k < largo; k++) p.push([(x += r.entre(6, 30)), (y += r.entre(-20, 22))]);
+	for (const [q, col, w] of [[c, tono, 1.4], [h, "#303030", 2.4]]) { q.strokeStyle = col; q.lineWidth = w; q.beginPath(); p.forEach(([a, b], i) => (i ? q.lineTo(a, b) : q.moveTo(a, b))); q.stroke(); }
+};
+const texturaBanqueta = () => piso(1024, 21, (c, h, r, n) => {
+	h.fillStyle = "#808080"; h.fillRect(0, 0, n, n);
+	const L = n / 4;
+	for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) {
+		const k = Math.floor(r() * 20) - 6, x = i * L, y = j * L;
+		c.fillStyle = `rgb(${203 + k},${190 + k},${172 + k})`; c.fillRect(x, y, L, L);
+		const g = c.createLinearGradient(x, y, x + L, y + L); g.addColorStop(0, "#ffffff22"); g.addColorStop(1, "#5a463822"); c.fillStyle = g; c.fillRect(x, y, L, L);
+		const m = 118 + r() * 20; h.fillStyle = `rgb(${m},${m},${m})`; h.fillRect(x, y, L, L);
+	}
+	for (let i = 0; i < 7000; i++) { const x = r() * n, y = r() * n, s = 1 + r() * 2.4, o = r() < 0.5; c.fillStyle = o ? "#7a6a5a2e" : "#fff8ea33"; c.fillRect(x, y, s, s); h.fillStyle = o ? "#6060605c" : "#a0a0a05c"; h.fillRect(x, y, s, s); }
+	for (let i = 0; i < 9; i++) { const x = r() * n, y = r() * n, q = 24 + r() * 80, g = c.createRadialGradient(x, y, 0, x, y, q); g.addColorStop(0, "#6a54402c"); g.addColorStop(1, "#6a544000"); c.fillStyle = g; c.fillRect(x - q, y - q, q * 2, q * 2); } // Manchas
+	for (let i = 0; i < 34; i++) { c.fillStyle = r() < 0.7 ? "#5a504a80" : "#f0e8e070"; c.beginPath(); c.ellipse(r() * n, r() * n, 3 + r() * 3, 2.5 + r() * 2, r() * 3, 0, 7); c.fill(); } // Chicles de años
+	for (let i = 0; i <= 4; i++) for (const q of [c, h]) { q.fillStyle = q === c ? "#7a6a5cb0" : "#181818"; q.fillRect(i * L - 3, 0, 6, n); q.fillRect(0, i * L - 3, n, 6); if (q === c) { q.fillStyle = "#fff8ea40"; q.fillRect(i * L + 3, 0, 2, n); q.fillRect(0, i * L + 3, n, 2); } }
+	for (let i = 0; i < 5; i++) grieta(c, h, r, n, "#6a5a4c90", 9); // Levantadas por el ahuehuete de la esquina
+	for (let i = 0; i < 12; i++) { c.fillStyle = r.de(["#7a9a44", "#5f8a3a"]); const x = Math.floor(r() * 4) * L + r.entre(-4, 4), y = r() * n; for (let k = 0; k < 5; k++) c.fillRect(x + r.entre(-6, 6), y + r.entre(-8, 8), 3, 4); } // Pastito en las juntas
+});
+const texturaAsfalto = () => piso(1024, 8, (c, h, r, n) => {
+	c.fillStyle = "#55525b"; c.fillRect(0, 0, n, n);
+	h.fillStyle = "#808080"; h.fillRect(0, 0, n, n);
+	for (const y of [0.22, 0.36, 0.68, 0.82]) { const g = c.createLinearGradient(0, (y - 0.06) * n, 0, (y + 0.06) * n); g.addColorStop(0, "#2c2a3200"); g.addColorStop(0.5, "#2c2a3250"); g.addColorStop(1, "#2c2a3200"); c.fillStyle = g; c.fillRect(0, (y - 0.06) * n, n, 0.12 * n); } // Rodadas
+	for (let i = 0; i < 22000; i++) { const k = 58 + r() * 78, x = r() * n, y = r() * n, s = 1 + r() * 2; c.fillStyle = `rgba(${k},${k},${k + 7},0.42)`; c.fillRect(x, y, s, s); const m = r() < 0.5 ? 70 : 190; h.fillStyle = `rgba(${m},${m},${m},0.45)`; h.fillRect(x, y, s, s); }
+	for (let i = 0; i < 4; i++) for (const q of [c]) { q.save(); q.translate(r() * 800 + 100, r() * 800 + 100); q.rotate(r() * 0.3); q.fillStyle = "#403d4688"; q.fillRect(-90, -50, 110 + r() * 120, 70 + r() * 50); q.strokeStyle = "#2a2830a0"; q.lineWidth = 5; q.strokeRect(-90, -50, 110 + r() * 120, 70 + r() * 50); q.restore(); } // Parches
+	for (let i = 0; i < 6; i++) grieta(c, h, r, n, "#2b2930", 12);
+	for (let i = 0; i < 8; i++) { const x = r() * n, y = r() * n, q = 12 + r() * 34, g = c.createRadialGradient(x, y, 0, x, y, q); g.addColorStop(0, "#1c1a2070"); g.addColorStop(1, "#1c1a2000"); c.fillStyle = g; c.fillRect(x - q, y - q, q * 2, q * 2); } // Aceite
+});
+const repetir = ({ color, alto }, x, y, bumpScale) => { for (const t of [color, alto]) { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(x, y); } return { map: color, bumpMap: alto, bumpScale }; };
 
 export class Calle extends THREE.Group {
 	constructor() {
@@ -39,24 +55,34 @@ export class Calle extends THREE.Group {
 			this.add(m);
 			return m;
 		};
-		this.piso = new THREE.MeshStandardMaterial({ map: repetir(texturaBanqueta(), 20, 2.5), roughness: 0.85 });
-		this.asfalto = new THREE.MeshStandardMaterial({ map: repetir(texturaAsfalto(), 14, 2), roughness: 0.92 });
+		this.piso = new THREE.MeshStandardMaterial({ ...repetir(texturaBanqueta(), 20, 2.08, 2.2), roughness: 0.85 });
+		this.asfalto = new THREE.MeshStandardMaterial({ ...repetir(texturaAsfalto(), 11, 1, 2.6), roughness: 0.92 });
 		this.tierra = new THREE.MeshStandardMaterial({ color: "#b0a08c", roughness: 1 });
 		plano(100, 10.4, 0, 0, 0, this.piso);
 		plano(100, 9, 0, -0.16, Z_BANQUETA + 4.5, this.asfalto);
 		plano(420, 200, 0, -0.03, -105.2, this.tierra);
 		plano(100, 26, 0, -0.03, 27.2, this.tierra);
-		const t = new Taller();
+		plano(100, 10.4, 0, 0, Z_BANQUETA + 14.3, this.piso); // La banqueta de enfrente (se ve con el celular parado)
+		const t = new Taller("muro");
 		for (let i = 0; i < 34; i++) t.caja(2.9, 0.18, 0.24, i % 2 ? "#ffc917" : "#d8d0c4", { x: -49 + i * 3, y: -0.17, z: Z_BANQUETA + 0.02, r: 0.03, base: 0.9 });
 		for (let i = 0; i < 22; i++) t.caja(1.7, 0.012, 0.13, "#f2ecd8", { x: -46 + i * 4.4, y: -0.158, z: Z_BANQUETA + 4.4, base: 1 });
 		t.caja(100, 0.2, 0.24, "#d8d0c4", { y: -0.17, z: Z_BANQUETA + 9 });
+		for (let i = 0; i < 9; i++) t.caja(2.6, 0.012, 0.52, "#f2ecd8", { x: -13.2, y: -0.158, z: Z_BANQUETA + 0.75 + i * 0.95, base: 1 }); // Paso de cebra
+		for (const x of [-15.2, -11.2]) t.cil(0.035, 0.035, 2.5, "#c9ced2", { x, z: 4.85, n: 7, mat: "metal" }).caja(0.52, 0.52, 0.03, "#1c5fae", { x, y: 2.2, z: 4.87, r: 0.012, mat: "brillo", base: 1 }).silueta([[-0.17, 0], [0, 0.3], [0.17, 0]], 0.02, "#ffffff", { x, y: 2.31, z: 4.89, bisel: 0.002, base: 1 });
 		// Baches, coladera y un bote señalando el hoyo (con su rama, como debe ser)
 		const r = azarCon(19);
 		for (const [x, z, q] of [[-7.5, 8.1, 0.75], [5.2, 11.6, 0.9], [14, 7.8, 0.6], [-16, 11.2, 0.8]]) t.cil(q, q * 1.1, 0.01, "#38353d", { x, y: -0.156, z, ez: 0.62, n: 9 }).cil(q * 0.7, q * 0.8, 0.012, "#2c2a32", { x: x + 0.06, y: -0.154, z, ez: 0.55, n: 8 });
-		t.cil(0.42, 0.42, 0.015, "#7b7780", { x: 2.4, y: -0.156, z: 7.6, n: 20 }).aro(0.33, 0.02, "#4b4850", { x: 2.4, y: -0.14, z: 7.6, rx: Math.PI / 2 });
+		for (let i = 0; i < 4; i++) t.caja(0.6, 0.014, 0.05, "#3c3942", { x: 2.4, y: -0.146, z: 7.42 + i * 0.12, mat: "metal", base: 1 });
+		t.cil(0.42, 0.42, 0.015, "#7b7780", { x: 2.4, y: -0.156, z: 7.6, n: 24, mat: "metal" }).aro(0.33, 0.02, "#4b4850", { x: 2.4, y: -0.14, z: 7.6, rx: Math.PI / 2 });
 		t.en({ x: 5.2, y: -0.15, z: 11.5 }, () => { t.cil(0.26, 0.2, 0.55, "#1c74d8", { mat: "brillo" }); for (let i = 0; i < 5; i++) t.cil(0.012, 0.025, 1.1, "#6b5138", { y: 0.3, rx: r.entre(-0.3, 0.3), rz: r.entre(-0.3, 0.3), n: 4 }).esfera(0.16, "#5aa84a", { x: r.entre(-0.25, 0.25), y: 1.3 + r() * 0.2, z: r.entre(-0.2, 0.2), n: 6 }); });
+		// Jardineras de enfrente
+		for (const [x, c, flor] of [[-13, "#d2603a", "#e4007c"], [-6.4, "#1f8a8a", "#ffc917"], [0.4, "#d2603a", "#ff7a1a"], [7.2, "#1f8a8a", "#e4007c"], [14, "#d2603a", "#ffc917"]]) t.en({ x, z: Z_BANQUETA + 10.7 }, () => {
+			t.caja(2.3, 0.42, 0.72, c, { r: 0.06 }).caja(2.12, 0.02, 0.56, "#4a342a", { y: 0.42 });
+			for (let i = 0; i < 7; i++) t.bulto(0.27, i % 2 ? "#3f8f3a" : "#5aa84a", { x: -0.9 + i * 0.3, y: 0.52 + (i % 3) * 0.05, z: r.entre(-0.1, 0.1), n: 8, mat: "hoja" });
+			for (let i = 0; i < 16; i++) t.esfera(0.06, flor, { x: r.entre(-1, 1), y: r.entre(0.66, 0.84), z: r.entre(-0.22, 0.26), ey: 0.7, n: 6, base: 1 });
+		});
 		// Bote de basura, bolardos y registro
-		t.en({ x: 10.1, z: 4.4 }, () => t.cil(0.3, 0.25, 0.8, "#1f7a50", { n: 12 }).cil(0.32, 0.32, 0.07, "#145a38", { y: 0.8, n: 12 }));
+		t.en({ x: 10.9, z: -3.9 }, () => t.cil(0.3, 0.25, 0.8, "#1f7a50", { n: 12 }).cil(0.32, 0.32, 0.07, "#145a38", { y: 0.8, n: 12 }));
 		for (const x of [-18, -16.5, 16.5, 18]) t.cil(0.1, 0.12, 0.75, "#26262c", { x, z: 4.8, n: 10 }).cil(0.105, 0.105, 0.09, "#ffc917", { x, y: 0.55, z: 4.8, n: 10 });
 		this.add(t.malla({ sombra: true }));
 		// Charcos: solo cuando llueve
@@ -72,6 +98,14 @@ export class Calle extends THREE.Group {
 		this.add(this.charcos);
 		this.coches = [];
 		this.espera = 1;
+	}
+
+	aligerar(si) {
+		for (const m of [this.piso, this.asfalto]) {
+			m.userData.relieve ??= m.bumpMap;
+			m.bumpMap = si ? null : m.userData.relieve;
+			m.needsUpdate = true;
+		}
 	}
 
 	mojar(k) {
@@ -134,8 +168,27 @@ function molde(clave, armar) {
 	}
 	return _cache.get(clave).clone();
 }
-const rueda = (r, tapa = "#d5dade") => molde(`r${r}${tapa}`, (t) => t.cil(r, r, 0.22, "#26242a", { rx: Math.PI / 2, z: -0.11, n: 18 }).cil(r * 0.55, r * 0.55, 0.24, tapa, { rx: Math.PI / 2, z: -0.12, n: 12, mat: "metal" }).caja(r * 0.9, 0.05, 0.25, "#8d9299", { y: -0.025 }));
-const haz = () => molde("faros", (t) => t.esfera(0.13, "#fff2c0", { z: 0.52, mat: "luz", n: 8, base: 1 }).esfera(0.13, "#fff2c0", { z: -0.52, mat: "luz", n: 8, base: 1 }));
+const rueda = (r, tapa = "#d5dade") => molde(`r${r}${tapa}`, (t) => t.cil(r, r, 0.22, "#2c2a30", { rx: Math.PI / 2, z: -0.11, n: 24, base: 0.9 }).cil(r * 0.55, r * 0.55, 0.24, tapa, { rx: Math.PI / 2, z: -0.12, n: 12, mat: "metal" }).caja(r * 0.9, 0.05, 0.25, "#8d9299", { y: -0.025 }));
+let _haz = null;
+function haz() {
+	const g = molde("faros", (t) => t.esfera(0.13, "#fff2c0", { z: 0.52, mat: "luz", n: 8, base: 1 }).esfera(0.13, "#fff2c0", { z: -0.52, mat: "luz", n: 8, base: 1 }));
+	if (!_haz) { // La luz que echan sobre el pavimento
+		const c = new THREE.PlaneGeometry(6.4, 3.4).rotateX(-Math.PI / 2).translate(3.3, 0, 0);
+		c.compartida = true;
+		_haz = new THREE.Mesh(c, new THREE.MeshBasicMaterial({ color: "#ffdf9a", transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0.34, map: lienzo(128, 64, (x) => {
+			const d = x.createImageData(128, 64); // Dos conos con la orilla difuminada
+			for (let j = 0; j < 64; j++) for (let i = 0; i < 128; i++) {
+				const u = i / 127, brillo = [21, 43].reduce((s, y) => s + Math.exp(-(((j - y) / (3 + u * 13)) ** 2)), 0) * (1 - u) ** 1.5 * Math.min(1, u * 14) * Math.min(1, j / 9, (63 - j) / 9);
+				d.data.set([255, 255, 255, Math.min(255, brillo * 235)], (j * 128 + i) * 4);
+			}
+			x.putImageData(d, 0, 0);
+		}) }));
+	}
+	const luz = _haz.clone();
+	g.add(luz);
+	g.piso = luz;
+	return g;
+}
 
 const MODELOS = {
 	vocho(color, techo) {
@@ -212,6 +265,7 @@ function coche(estilo) {
 		g.add(r);
 		ruedas.push(r);
 	}
+	faros.piso.position.y = 0.02 - (m.faro?.[1] ?? 0);
 	if (m.faro) faros.position.set(m.faro[0] + 0.04, m.faro[1], 0);
 	else faros.scale.setScalar(0);
 	g.add(faros);

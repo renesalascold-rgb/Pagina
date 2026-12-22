@@ -1,13 +1,13 @@
 // El cielo y la luz. El reloj del día manda: a la 1 pega el sol, a las 6 atardece y a las 10 ya es de noche.
-import { THREE, mats, azarCon, uTiempo, mezclar } from "./taller.js";
+import { THREE, mats, azarCon, uTiempo, uOrilla, uNoche, mezclar } from "./taller.js";
 
 // hora 0 = 1 pm, 1 = 10 pm
 const HORAS = [
-	{ h: 0.0, alto: "#2f8fdc", medio: "#8fcdf0", bajo: "#dff0ee", nube: "#ffffff", sol: "#fff1d6", fuerza: 3.0, pos: [-9, 17, 13], cielo: "#d4ebff", piso: "#b39a86", amb: 1.55, noche: 0, vidrio: "#8fb8cc" },
-	{ h: 0.36, alto: "#3a86cf", medio: "#a8cfe4", bajo: "#ffe6b8", nube: "#fff4e0", sol: "#ffe0ac", fuerza: 3.0, pos: [-13, 12, 13], cielo: "#dcE6f4", piso: "#b8967a", amb: 1.4, noche: 0.05, vidrio: "#c0c4b8" },
-	{ h: 0.58, alto: "#5a4f9c", medio: "#f08a6a", bajo: "#ffc45e", nube: "#ff9f7a", sol: "#ffb066", fuerza: 2.9, pos: [-17, 7.5, 12], cielo: "#e6b8c4", piso: "#a8705c", amb: 1.25, noche: 0.42, vidrio: "#ffb878" },
-	{ h: 0.74, alto: "#2a2a6e", medio: "#a04a86", bajo: "#ff7a5a", nube: "#c65a86", sol: "#ff9a80", fuerza: 1.5, pos: [-17, 7, 11], cielo: "#9a86c8", piso: "#6a4a5e", amb: 1.2, noche: 0.8, vidrio: "#ffd08a" },
-	{ h: 1.0, alto: "#0c1238", medio: "#27265e", bajo: "#5a3a74", nube: "#3a3468", sol: "#9db4ff", fuerza: 1.0, pos: [-10, 15, 12], cielo: "#6f7cc4", piso: "#40344e", amb: 1.1, noche: 1, vidrio: "#ffdc9a" },
+	{ h: 0.0, alto: "#1f7fd6", medio: "#7cc4ee", bajo: "#e2f1ea", nube: "#ffffff", sol: "#fff2da", fuerza: 3.0, pos: [-10, 16, 13], cielo: "#bfe0ff", piso: "#b58f72", amb: 1.2, noche: 0, vidrio: "#7fb0cc" },
+	{ h: 0.36, alto: "#2f7cc8", medio: "#8cc4ea", bajo: "#ffeac0", nube: "#fff3dc", sol: "#ffdfae", fuerza: 3.0, pos: [-14, 11.5, 13], cielo: "#cfe2fa", piso: "#b8947a", amb: 1.18, noche: 0.05, vidrio: "#b4b8ac" },
+	{ h: 0.58, alto: "#4b4596", medio: "#ee7f62", bajo: "#ffbe55", nube: "#ff9a76", sol: "#ffb068", fuerza: 2.7, pos: [-18, 7.2, 12], cielo: "#c9b4dc", piso: "#a8705e", amb: 1.15, noche: 0.42, vidrio: "#ffb060" },
+	{ h: 0.74, alto: "#23246a", medio: "#97407f", bajo: "#ff6f52", nube: "#c6527f", sol: "#ff8a78", fuerza: 1.5, pos: [-17, 7, 11], cielo: "#8b7acb", piso: "#6a4460", amb: 1.0, noche: 0.8, vidrio: "#ffc270" },
+	{ h: 1.0, alto: "#080d30", medio: "#1f2258", bajo: "#55387a", nube: "#38336e", sol: "#8fabff", fuerza: 1.05, pos: [-10, 15, 12], cielo: "#5b6cc4", piso: "#3a2f50", amb: 0.92, noche: 1, vidrio: "#ffcd80" },
 ];
 const COLOR = ["alto", "medio", "bajo", "nube", "sol", "cielo", "piso", "vidrio"];
 for (const k of HORAS) for (const n of COLOR) k[n] = new THREE.Color(k[n]);
@@ -24,22 +24,29 @@ export class Cielo {
 			fragmentShader: `varying vec3 d; uniform vec3 alto, medio, bajo, nube; uniform float noche, lluvia, uTiempo;
 				float az(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
 				float ruido(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.0-2.0*f); return mix(mix(az(i), az(i+vec2(1,0)), f.x), mix(az(i+vec2(0,1)), az(i+vec2(1,1)), f.x), f.y); }
+				float nubes(vec2 p){ float s = 0.0, k = 0.52; for (int i = 0; i < 4; i++) { s += k * ruido(p); p = p * 2.07 + 13.7; k *= 0.48; } return s; }
 				void main(){
 					vec3 v = normalize(d); float y = max(v.y, 0.0);
-					vec3 c = mix(bajo, medio, smoothstep(0.0, 0.11, y)); c = mix(c, alto, smoothstep(0.07, 0.42, y));
+					vec3 c = mix(bajo, medio, smoothstep(0.0, 0.12, y)); c = mix(c, alto, smoothstep(0.07, 0.44, y));
 					// Resplandor del sol, bajo y a la izquierda
 					float s = max(dot(v, normalize(vec3(-0.42, 0.045, -0.9))), 0.0);
-					c += bajo * (pow(s, 60.0) * 0.45 + pow(s, 9.0) * 0.16) * (1.0 - noche * 0.75) * (1.0 - lluvia);
-					// Nubes en bandas, como en la portada
+					c += bajo * (pow(s, 60.0) * 0.5 + pow(s, 9.0) * 0.18) * (1.0 - noche * 0.75) * (1.0 - lluvia);
+					// Nubes en bandas, como en la portada: blancas donde les pega el sol y con panza de sombra
 					float a = atan(v.x, -v.z);
-					vec2 p = vec2(a * 5.0 + uTiempo * 0.006, y * 26.0);
-					float n = ruido(p) * 0.6 + ruido(p * 2.3 + 7.0) * 0.4;
-					float banda = smoothstep(0.52 - lluvia * 0.35, 0.72 - lluvia * 0.2, n) * smoothstep(0.01, 0.06, y) * (1.0 - smoothstep(0.3, 0.6, y));
-					c = mix(c, nube, banda * (0.72 - noche * 0.25));
+					vec2 p = vec2(a * 4.2 + uTiempo * 0.005, y * 19.0);
+					float n = nubes(p), hacia = nubes(p + vec2(-0.16, 0.34));
+					float banda = smoothstep(0.5 - lluvia * 0.3, 0.63 - lluvia * 0.18, n) * smoothstep(0.012, 0.06, y) * (1.0 - smoothstep(0.32, 0.62, y));
+					float bulto = clamp(0.5 + (n - hacia) * 3.4, 0.0, 1.0);
+					vec3 cn = mix(mix(medio, nube, 0.42), nube * 1.1, bulto) + bajo * pow(s, 14.0) * 0.35 * (1.0 - noche);
+					c = mix(c, cn, banda * (0.9 - noche * 0.3));
+					// Luna
+					float l = distance(vec2(a, v.y), vec2(0.115, 0.118)), luna = smoothstep(0.0215, 0.02, l) * smoothstep(0.45, 0.85, noche) * (1.0 - lluvia);
+					vec3 cl = vec3(1.25, 1.2, 1.02) * (0.86 + 0.2 * ruido(vec2(a, v.y) * 190.0));
+					c = mix(c, cl, luna * (1.0 - banda * 0.7)) + vec3(0.32, 0.36, 0.52) * exp(-l * 26.0) * smoothstep(0.45, 1.0, noche) * (1.0 - lluvia) * 0.6;
 					// Estrellas
 					vec2 e = floor(vec2(a * 90.0, v.y * 110.0)); float q = az(e);
 					vec2 f = fract(vec2(a * 90.0, v.y * 110.0)) - 0.5;
-					c += step(0.985, q) * smoothstep(0.22, 0.0, length(f)) * noche * noche * (1.0 - banda) * (1.0 - lluvia) * (0.6 + 0.4 * sin(uTiempo * 2.0 + q * 900.0)) * smoothstep(0.05, 0.2, y);
+					c += step(0.985, q) * smoothstep(0.22, 0.0, length(f)) * noche * noche * (1.0 - banda) * (1.0 - lluvia) * (1.0 - luna) * (0.6 + 0.4 * sin(uTiempo * 2.0 + q * 900.0)) * smoothstep(0.05, 0.2, y);
 					gl_FragColor = vec4(c, 1.0);
 					#include <colorspace_fragment>
 				}`,
@@ -53,7 +60,7 @@ export class Cielo {
 		Object.assign(c, { left: -21, right: 21, top: 15, bottom: -13, near: 1, far: 70 });
 		this.sol.shadow.bias = -0.0006;
 		this.sol.shadow.normalBias = 0.035;
-		this.sol.shadow.radius = 3;
+		this.sol.shadow.radius = 2.6;
 		this.sol.target.position.set(0, 1, 0);
 		escena.add(this.domo, this.ambiente, this.sol, this.sol.target);
 		escena.fog = new THREE.Fog("#fff", 55, 215);
@@ -104,9 +111,12 @@ export class Cielo {
 		this.ambiente.color.copy(s.cielo);
 		this.ambiente.groundColor.copy(s.piso);
 		this.ambiente.intensity = mezclar(a.amb, b.amb, k) * (1 - lluvia * 0.1);
-		this.escena.fog.color.copy(s.bajo).lerp(s.medio, 0.45);
-		this.escena.environmentIntensity = 0.55 - s.noche * 0.38;
-		mats.ventana.color.copy(s.vidrio).multiplyScalar(1 + s.noche * 0.35);
+		this.escena.fog.color.copy(s.bajo).lerp(s.medio, 0.6);
+		this.escena.environmentIntensity = 0.6 - s.noche * 0.4;
+		uOrilla.value.copy(s.medio).lerp(s.sol, 0.45).multiplyScalar(0.34 - s.noche * 0.14);
+		uNoche.value = s.noche;
+		mats.ventana.emissive.copy(s.vidrio).multiplyScalar(0.62 + s.noche * 1.15);
+		mats.luz.color.setRGB(1.7, 1.5, 1.2).multiplyScalar(0.72 + s.noche * 0.95);
 		this.uLluvia.fuerza.value = lluvia;
 		this.gotas.visible = lluvia > 0.02;
 	}
@@ -115,8 +125,8 @@ export class Cielo {
 // Reflejos sencillos para el metal y el vidrio: un cuartito con dos ventanas de luz.
 export function reflejos(renderer) {
 	const s = new THREE.Scene();
-	s.add(new THREE.Mesh(new THREE.SphereGeometry(10, 16, 12), new THREE.ShaderMaterial({ side: THREE.BackSide, vertexShader: "varying float y; void main(){ y = normalize(position).y; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }", fragmentShader: "varying float y; void main(){ gl_FragColor = vec4(mix(vec3(0.42,0.34,0.3), vec3(0.75,0.86,1.0), smoothstep(-0.15, 0.5, y)), 1.0); }" })));
-	for (const [x, y, z, w, h] of [[-5, 4, 5, 4, 3], [6, 3, 3, 1.4, 5]]) {
+	s.add(new THREE.Mesh(new THREE.SphereGeometry(10, 16, 12), new THREE.ShaderMaterial({ side: THREE.BackSide, vertexShader: "varying float y; void main(){ y = normalize(position).y; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }", fragmentShader: "varying float y; void main(){ gl_FragColor = vec4(mix(mix(vec3(0.3,0.22,0.18), vec3(1.0,0.86,0.7), smoothstep(-0.35, 0.02, y)), vec3(0.5,0.74,1.05), smoothstep(0.0, 0.45, y)), 1.0); }" })));
+	for (const [x, y, z, w, h] of [[-5, 4.5, 5, 4, 2.4], [6, 3, 3, 1.2, 5], [0, 8, -2, 7, 1.2]]) {
 		const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(5, 4.6, 4), side: THREE.DoubleSide }));
 		m.position.set(x, y, z);
 		m.lookAt(0, 0, 0);

@@ -200,7 +200,7 @@ input[type=range]::-moz-range-thumb { width: 22px; height: 22px; border-radius: 
 @media (max-aspect-ratio: 11/10) {
 	#app { gap: 8px; --aire: 8px; grid: "barra" auto "hueco" minmax(120px, 1fr) "abajo" auto "hoja" auto / minmax(0, 1fr); }
 	#hoja { width: 100%; max-height: 53dvh; } #hoja[data-hoja=resultados] { max-height: 66dvh; } #hoja[data-hoja=""] { display: none; }
-	#barra { gap: 6px; } #barra nav { gap: 6px; } .lana b { font-size: 25px; } .placa { padding: 5px 11px; } .fama { flex: 0 1 auto; padding: 4px 9px 9px; } .fama .ico { display: none; }
+	#barra { gap: 6px; } #barra nav { gap: 6px; } .lana b { font-size: 25px; } .placa { padding: 5px 11px; } .fama { flex: 0 1 auto; min-width: 0; padding: 4px 9px 9px; } .fama > div { min-width: 0; } #barra nav { flex: none; } .fama .ico { display: none; }
 	.ir { padding: 0; width: 46px; } .ir span { display: none; }
 	.herramientas { justify-content: stretch; gap: 7px; } .herramientas .b { flex: 1; width: auto; font-size: 17px; } .herramientas img { width: 50px; height: 50px; }
 	.cuerpo { padding: 12px 14px; gap: 12px; } .lamina > footer { padding: 9px 14px 11px; }

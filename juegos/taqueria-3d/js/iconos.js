@@ -53,8 +53,8 @@ export async function tomarFotos(alAvanzar = () => {}) {
 	s.environmentIntensity = 0.5;
 	sol.position.set(-3, 5, 6);
 	s.add(new THREE.HemisphereLight("#e6f2ff", "#c9a48a", 1.7), sol);
-	const ventana = mats.ventana.color.clone();
-	mats.ventana.color.set("#cfe6f0");
+	const ventana = mats.ventana.emissive.clone();
+	mats.ventana.emissive.set("#cfe6f0");
 	const foto = (clave, obj, [x, y, z], ancho, az = -0.5, el = 0.3) => {
 		const d = ancho / (2 * Math.tan(Math.PI / 15));
 		s.add(obj);
@@ -94,14 +94,14 @@ export async function tomarFotos(alAvanzar = () => {}) {
 		}), [0, 0.5, 0], 2.15, -0.4, 0.08),
 		() => foto("mejora:bebidas", armar((t) => { vitrolero(t, "#b8123f", "#7a0a2a", { x: -0.2 }); vitrolero(t, "#f3e6cf", "#c08a50", { x: 0.2, z: 0.1 }); }), [0, 0.27, 0], 0.9, -0.2, 0.25),
 	);
-	const cara = (q) => { q.mirar(0.35, 9); for (let i = 0; i < 4; i++) q.animar(0.2, "quieto"); q.cabeza.rotation.set(0, 0, 0); return q; };
+	const cara = (q) => { q.mirar(0.35, 9); for (let i = 0; i < 4; i++) q.animar(0.2, "quieto"); q.cabeza.rotation.set(0, 0, 0); q.gesto.fill(0); return q; };
 	for (let i = 0; i < 10; i++) lista.push(() => foto(`taquero:${i}`, cara(taquero(i)), [0, 1.24 * taquero(i).f.alto, 0], 1.02, 0, 0.06));
 	CLIENTES.forEach(({ id }, i) => lista.push(() => { const q = cara(cliente(i, 0)); foto(`cliente:${id}`, q, [0, 1.24 * q.f.alto, 0], 1.02, 0, 0.06); }));
 	for (let i = 0; i < lista.length; i++) {
 		lista[i]();
 		if (i % 4 === 3) { alAvanzar((i + 1) / lista.length); await new Promise((k) => setTimeout(k)); }
 	}
-	mats.ventana.color.copy(ventana);
+	mats.ventana.emissive.copy(ventana);
 	r.dispose();
 	r.forceContextLoss();
 }

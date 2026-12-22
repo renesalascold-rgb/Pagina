@@ -1,5 +1,5 @@
 // El mundo 3D: arma la colonia, el puesto y la gente, y mueve la cámara. Lee la simulación, nunca la cambia.
-import { THREE, uTiempo, soltar, suavizar, limitar } from "./taller.js";
+import { THREE, uTiempo, soltar, suavizar, limitar, materialesLigeros } from "./taller.js";
 import { cliente, taquero } from "./gente.js";
 import { plato } from "./comida.js";
 import { Puesto, aX, aZ, xTaquero, Z_TAQUERO, PISO_TAQUERO } from "./puesto.js";
@@ -7,6 +7,7 @@ import { Colonia, ESTILOS } from "./ciudad.js";
 import { Cielo, reflejos } from "./cielo.js";
 import { Calle } from "./calle.js";
 import { Efectos } from "./efectos.js";
+import { Lente } from "./lente.js";
 import { posAsiento, X_FILA, SEP_FILA } from "./simulacion.js";
 import { Juego } from "./juego.js";
 
@@ -30,15 +31,15 @@ export class Mundo {
 	constructor(lienzo, { calma = false } = {}) {
 		this.lienzo = lienzo;
 		this.calma = calma;
-		const r = (this.renderer = new THREE.WebGLRenderer({ canvas: lienzo, antialias: true, powerPreference: "high-performance" }));
-		r.toneMapping = THREE.NeutralToneMapping;
+		const r = (this.renderer = new THREE.WebGLRenderer({ canvas: lienzo, antialias: false, powerPreference: "high-performance" }));
+		this.lente = new Lente(r);
+		if (!this.lente.sirve) r.toneMapping = THREE.NeutralToneMapping; // Sin lente, el color lo acomoda Three.js
 		r.shadowMap.enabled = true;
 		r.shadowMap.type = THREE.PCFShadowMap;
 		this.escena = new THREE.Scene();
 		this.escena.environment = reflejos(r);
 		this.camara = new THREE.PerspectiveCamera(FOV, 1, 1, 420);
 		this.cielo = new Cielo(this.escena);
-		this.cielo.sol.shadow.mapSize.set(2048, 2048);
 		this.calle = new Calle();
 		this.puesto = new Puesto();
 		this.efectos = new Efectos();
@@ -57,10 +58,10 @@ export class Mundo {
 		this.mano = { x: 0, el: 0, zoom: 1 }; // Lo que mueve el jugador con el dedo
 		this.cam = null;
 		this.alCuadro = () => {};
-		this.calidad = 2;
-		this.fps = { t: 0, n: 0, malos: 0 };
+		this.fps = { t: 0, cuadros: [], malos: 0, gracia: 0.5 };
 		this.v = new THREE.Vector3();
 		this._gestos();
+		this.ponerCalidad(calidadGuardada(r));
 		new ResizeObserver(() => this.medir()).observe(lienzo.parentElement);
 		this.medir();
 		this.reloj = performance.now();
@@ -72,11 +73,36 @@ export class Mundo {
 		if (!w || !h) return;
 		this.w = w;
 		this.h = h;
-		this.dpr = Math.min(devicePixelRatio || 1, [1, 1.35, 2][this.calidad]);
+		this.dpr = Math.min(devicePixelRatio || 1, [1, 1.35, 1.6, 2][this.calidad]);
 		this.renderer.setPixelRatio(this.dpr);
 		this.renderer.setSize(w, h, false);
+		this.lente.medir(this.lienzo.width, this.lienzo.height);
 		this.camara.aspect = w / h;
 		this.camara.updateProjectionMatrix();
+	}
+
+	// Se cumple cuando la tarjeta de video ya terminó el primer cuadro: antes de eso solo se ve un hueco oscuro.
+	async primerCuadro() {
+		const gl = this.renderer.getContext(), cuadro = () => new Promise((k) => requestAnimationFrame(k));
+		await cuadro();
+		await cuadro();
+		const seña = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0), tope = performance.now() + 45000;
+		gl.flush();
+		while (seña && performance.now() < tope && gl.clientWaitSync(seña, 0, 0) === gl.TIMEOUT_EXPIRED) await new Promise((k) => setTimeout(k, 40));
+		gl.deleteSync(seña);
+	}
+
+	// 3 = todo · 0 = lo mínimo para que corra en cualquier celular
+	ponerCalidad(n) {
+		this.calidad = n;
+		const s = this.cielo.sol.shadow;
+		s.mapSize.setScalar([1024, 1536, 2048, 2048][n]);
+		s.map?.dispose();
+		s.map = null;
+		this.lente.ponerNivel(n);
+		materialesLigeros(n === 0);
+		this.calle.aligerar(n === 0);
+		this.medir();
 	}
 
 	// ---------------------------------------------------------- armar
@@ -166,7 +192,7 @@ export class Mundo {
 		};
 		if (!this.cam || this.calma) this.cam = meta;
 		else for (const k in meta) this.cam[k] = suavizar(this.cam[k], meta[k], m.tocando ? 14 : 3.4, dt);
-		const c = this.cam, d = 1 / (2 * c.ppm * TAN);
+		const c = this.cam, d = (this.foco = 1 / (2 * c.ppm * TAN));
 		const niebla = this.escena.fog;
 		niebla.near = d + 24;
 		niebla.far = d + 190;
@@ -275,6 +301,8 @@ export class Mundo {
 		p.lado = suavizar(p.lado, lado, 4, dt);
 		p.position.set(aX(c.x), 0, aZ(c.y) + p.lado);
 		p.mirar(rumbo, dt);
+		p.humor = c.estado === "fila" ? limitar(1.25 - (2.2 * c.paciencia) / c.paciencia_max, 0, 0.8) : 0;
+		p.contento = !!c.taco && (c.estado === "sale" || c.estado === "va_mesa") || c.estado === "atiende";
 		p.animar(dt, pose, pose === "camina" ? c.vel / 30 : 1);
 	}
 
@@ -293,6 +321,7 @@ export class Mundo {
 		this.taqueros.forEach((p, i) => {
 			const tq = this.sim?.taqueros[i], pica = tq?.cliente?.estado === "atiende";
 			p.mirar(pica || !tq ? 0.05 : Math.sin(uTiempo.value * 0.4 + i) * 0.4, dt);
+			p.contento = !this.sim || pica;
 			p.animar(this.sim ? d : dt, pica ? "pica" : tq && tq.anim < 0.6 && tq.anim > 0.001 && this.sim.res.atendidos ? "sirve" : "quieto");
 		});
 	}
@@ -300,9 +329,9 @@ export class Mundo {
 	// ---------------------------------------------------------- cada cuadro
 
 	_cuadro(t) {
-		const dt = Math.min(0.1, Math.max(0.001, (t - this.reloj) / 1000));
+		const real = (t - this.reloj) / 1000, dt = Math.min(0.1, Math.max(0.001, real));
+		this._medirFPS(real);
 		this.reloj = t;
-		this._medirFPS(dt);
 		uTiempo.value += dt * (this.calma ? 0 : 1);
 		this.alCuadro(dt); // Aquí avanza la simulación
 		if (!this.colonia) return;
@@ -326,26 +355,47 @@ export class Mundo {
 			g.scale.y = 1 + Math.sin(k * 14) * k * k * 0.09;
 		}
 		this._camara(dt);
-		this.renderer.render(this.escena, this.camara);
+		this.lente.pintar(this.escena, this.camara, { foco: this.foco, noche, lluvia: this.lluvia });
 		this.alPintar?.();
 	}
 
-	// Si el celular batalla, baja la resolución y luego las sombras. Nunca deja el juego trabado.
+	// Si el celular batalla, quita efectos, luego resolución y luego sombras. Nunca deja el juego trabado.
+	// Se mide con el cuadro de en medio, no con el promedio: un tirón al cambiar de colonia no cuenta como lentitud.
 	_medirFPS(dt) {
 		const f = this.fps;
+		if (document.hidden || this.fijarCalidad || f.gracia > 0) {
+			f.gracia = document.hidden ? 1 : f.gracia - dt;
+			f.t = f.cuadros.length = 0;
+			return;
+		}
 		f.t += dt;
-		f.n++;
-		if (f.t < 1.5) return;
-		const fps = f.n / f.t;
-		f.t = f.n = 0;
-		if (document.hidden || this.fijarCalidad) return;
+		f.cuadros.push(dt);
+		if (f.t < 1.5 || f.cuadros.length < 3) return;
+		const fps = 1 / f.cuadros.sort((a, b) => a - b)[f.cuadros.length >> 1];
+		f.t = f.cuadros.length = 0;
 		f.malos = fps < 38 ? f.malos + 1 : 0;
-		if (f.malos < 2 || this.calidad === 0) return;
+		if (this.calidad === 0 || (f.malos < 2 && fps > 16)) return;
 		f.malos = 0;
-		this.calidad--;
-		this.cielo.sol.shadow.mapSize.setScalar([1024, 1536][this.calidad]);
-		this.cielo.sol.shadow.map?.dispose();
-		this.cielo.sol.shadow.map = null;
-		this.medir();
+		this.ponerCalidad(fps < 8 ? 0 : Math.max(0, this.calidad - (fps < 22 ? 2 : 1)));
+		guardarCalidad(this.calidad);
+		f.gracia = 0.8; // Recién cambiada la calidad hay un tirón que no cuenta
 	}
+}
+
+// Se acuerda de lo que aguantó este celular, pero cada día le da otra oportunidad por si aquel fue un mal rato.
+const CLAVE = "taqueria3d.calidad", hoy = () => new Date().toDateString();
+function calidadGuardada(r) {
+	if (sinTarjeta(r)) return 0;
+	try {
+		const { n, dia } = JSON.parse(localStorage.getItem(CLAVE));
+		return Math.min(3, dia === hoy() ? n : n + 1);
+	} catch { return 3; }
+}
+// ¿Dibuja el procesador en vez de una tarjeta de video? Ahí se empieza por lo más ligero, sin esperar a medir.
+function sinTarjeta(r) {
+	const gl = r.getContext(), x = gl.getExtension("WEBGL_debug_renderer_info");
+	return /swiftshader|llvmpipe|softpipe|software|basic render/i.test(gl.getParameter(x ? x.UNMASKED_RENDERER_WEBGL : gl.RENDERER) ?? "");
+}
+function guardarCalidad(n) {
+	try { localStorage.setItem(CLAVE, JSON.stringify({ n, dia: hoy() })); } catch {}
 }

@@ -1,6 +1,6 @@
 // La gente: clientes (7 tipos × 3 variantes) y taqueros (10). Cada persona son 6 piezas que se mueven:
 // cuerpo, cabeza, dos brazos y dos piernas. Las formas se comparten entre todos los que se ven igual.
-import { THREE, Taller, mats, suavizar } from "./taller.js";
+import { THREE, Taller, mats, suavizar, sombraLigera } from "./taller.js";
 import { plato } from "./comida.js";
 
 const PIEL = { clara: "#f3c9a5", media: "#dba274", morena: "#b8784c", oscura: "#8b5636", rosada: "#f0b195" };
@@ -8,62 +8,81 @@ const NEGRO = "#231a20";
 
 // ---------------------------------------------------------------- piezas
 
-function cara(t, s) {
-	const { piel, enojo = 0 } = s;
-	t.esfera(0.31, piel, { y: 0.27, ez: 0.94, base: 0.86, n: 20 });
+// La cara se arma igual para cada gesto (mismas piezas, otras posiciones): la diferencia es lo que se anima.
+export const GESTOS = ["parpadeo", "enojo", "feliz"];
+function cara(t, s, gesto) {
+	const { piel } = s, cierra = gesto === "parpadeo", enojo = gesto === "enojo" ? 1 : 0, feliz = gesto === "feliz" ? 1 : 0;
+	const chapa = new THREE.Color(piel).lerp(new THREE.Color("#e2553f"), 0.4), oreja = new THREE.Color(piel).multiplyScalar(0.78);
+	t.con("piel", () => {
+		t.esfera(0.31, piel, { y: 0.27, ez: 0.94, base: 0.9, n: 22 });
+		for (const l of [-1, 1]) {
+			t.esfera(0.15, piel, { x: l * 0.125, y: 0.165, z: 0.115, base: 0.97, n: 10 }); // Cachetes
+			t.esfera(0.068, piel, { x: l * 0.302, y: 0.25, ex: 0.6, n: 8 }).esfera(0.042, oreja, { x: l * 0.325, y: 0.25, z: 0.018, ex: 0.5, n: 6, base: 1 });
+			t.esfera(0.05, chapa, { x: l * 0.2, y: 0.186, z: 0.243, ex: 1.05, ey: 0.8, ez: 0.24, ry: l * 0.6, rx: 0.1, base: 1, n: 8 });
+		}
+		t.esfera(0.044, piel, { y: 0.225, z: 0.298, base: 0.95, n: 10 });
+	});
 	for (const l of [-1, 1]) {
-		t.esfera(0.065, piel, { x: l * 0.3, y: 0.25, ex: 0.6, n: 8 });
-		t.esfera(0.042, "#1c1418", { x: l * 0.112, y: 0.29, z: 0.265, ey: 1.35, ez: 0.6, base: 1, n: 10 });
-		t.esfera(0.013, "#ffffff", { x: l * 0.112 + 0.015, y: 0.315, z: 0.288, base: 1, n: 6 });
-		t.capsula(0.013, 0.07, s.cejas ?? s.pelo ?? NEGRO, { x: l * 0.115, y: 0.375, z: 0.262, rz: Math.PI / 2 + l * (0.1 - enojo), rx: 0.2, base: 1, n: 5 });
-		t.esfera(0.05, "#e8836f", { x: l * 0.185, y: 0.2, z: 0.222, ez: 0.3, ry: l * 0.65, base: 1, n: 8 });
+		const x = l * 0.112, hondo = cierra ? -0.05 : 0;
+		t.esfera(0.05, "#1b1015", { x, y: 0.29 - (cierra ? 0.012 : 0), z: 0.262, ey: cierra ? 0.16 : 1.36 - feliz * 0.3 - enojo * 0.12, ez: 0.62, base: 1, n: 12, mat: "ojo" });
+		t.esfera(0.0165, "#ffffff", { x: x + 0.016, y: 0.322 - feliz * 0.008, z: 0.29 + hondo, base: 1, n: 6, mat: "ojo" }).esfera(0.0085, "#ffffff", { x: x - 0.016, y: 0.265, z: 0.293 + hondo, base: 1, n: 6, mat: "ojo" });
+		if (s.pestañas) for (const k of [0, 1]) t.capsula(0.0065, 0.028, "#1b1015", { x: x + l * (0.044 + k * 0.012), y: 0.335 - k * 0.026 - (cierra ? 0.045 : 0), z: 0.266 - k * 0.006, rz: -l * (0.75 + k * 0.4), base: 1, n: 4 });
+		t.capsula(0.0165, 0.07, s.cejas ?? s.pelo ?? NEGRO, { x: x + l * 0.004, y: 0.387 - enojo * 0.028 + feliz * 0.014, z: 0.26, rz: Math.PI / 2 + l * (0.12 - enojo * 0.52), rx: 0.2, base: 1, n: 6 });
 	}
-	t.esfera(0.042, piel, { y: 0.225, z: 0.292, base: 0.92, n: 8 });
-	if (s.boca !== false) t.aro(0.062, 0.0125, "#8c2f2c", { y: 0.178, z: 0.268, rz: Math.PI + 0.45, rx: -0.1, arco: Math.PI - 0.9, base: 1, n: 8 });
+	// La boca: raya sonriente, puchero o carcajada
+	t.aro(0.062, 0.0125, "#7c2826", { y: 0.182 - enojo * 0.088, z: 0.272 - enojo * 0.004, rz: (enojo ? 0 : Math.PI) + 0.45, rx: -0.1, ex: 1 + feliz * 0.2, arco: Math.PI - 0.9, base: 1, n: 10 });
+	const q = feliz ? 1 : 0.02;
+	t.esfera(0.05, "#5c1418", { y: 0.148, z: 0.268, ex: 1.12 * q, ey: 0.72 * q, ez: 0.5 * q, base: 1, n: 9 }).esfera(0.028, "#e8655c", { y: 0.129, z: 0.28, ex: 1.15 * q, ey: 0.6 * q, ez: 0.6 * q, base: 1, n: 6 });
+	return t;
 }
 
 const PELOS = {
 	corto(t, c) {
-		t.cupula(0.332, c, { y: 0.28, rx: -0.38, corte: 1.72 });
-		t.capsula(0.055, 0.26, c, { y: 0.475, z: 0.215, rz: Math.PI / 2, rx: 0.4 });
+		t.cupula(0.336, c, { y: 0.28, rx: -0.38, corte: 1.72, n: 20 });
+		for (let i = -2; i <= 2; i++) t.capsula(0.055, 0.12, c, { x: i * 0.075, y: 0.5 - Math.abs(i) * 0.022, z: 0.2 - Math.abs(i) * 0.018, rz: 1.0 + i * 0.16, rx: 0.5, n: 7 });
+		for (const l of [-1, 1]) t.capsula(0.035, 0.09, c, { x: l * 0.292, y: 0.3, z: 0.075, n: 6 });
 	},
 	copete(t, c) {
-		t.cupula(0.332, c, { y: 0.28, rx: -0.4, corte: 1.72 });
-		for (let i = -2; i <= 2; i++) t.esfera(0.09, c, { x: i * 0.082, y: 0.545 - Math.abs(i) * 0.03, z: 0.155, n: 8 });
+		t.cupula(0.336, c, { y: 0.28, rx: -0.4, corte: 1.72, n: 20 });
+		for (let i = -2; i <= 2; i++) t.capsula(0.072, 0.11, c, { x: i * 0.082 + 0.02, y: 0.565 - Math.abs(i) * 0.03, z: 0.15, rz: -0.5 + i * 0.12, rx: -0.55, n: 8 });
+		for (const l of [-1, 1]) t.capsula(0.032, 0.08, c, { x: l * 0.293, y: 0.3, z: 0.075, n: 6 });
 	},
 	largo(t, c) {
-		t.cupula(0.336, c, { y: 0.28, rx: -0.42, corte: 1.72 });
-		t.caja(0.56, 0.52, 0.2, c, { y: -0.13, z: -0.19, r: 0.09 });
-		for (const l of [-1, 1]) t.capsula(0.07, 0.3, c, { x: l * 0.27, y: 0.12, z: 0.02 });
+		t.cupula(0.342, c, { y: 0.28, rx: -0.42, corte: 1.72, n: 20 });
+		t.torno([[0, -0.4], [0.2, -0.38], [0.27, -0.3], [0.3, -0.1], [0.325, 0.12], [0.3, 0.3]], c, { z: -0.12, ez: 0.62, n: 18, base: 0.7 });
+		for (const l of [-1, 1]) t.capsula(0.072, 0.32, c, { x: l * 0.272, y: 0.1, z: 0.03, rz: l * 0.08 }).capsula(0.06, 0.16, c, { x: l * 0.13, y: 0.475, z: 0.2, rz: l * 1.05, rx: 0.4, n: 7 });
 	},
 	cola(t, c) {
-		t.cupula(0.334, c, { y: 0.28, rx: -0.42, corte: 1.72 });
-		t.capsula(0.09, 0.3, c, { y: 0.2, z: -0.4, rx: -0.35 });
-		t.aro(0.07, 0.025, "#e4007c", { y: 0.42, z: -0.32, rx: 0.9, n: 10 });
+		t.cupula(0.338, c, { y: 0.28, rx: -0.42, corte: 1.72, n: 20 });
+		t.capsula(0.085, 0.16, c, { y: 0.36, z: -0.38, rx: -0.95 }).capsula(0.092, 0.24, c, { y: 0.17, z: -0.46, rx: 0.12 }).esfera(0.06, c, { y: -0.02, z: -0.44, ey: 1.5, n: 8 });
+		t.aro(0.075, 0.028, "#e4007c", { y: 0.42, z: -0.31, rx: 0.7, n: 12, mat: "tela" });
+		t.capsula(0.055, 0.2, c, { x: 0.05, y: 0.49, z: 0.2, rz: 1.25, rx: 0.4, n: 7 });
 	},
 	chongo(t, c) {
-		t.cupula(0.334, c, { y: 0.28, rx: -0.4, corte: 1.74 });
-		t.esfera(0.15, c, { y: 0.63, z: -0.08, ey: 0.85, n: 12 });
-		t.aro(0.1, 0.022, "#e4007c", { y: 0.565, z: -0.06, rx: Math.PI / 2, n: 12 });
+		t.cupula(0.338, c, { y: 0.28, rx: -0.4, corte: 1.74, n: 20 });
+		t.esfera(0.155, c, { y: 0.63, z: -0.08, ey: 0.85, n: 14 });
+		for (let i = 0; i < 5; i++) t.aro(0.12 - i * 0.02, 0.022, c, { y: 0.6 + i * 0.03, z: -0.08, rx: Math.PI / 2, n: 14, base: 0.85 });
+		t.aro(0.108, 0.026, "#e4007c", { y: 0.565, z: -0.06, rx: Math.PI / 2, n: 14, mat: "tela" });
+		for (const l of [-1, 1]) t.capsula(0.05, 0.14, c, { x: l * 0.12, y: 0.485, z: 0.19, rz: l * 1.0, rx: 0.4, n: 7 });
 	},
 	trenzas(t, c) {
-		t.cupula(0.334, c, { y: 0.28, rx: -0.42, corte: 1.72 });
+		t.cupula(0.338, c, { y: 0.28, rx: -0.42, corte: 1.72, n: 20 });
 		for (const l of [-1, 1]) {
-			for (let i = 0; i < 4; i++) t.esfera(0.068 - i * 0.007, c, { x: l * (0.29 + i * 0.012), y: 0.1 - i * 0.095, z: 0.07 + i * 0.03, n: 8 });
-			t.esfera(0.05, "#ffc917", { x: l * 0.34, y: -0.27, z: 0.17, n: 8 });
+			for (let i = 0; i < 6; i++) t.esfera(0.066 - i * 0.005, c, { x: l * (0.292 + i * 0.009), y: 0.12 - i * 0.068, z: 0.07 + i * 0.02, ey: 0.75, rz: (i % 2 ? 0.5 : -0.5), n: 9 });
+			t.esfera(0.05, "#ffc917", { x: l * 0.342, y: -0.285, z: 0.18, n: 8, mat: "tela" }).capsula(0.05, 0.15, c, { x: l * 0.12, y: 0.485, z: 0.19, rz: l * 1.0, rx: 0.4, n: 7 });
 		}
 	},
 	chino(t, c) {
-		for (let i = 0; i < 26; i++) {
-			const a = i * 2.4, k = i / 26, y = 1 - k * 1.15, r = Math.sqrt(Math.max(0, 1 - y * y));
+		for (let i = 0; i < 30; i++) {
+			const a = i * 2.4, k = i / 30, y = 1 - k * 1.15, r = Math.sqrt(Math.max(0, 1 - y * y));
 			const z = Math.sin(a) * r;
 			if (z > 0.55 && y < 0.55) continue;
-			t.esfera(0.115, c, { x: Math.cos(a) * r * 0.3, y: 0.32 + y * 0.27, z: z * 0.28 - 0.03, n: 8 });
+			t.bulto(0.118, c, { x: Math.cos(a) * r * 0.31, y: 0.32 + y * 0.28, z: z * 0.29 - 0.03, n: 9, chipote: 0.3, base: 0.7 });
 		}
 	},
 	canas(t, c) {
-		t.cupula(0.328, c, { y: 0.27, rx: -0.75, corte: 1.62 });
-		for (const l of [-1, 1]) t.capsula(0.04, 0.1, c, { x: l * 0.295, y: 0.3, z: 0.06 });
+		t.cupula(0.332, c, { y: 0.27, rx: -0.75, corte: 1.62, n: 20 });
+		for (const l of [-1, 1]) t.capsula(0.042, 0.11, c, { x: l * 0.297, y: 0.3, z: 0.06 }).esfera(0.06, c, { x: l * 0.27, y: 0.38, z: -0.06, n: 8 });
 	},
 };
 
@@ -82,9 +101,10 @@ const SOMBREROS = {
 		t.esfera(0.055, c, { y: 0.3, z: -0.35, n: 8 }).caja(0.07, 0.17, 0.03, c, { x: 0.05, y: 0.12, z: -0.37, rz: 0.3 }).caja(0.07, 0.15, 0.03, c, { x: -0.05, y: 0.13, z: -0.37, rz: -0.3 });
 	},
 	casco(t, c) {
-		t.cupula(0.36, c, { y: 0.33, corte: 1.5 });
-		t.cil(0.42, 0.42, 0.035, c, { y: 0.335, z: 0.05, n: 20 });
-		t.caja(0.07, 0.05, 0.4, c, { y: 0.665, r: 0.02 });
+		t.cupula(0.36, c, { y: 0.33, corte: 1.5, n: 22, mat: "brillo" });
+		t.cil(0.42, 0.42, 0.035, c, { y: 0.335, z: 0.05, n: 24, mat: "brillo" });
+		t.caja(0.07, 0.05, 0.4, c, { y: 0.665, r: 0.02, mat: "brillo" });
+		for (const l of [-1, 1]) t.capsula(0.018, 0.4, c, { x: l * 0.15, y: 0.63, rx: Math.PI / 2, n: 6, mat: "brillo" });
 	},
 	palma(t, c) {
 		t.torno([[0.22, 0], [0.36, -0.03], [0.52, 0.025], [0.52, 0.045], [0.36, 0], [0.24, 0.04], [0.215, 0.2], [0.17, 0.29], [0, 0.3]], c, { y: 0.44, rx: -0.08, n: 22 });
@@ -98,59 +118,81 @@ const SOMBREROS = {
 
 function lentes(t, c, lleno = false) {
 	for (const l of [-1, 1]) {
-		t.aro(0.078, 0.014, c, { x: l * 0.112, y: 0.285, z: 0.305, n: 14, base: 1 });
-		if (lleno) t.cil(0.075, 0.075, 0.012, "#17242e", { x: l * 0.112, y: 0.285, z: 0.3, rx: Math.PI / 2, base: 1 });
+		t.aro(0.082, 0.014, c, { x: l * 0.112, y: 0.287, z: 0.312, n: 18, base: 1, mat: "brillo" });
+		if (lleno) t.cil(0.08, 0.08, 0.014, "#101a22", { x: l * 0.112, y: 0.287, z: 0.306, rx: Math.PI / 2, base: 1, n: 18, mat: "ojo" });
 		t.capsula(0.01, 0.22, c, { x: l * 0.245, y: 0.3, z: 0.17, rx: Math.PI / 2, ry: 0, base: 1, n: 5 });
 	}
 	t.capsula(0.012, 0.05, c, { y: 0.295, z: 0.318, rz: Math.PI / 2, base: 1, n: 5 });
 }
-const bigote = (t, c) => [-1, 1].forEach((l) => t.capsula(0.034, 0.075, c, { x: l * 0.055, y: 0.182, z: 0.29, rz: Math.PI / 2 + l * 0.3, n: 6 }));
+const bigote = (t, c) => [-1, 1].forEach((l) => t.capsula(0.034, 0.06, c, { x: l * 0.045, y: 0.188, z: 0.3, rz: Math.PI / 2 + l * 0.28, n: 8 }).capsula(0.022, 0.05, c, { x: l * 0.105, y: 0.172, z: 0.282, rz: Math.PI / 2 - l * 0.35, n: 7 }));
 const barba = (t, c) => t.cupula(0.322, c, { y: 0.262, rx: Math.PI - 0.42, corte: 0.98 });
 
 // ---------------------------------------------------------------- armar a una persona
 
 function armar(s) {
-	const a = s.ancho ?? 1;
-	const cuerpo = new Taller(), cabeza = new Taller();
-	const torso = (color, o = {}) => cuerpo.torno([[0, 0.42], [0.2, 0.43], [0.27, 0.52], [0.285, 0.68], [0.25, 0.88], [0.19, 1.02], [0.09, 1.1], [0, 1.12]], color, { ex: a, ez: 0.76 * Math.sqrt(a), n: 18, base: 0.72, ...o });
+	const a = s.ancho ?? 1, falda = !!s.falda;
+	const cuerpo = new Taller("tela"), cabeza = new Taller();
+	const torso = (color, o = {}) => cuerpo.torno([[0, 0.42], [0.2, 0.43], [0.27, 0.52], [0.285, 0.6], [0.285, 0.7], [0.25, 0.88], [0.19, 1.02], [0.09, 1.1], [0, 1.12]], color, { ex: a, ez: 0.76 * Math.sqrt(a), n: 22, base: 0.74, ...o });
 	torso(s.torso);
-	cuerpo.cil(0.09, 0.1, 0.1, s.piel, { y: 1.06, n: 10 });
-	if (s.falda) cuerpo.torno([[0, 0.2], [0.33, 0.2], [0.345, 0.24], [0.28, 0.6], [0.24, 0.74]], s.falda, { ex: a, ez: 0.84, n: 20, base: 0.7 });
-	else cuerpo.torno([[0, 0.4], [0.2, 0.4], [0.277, 0.5], [0.284, 0.57]], s.pantalon, { ex: a * 1.01, ez: 0.78 * Math.sqrt(a), n: 18 });
+	const oscuro = new THREE.Color(s.torso).multiplyScalar(0.72);
+	cuerpo.cil(0.09, 0.105, 0.1, s.piel, { y: 1.05, n: 12, mat: "piel" }).aro(0.112, 0.024, s.cuello ?? oscuro, { y: 1.055, rx: Math.PI / 2, n: 16, ez: 1 });
+	if (falda) {
+		// Falda con pliegues
+		const g = new THREE.LatheGeometry([[0.0, 0.2], [0.345, 0.2], [0.36, 0.235], [0.32, 0.42], [0.28, 0.6], [0.24, 0.74]].map(([x, y]) => new THREE.Vector2(x, y)), 36), p = g.attributes.position;
+		for (let i = 0; i < p.count; i++) { const x = p.getX(i), z = p.getZ(i), y = p.getY(i), k = 1 + 0.045 * Math.sin(Math.atan2(z, x) * 12) * Math.max(0, 1 - (y - 0.2) / 0.45); p.setXYZ(i, x * k, y, z * k); }
+		g.computeVertexNormals();
+		cuerpo.geo(g, s.falda, { ex: a, ez: 0.84, base: 0.66 }).aro(0.35, 0.013, s.vivo ?? "#ffc917", { y: 0.24, rx: Math.PI / 2, ex: a, ey: 0.84, n: 30 });
+	} else {
+		cuerpo.torno([[0, 0.4], [0.2, 0.4], [0.277, 0.5], [0.284, 0.57]], s.pantalon, { ex: a * 1.01, ez: 0.78 * Math.sqrt(a), n: 22 });
+		cuerpo.cil(0.291, 0.291, 0.042, "#4a3020", { y: 0.545, ex: a, ez: 0.785 * Math.sqrt(a), n: 22, base: 1, mat: "brillo" }).caja(0.07, 0.055, 0.02, "#e0c060", { y: 0.54, z: 0.226 * Math.sqrt(a), r: 0.008, mat: "metal" });
+	}
 	cara(cabeza, s);
-	if (s.peinado) PELOS[s.peinado](cabeza, s.pelo);
-	if (s.gorro) SOMBREROS[s.gorro[0]](cabeza, s.gorro[1]);
-	if (s.bigote) bigote(cabeza, s.bigote);
-	if (s.barba) barba(cabeza, s.barba);
+	const deCara = cabeza.puntos();
+	cabeza.con("pelo", () => {
+		if (s.peinado) PELOS[s.peinado](cabeza, s.pelo);
+		if (s.bigote) bigote(cabeza, s.bigote);
+		if (s.barba) barba(cabeza, s.barba);
+	});
+	if (s.gorro) cabeza.con("tela", () => SOMBREROS[s.gorro[0]](cabeza, s.gorro[1]));
 	if (s.lentes) lentes(cabeza, s.lentes);
 	if (s.lentesSol) lentes(cabeza, s.lentesSol, true);
 	const brazo = (lado) => {
-		const t = new Taller();
-		t.capsula(0.082, 0.17, s.manga ?? s.torso, { y: -0.09, n: 8 });
-		t.capsula(0.066, 0.2, s.mangaLarga ? (s.manga ?? s.torso) : s.piel, { y: -0.27, n: 8 });
-		t.esfera(0.08, s.piel, { y: -0.43, n: 9 });
+		const t = new Taller("tela"), manga = s.manga ?? s.torso;
+		t.capsula(0.084, 0.17, manga, { y: -0.09, n: 10 });
+		t.capsula(0.066, 0.2, s.mangaLarga ? manga : s.piel, { y: -0.27, n: 10, mat: s.mangaLarga ? "tela" : "piel" });
+		t.aro(s.mangaLarga ? 0.066 : 0.08, 0.014, new THREE.Color(manga).multiplyScalar(0.78), { y: s.mangaLarga ? -0.37 : -0.185, rx: Math.PI / 2, n: 12 });
+		t.con("piel", () => t.esfera(0.08, s.piel, { y: -0.43, n: 12, ey: 1.08, ex: 0.82 }).capsula(0.026, 0.045, s.piel, { x: -lado * 0.045, y: -0.42, z: 0.062, rx: 0.5, n: 7 }));
 		s.enMano?.(t, lado);
 		return t.geometria();
 	};
 	const pierna = () => {
-		const t = new Taller();
-		t.capsula(0.103, 0.13, s.falda ? s.piel : s.pantalon, { y: -0.1, n: 8 });
-		t.capsula(0.09, 0.17, s.corto || s.falda ? s.piel : s.pantalon, { y: -0.29, n: 8 });
+		const t = new Taller("tela"), piel = s.corto || falda, z = s.zapato ?? "#2a2126";
+		t.capsula(0.103, 0.13, falda ? s.piel : s.pantalon, { y: -0.1, n: 10, mat: falda ? "piel" : "tela" });
+		t.capsula(0.09, 0.17, piel ? s.piel : s.pantalon, { y: -0.29, n: 10, mat: piel ? "piel" : "tela" });
+		if (s.corto) t.aro(0.1, 0.014, new THREE.Color(s.pantalon).multiplyScalar(0.8), { y: -0.19, rx: Math.PI / 2, n: 12 });
+		if (!piel) t.cil(0.1, 0.104, 0.05, new THREE.Color(s.pantalon).multiplyScalar(0.82), { y: -0.415, n: 12 });
 		if (s.calcetas) t.cil(0.094, 0.09, 0.1, s.calcetas, { y: -0.41, n: 10 });
-		t.caja(0.18, 0.12, 0.29, s.zapato ?? "#2a2126", { y: -0.5, z: 0.045, r: 0.055 });
+		// Zapato: suela, punta redonda y agujetas
+		t.caja(0.184, 0.04, 0.292, z === "#e8e8ec" ? "#c9ccd4" : z === "#2a2126" ? "#17131a" : new THREE.Color(z).multiplyScalar(0.62), { y: -0.503, z: 0.045, r: 0.018 });
+		t.con("mate", () => t.caja(0.18, 0.11, 0.285, z, { y: -0.478, z: 0.044, r: 0.055 }).esfera(0.086, z, { y: -0.418, z: 0.1, ey: 0.6, ez: 1.05, n: 10 }));
+		for (let i = 0; i < 2; i++) t.capsula(0.009, 0.06, "#ffffff", { y: -0.368 - i * 0.008, z: 0.085 + i * 0.045, rz: Math.PI / 2, n: 4 });
 		return t.geometria();
 	};
 	s.extra?.(cuerpo, cabeza, torso);
-	return {
-		cuerpo: cuerpo.geometria(), cabeza: cabeza.geometria(), brazoI: brazo(-1), brazoD: brazo(1), pierna: pierna(),
-		ancho: a, alto: s.alto ?? 1, falda: !!s.falda,
-	};
+	const g = cabeza.geometria(), total = g.attributes.position.count, sereno = g.attributes.position.array;
+	g.morphAttributes.position = GESTOS.map((gesto) => {
+		const m = new Float32Array(total * 3), otra = cara(new Taller(), s, gesto).geometria().attributes.position.array;
+		for (let i = 0; i < deCara * 3; i++) m[i] = otra[i] - sereno[i];
+		return new THREE.Float32BufferAttribute(m, 3);
+	});
+	g.morphTargetsRelative = true;
+	return { cuerpo: cuerpo.geometria(), cabeza: g, brazoI: brazo(-1), brazoD: brazo(1), pierna: pierna(), ancho: a, alto: s.alto ?? 1, falda };
 }
 
 // ---------------------------------------------------------------- clientes
 
 const mochila = (c, c2) => (b) => {
-	b.caja(0.42, 0.48, 0.2, c, { y: 0.56, z: -0.31, r: 0.08 }).caja(0.3, 0.2, 0.08, c2, { y: 0.6, z: -0.42, r: 0.035 });
+	b.caja(0.42, 0.48, 0.2, c, { y: 0.56, z: -0.31, r: 0.08 }).caja(0.3, 0.2, 0.08, c2, { y: 0.6, z: -0.42, r: 0.035 }).capsula(0.008, 0.24, "#f0e8d8", { y: 0.79, z: -0.465, rz: Math.PI / 2, n: 4 }).esfera(0.022, "#ffc917", { x: 0.13, y: 0.77, z: -0.465, n: 6, mat: "metal" }).aro(0.05, 0.014, c2, { y: 1.05, z: -0.29, arco: Math.PI, n: 10 });
 	for (const l of [-1, 1]) b.capsula(0.026, 0.36, c, { x: l * 0.15, y: 0.88, z: 0.165, rx: -0.2, n: 5 });
 };
 const corbata = (c) => (b) => {
@@ -172,7 +214,7 @@ const flores = (colores) => (b) => {
 		const an = i * 2.4, y = 0.56 + (i / 26) * 0.42, r = 0.283 - Math.max(0, y - 0.7) * 0.27;
 		b.esfera(0.036, colores[i % colores.length], { x: Math.sin(an) * r, y, z: Math.cos(an) * r * 0.77, ry: an, ez: 0.35, base: 1, n: 6 });
 	}
-	b.caja(0.2, 0.13, 0.09, "#26262c", { y: 0.66, z: 0.245, r: 0.03 }).cil(0.05, 0.055, 0.07, "#55555f", { y: 0.725, z: 0.28, rx: Math.PI / 2, n: 12 });
+	b.caja(0.2, 0.13, 0.09, "#26262c", { y: 0.66, z: 0.245, r: 0.03, mat: "brillo" }).cil(0.05, 0.055, 0.07, "#55555f", { y: 0.725, z: 0.28, rx: Math.PI / 2, n: 14, mat: "metal" }).cil(0.036, 0.036, 0.01, "#0c1420", { y: 0.725, z: 0.35, rx: Math.PI / 2, n: 12, mat: "ojo" });
 	b.aro(0.2, 0.012, "#26262c", { y: 0.93, z: 0.06, rx: 1.15, n: 16 });
 };
 const bolsaMandado = (c1, c2) => (t, lado) => {
@@ -182,7 +224,7 @@ const bolsaMandado = (c1, c2) => (t, lado) => {
 	t.capsula(0.03, 0.2, "#4f9a3a", { x: 0.05, y: -0.55, rz: -0.4 }).esfera(0.06, "#d63d2e", { x: -0.05, y: -0.56, n: 8 });
 };
 const telefono = (t, lado) => {
-	if (lado > 0) t.caja(0.1, 0.19, 0.02, "#f7d6e6", { y: -0.6, z: 0.04, r: 0.01 }).caja(0.082, 0.16, 0.024, "#1a1a22", { y: -0.585, z: 0.04 });
+	if (lado > 0) t.caja(0.1, 0.19, 0.02, "#f7d6e6", { y: -0.6, z: 0.04, r: 0.01 }).caja(0.082, 0.16, 0.024, "#1a1a22", { y: -0.585, z: 0.04, mat: "ojo" });
 };
 
 const CLIENTES = [
@@ -232,7 +274,10 @@ const HIJOS = [
 
 const mandil = (c = "#fbf7ee") => (b, _, torso) => {
 	b.torno([[0.268, 0.36], [0.3, 0.4], [0.297, 0.68], [0.262, 0.86], [0.235, 0.94]], c, { ez: 0.8, n: 18, base: 0.86 });
-	b.caja(0.24, 0.1, 0.05, "#e9e2d2", { y: 0.5, z: 0.225, r: 0.015 });
+	const o = new THREE.Color(c).multiplyScalar(0.84);
+	b.caja(0.25, 0.13, 0.03, o, { y: 0.47, z: 0.235, r: 0.014 }).capsula(0.008, 0.22, "#e4007c", { y: 0.597, z: 0.253, rz: Math.PI / 2, n: 4 });
+	b.silueta([[-0.075, 0], [-0.075, 0.075, 0, 0.078], [0.075, 0.075, 0.075, 0]], 0.014, "#ffc23a", { y: 0.73, z: 0.232, rx: -0.12, bisel: 0.002 }).capsula(0.012, 0.09, "#4aa832", { y: 0.785, z: 0.228, rz: Math.PI / 2, n: 5 }); // Taquito bordado
+	b.esfera(0.05, c, { y: 0.66, z: -0.24, ex: 1.4, ey: 0.6, ez: 0.5, n: 8 }).capsula(0.02, 0.18, c, { x: 0.05, y: 0.55, z: -0.25, rz: 0.25, n: 5 }).capsula(0.02, 0.18, c, { x: -0.05, y: 0.55, z: -0.25, rz: -0.25, n: 5 });
 	b.aro(0.13, 0.018, c, { y: 1.0, z: 0.05, rx: 1.0, n: 14 });
 };
 const TAQUEROS = [
@@ -250,6 +295,7 @@ const TAQUEROS = [
 
 const _formas = new Map();
 function formas(clave, spec) {
+	spec.pestañas ??= ["largo", "cola", "chongo", "trenzas"].includes(spec.peinado);
 	if (!_formas.has(clave)) {
 		const f = armar(spec);
 		for (const g of Object.values(f)) if (g.isBufferGeometry) g.compartida = true;
@@ -269,10 +315,11 @@ export class Persona extends THREE.Group {
 		this.eje = new THREE.Group(); // Sube y baja al caminar
 		this.add(this.eje);
 		const pieza = (g, padre, x, y) => {
-			const m = new THREE.Mesh(g, mats.mate);
+			const m = new THREE.Mesh(g, mats.solido);
 			m.position.set(x, y, 0);
 			m.castShadow = true;
 			m.receiveShadow = true;
+			sombraLigera(m);
 			padre.add(m);
 			return m;
 		};
@@ -281,6 +328,9 @@ export class Persona extends THREE.Group {
 		this.eje.add(this.torso);
 		pieza(f.cuerpo, this.torso, 0, -0.45);
 		this.cabeza = pieza(f.cabeza, this.torso, 0, 0.65);
+		this.gesto = this.cabeza.morphTargetInfluences; // parpadeo, enojo, feliz
+		this.ojos = 1 + Math.random() * 4;
+		this.humor = 0; // 0 tranquilo … 1 enojado
 		const h = 0.275 * f.ancho;
 		this.brazoI = pieza(f.brazoI, this.torso, -h, 0.5);
 		this.brazoD = pieza(f.brazoD, this.torso, h, 0.5);
@@ -347,6 +397,13 @@ export class Persona extends THREE.Group {
 		this.piernaD.rotation.x = a.pd;
 		this.torso.rotation.x = a.tx;
 		this.cabeza.rotation.set(a.cx, a.cy, 0);
+		this.torso.rotation.z = pose === "camina" ? Math.sin(t * 9) * 0.035 : 0;
+		if ((this.ojos -= dt) < 0) this.ojos = 1.6 + Math.random() * 3.6;
+		const G = this.gesto, enojo = pose === "furioso" ? 1 : pose === "harto" ? 0.9 : this.humor;
+		const feliz = pose === "sentado" ? Math.max(0, Math.sin(t * 2.6)) * 0.9 : pose === "sirve" ? 1 : this.contento ? 0.75 : 0;
+		G[0] = this.ojos < 0.13 ? 1 : 0;
+		G[1] = suavizar(G[1], enojo, 8, dt);
+		G[2] = suavizar(G[2], feliz * (1 - enojo), 9, dt);
 		this.eje.position.y = a.y;
 		if (this.traste) this.traste.visible = pose !== "sentado";
 		this.hijo?.animar(dt, pose === "furioso" ? "camina" : pose === "harto" || pose === "telefono" ? "quieto" : pose, ritmo * 1.15);
