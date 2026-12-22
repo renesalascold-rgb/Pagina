@@ -33,6 +33,8 @@ Todo está en un solo archivo: `index.html`.
 6. Si en `s` pones `En diseño`, el juego baja solo a la lista «En diseño», con su imagen en chico.
 7. Si no hay captura, la portada muestra el nombre en grande sobre el color `c`.
 
+`juegos/taqueria-3d/` es una copia de `web3d/` del repo `LaTaqueria` (sin `pruebas/`). Para actualizarla, vuelve a copiar esa carpeta.
+
 ## Botón «Descargar APK»
 
 Los APK viven aquí, en `descargar/apk/`, para que los repos de las apps puedan ser privados. El nombre del archivo no lleva

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<title>La Taquería 3D</title>
+<meta name="claude:search" content="Juego de administrar una taquería de la Ciudad de México en 3D. Pides la carne, pones el precio, abres el puesto y atiendes la fila; con lo que ganas contratas taqueros, compras mejoras y abres en más colonias. Se ve como un puesto de juguete a color, con trompo, papel picado y tráfico. También: simulador de restaurante, tycoon de tacos.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#123a8c">
+<link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+<div id="app" data-modo="carga" tabindex="-1">
+	<canvas id="escena" role="img" aria-label="Tu taquería en 3D. Arrastra para moverte y pellizca para acercarte."></canvas>
+	<div id="etiquetas" aria-hidden="true"></div>
+	<header id="barra"></header>
+	<div id="hueco"></div>
+	<div id="abajo"></div>
+	<main id="hoja" tabindex="-1"></main>
+	<section id="chela" aria-label="Doña Chela" hidden></section>
+	<div id="avisos" role="status" aria-live="polite"></div>
+	<section id="portada" aria-labelledby="nombre">
+		<h1 id="nombre"><span data-t="La">La</span> <span data-t="Taquería">Taquería</span></h1>
+		<p>Prende el trompo, atiende la fila y llena la ciudad de tacos.</p>
+		<div id="inicio"><p class="cargando" role="status">Prendiendo el trompo… <b>0%</b></p></div>
+	</section>
+	<div id="cortina" aria-hidden="true"><span data-t="La Taquería">La Taquería</span></div>
+</div>
+<noscript>La Taquería necesita JavaScript. Actívalo en tu navegador y vuelve a cargar la página.</noscript>
+<script type="module" src="js/principal.js"></script>
+</body>
+</html>
