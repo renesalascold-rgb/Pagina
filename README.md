@@ -1,6 +1,6 @@
 # René Salas · página de trabajo
 
-Página minimalista con mi trabajo: videojuegos, apps, canto (Sopren) y fotografía.
+Página minimalista con mi trabajo: videojuegos, apps, música y fotografía.
 Todo está en un solo archivo: `index.html`.
 
 ## Cómo está diseñada
@@ -15,7 +15,7 @@ Todo está en un solo archivo: `index.html`.
   `v:1` y captura (`i`). Para sumar o quitar uno, pon o borra `v:1` en su renglón. Es la versión en JavaScript normal del componente de React FullScreenScrollFX y usa GSAP,
   guardado en `vendor/gsap/` (sin internet ni compilar nada).
 - Movimiento: telón de entrada (una vez por visita), números que cuentan en la portada, una cinta de palabras gigantes que se mueve
-  con el scroll, títulos que entran letra por letra, tarjetas que se inclinan hacia el cursor, un ecualizador en Sopren y una barra
+  con el scroll, títulos que entran letra por letra, tarjetas que se inclinan hacia el cursor, un ecualizador en Música y una barra
   de avance arriba. Todo se apaga solo si el sistema pide «reducir movimiento».
 - En celular: las secciones están en una barra abajo, al alcance del pulgar; la vitrina cambia su lista por una fila de botones;
   y hay un «modo ligero» (menos desenfoque, fondo sin animar) para que corra bien en teléfonos sencillos.
@@ -66,7 +66,13 @@ La carpeta `probar/` era el enlace corto a la sección de testers, que ya no exi
 
 Las fotos de Instagram están en `fotos/ig/` (con miniaturas en `fotos/ig/min/`), agrupadas en álbumes dentro de `FOTOS`.
 La tira de «Fotografía» muestra una portada por álbum, con filtros por tema; al tocarla se ve el álbum completo.
-Para agregar más sigue `fotos/LEEME.txt`. Las fotos de Sopren van en `SOPREN_FOTOS`.
+Para agregar más sigue `fotos/LEEME.txt`. Las fotos de música van en `MUSICA_FOTOS`.
+
+## Agregar videos de música
+
+Los videos van en `videos/` y salen en la sección de Música, arriba de sus fotos. Guarda el `.mp4` y una imagen de portada (`.webp`, 3:2)
+y agrega un renglón a `MUSICA_VIDEOS`, dentro de `EDITA AQUÍ`. Se muestran recortados a 3:2; en pantalla completa se ven enteros.
+No se descargan hasta que alguien les da reproducir.
 
 ## Capturas de las portadas
 

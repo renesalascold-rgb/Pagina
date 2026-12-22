@@ -13,5 +13,5 @@ Para agregar más:
    t = título, k = tema (retratos, halloween, muertos, box, lugares; puedes inventar otro y nombrarlo en FOTO_TEMAS),
    d = fecha, f = las fotos del álbum (la primera es la portada).
 
-   En SOPREN_FOTOS (fotos debajo de la sección de Sopren), una foto por renglón:
-     {f:'fotos/sopren-1.jpg',t:'En el salón'},
+   En MUSICA_FOTOS (fotos debajo de la sección de Música), una foto por renglón:
+     {f:'fotos/musica-1.jpg',t:'En el salón'},
