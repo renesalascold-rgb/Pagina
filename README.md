@@ -28,6 +28,8 @@ En vivo: https://renesalascold-rgb.github.io/Pagina/
 - **Buscador:** con la lupa del menú, la tecla `/` o Ctrl+K. Encuentra juegos, apps, videos, álbumes, redes y cómo contratarte.
   No importa si escriben en plural. Las palabras extra de cada proyecto van en `q`.
 - **Música:** mientras suena un video, la luz de fondo y el ecualizador laten con la canción.
+  Cada video arranca con su botón «Reproducir»; después mandan los controles del navegador.
+- **Tableta:** las tarjetas van de dos en dos; si el número es impar, la primera ocupa todo el ancho.
 - **Fotografía:** en tira de álbumes o en hoja de contactos. En la foto grande se puede deslizar con el dedo.
 - **Contacto:** arma el mensaje de WhatsApp con lo que necesitan, la fecha y el lugar. «Pedir una sesión de fotos» llega con esa opción elegida.
 - En iPhone y iPad no se ofrecen los APK, porque ahí no sirven.

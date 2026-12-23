@@ -52,7 +52,7 @@
  --amb:.7;--n1:#c9c9c9;--n2:#ececec;--n3:#b4b4b4;--n4:#dcdcdc;--brillo:rgba(255,255,255,.4);
 }
 *,*::before,*::after{box-sizing:border-box}
-html{overflow-x:clip;scroll-behavior:smooth;scroll-padding-top:92px;-webkit-text-size-adjust:100%}
+html{scrollbar-color:color-mix(in srgb,var(--ink),transparent 62%) transparent;overflow-x:clip;scroll-behavior:smooth;scroll-padding-top:92px;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--paper);color:var(--ink);transition:background .5s,color .5s;font:400 17px/1.55 var(--f);-webkit-font-smoothing:antialiased;overflow-x:clip}
 img{max-width:100%}
 a{color:inherit}
@@ -114,7 +114,9 @@ input,textarea{accent-color:var(--ink);caret-color:var(--ink)}
 .links a{flex:none;display:grid;place-items:center;min-height:48px;padding:0 15px;border-radius:999px;font-size:15px;font-weight:500;text-decoration:none;transition:background .25s,color .25s}
 .links a:hover{background:var(--line)}
 .links a[aria-current]{background:var(--ink);color:var(--paper)}
-@media(max-width:560px){.nav{padding-left:16px}.links a{padding:0 12px}}
+/* En tableta el menú no alcanzaba y «Contacto» se cortaba: Ko-fi queda en ícono y los enlaces se juntan */
+@media(max-width:860px){.nav{gap:6px}.links a{padding:0 12px}}
+@media(max-width:560px){.nav{padding-left:16px}}
 /* En celular las secciones bajan a una barra al alcance del pulgar */
 .tabs{display:none}
 @media(max-width:720px){
@@ -245,6 +247,11 @@ h2 b{display:inline-block;font-weight:inherit}
 .gp{grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr))}
 /* En pantallas anchas la primera fila se agranda para que nunca quede un hueco al final */
 @media(min-width:1080px){.gp{grid-template-columns:repeat(6,minmax(0,1fr))}.gp .card{grid-column:span 2}.gp .card.m{grid-column:span 3}.gp .card.g{grid-column:1/-1;flex-direction:row}.gp .card.g .cov{flex:1.7}.gp .card.g .bd{padding:20px clamp(16px,3vw,44px);justify-content:flex-end}.gp .card.g .acts{margin-top:8px}.gp .card.g h3{font-size:clamp(36px,4.4vw,68px);font-weight:800;font-stretch:75%;letter-spacing:-.035em;line-height:.92}.gp .card.m .cov{aspect-ratio:16/9}.gp .card.m h3{font-size:32px}}
+/* En tableta van de dos en dos; si el número es impar, la primera ocupa todo el ancho para no dejar un hueco.
+   Con el celular acostado no, porque esa tarjeta no cabría en la pantalla. */
+@media(min-width:700px) and (max-width:1079px) and (min-height:501px){.gp{grid-template-columns:repeat(2,minmax(0,1fr))}.gp .card.i{grid-column:1/-1}}
+@media(min-width:700px) and (max-width:899px) and (min-height:501px){.gp .card.i .cov{aspect-ratio:16/9}.gp .card.i h3{font-size:32px}}
+@media(min-width:900px) and (max-width:1079px) and (min-height:501px){.gp .card.i{flex-direction:row}.gp .card.i .cov{flex:1.7}.gp .card.i .bd{padding:20px clamp(16px,3vw,44px);justify-content:flex-end}.gp .card.i .acts{margin-top:8px}.gp .card.i h3{font-size:clamp(36px,4.4vw,68px);font-weight:800;font-stretch:75%;letter-spacing:-.035em;line-height:.92}}
 .card{container:tarjeta/inline-size;position:relative;display:flex;flex-direction:column;padding:8px;border-radius:22px;transition:transform .45s var(--ease),box-shadow .45s var(--ease)}
 .card>*{position:relative;z-index:1}
 .card::after{content:"";position:absolute;inset:0;z-index:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .35s;background:radial-gradient(380px circle at var(--mx,50%) var(--my,0%),var(--brillo),transparent 62%)}
@@ -325,6 +332,12 @@ button.cov{cursor:pointer}
 .vids{display:grid;gap:clamp(12px,1.8vw,22px)}
 #vids{margin-bottom:clamp(12px,1.8vw,22px)}#vids2{margin-top:clamp(12px,1.8vw,22px)}
 .vid{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);align-items:end;margin:0;padding:6px;border-radius:24px}
+.vv{position:relative}
+.vplay{position:absolute;inset:0;display:flex;align-items:flex-end;padding:clamp(12px,2vw,22px);border:0;border-radius:18px;background:linear-gradient(0deg,rgba(0,0,0,.5),transparent 42%);color:#000;font:inherit;cursor:pointer}
+.vplay span{display:inline-flex;align-items:center;gap:10px;min-height:56px;padding:0 26px 0 20px;border-radius:999px;border:1px solid #fff;background:#fff;font:600 17px/1 var(--f);transition:background .2s,color .2s,transform .3s var(--ease)}
+@media(hover:hover){.vplay:hover span{background:rgba(0,0,0,.5);color:#fff;transform:translateY(-3px)}}
+.vplay:active span{transform:scale(.96)}
+.vplay:focus-visible{outline-offset:-5px;outline-color:#fff}
 .vid video{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:18px;background:#000}
 .vid.an video{aspect-ratio:16/9}
 .vid figcaption{padding:clamp(16px,2.6vw,38px)}
@@ -407,8 +420,9 @@ button.cov{cursor:pointer}
 .kofi p{margin:0;max-width:46ch;color:var(--mute)}
 .nav .kofi-b{flex:none;min-height:42px;padding:0 16px;gap:7px;background:none}
 .nav .kofi-b:hover{background:var(--line);color:var(--ink);border-color:var(--line)}
-@media(max-width:560px){.nav{gap:4px}.nav .kofi-b{width:42px;padding:0}.nav .kofi-b span{display:none}.nav .btn.ic{width:44px}}
-.indice{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,9fr);gap:28px 40px;margin-bottom:clamp(40px,7vw,96px)}
+@media(max-width:860px){.nav .kofi-b{width:42px;padding:0}.nav .kofi-b span{display:none}}
+@media(max-width:560px){.nav{gap:4px}.nav .btn.ic{width:44px}}
+.indice{display:grid;grid-template-columns:fit-content(46%) minmax(0,1fr);gap:28px 40px;margin-bottom:clamp(40px,7vw,96px)}
 .indice div{display:flex;flex-wrap:wrap;align-content:start;gap:0 22px}
 .indice h2{flex:0 0 100%;margin-bottom:6px;font-size:24px;letter-spacing:-.02em;color:var(--ink)}
 .indice a{display:inline-flex;align-items:center;min-height:44px;font-size:16px;text-decoration:none}
@@ -828,7 +842,7 @@ $('lj-idea').innerHTML=ideas.map(x=>`<li${x.i?' class="con"':''}>${x.i?`<img src
 $('lj-idea').hidden=$('lj-sub').hidden=!ideas.length;
 $('la').innerHTML=APPS.map(card(0)).join('');
 /* La primera fila se agranda según cuántas tarjetas hay, para que la última no quede con huecos */
-const acomoda=el=>{const v=[...el.children].filter(c=>!c.hidden),r=v.length%3;v.forEach((c,i)=>{c.classList.toggle('g',r===1&&i===0);c.classList.toggle('m',r===2&&i<2)})};
+const acomoda=el=>{const v=[...el.children].filter(c=>!c.hidden),r=v.length%3;v.forEach((c,i)=>{c.classList.toggle('g',r===1&&i===0);c.classList.toggle('m',r===2&&i<2);c.classList.toggle('i',v.length%2===1&&i===0)})};
 acomoda($('lj-play'));acomoda($('la'));
 $('sh-j').dataset.n=`${JUEGOS.length} juegos`;$('sh-a').dataset.n=`${APPS.length} apps`;
 /* Al abrir una ficha, la captura de esa tarjeta es la que viaja a la otra página */
@@ -1046,8 +1060,10 @@ rollo.addEventListener('click',e=>{const b=e.target.closest('button.fr');if(b&&m
  pasa.addEventListener('click',e=>{const d=e.target.closest('button')?.dataset.d;if(d)rollo.scrollBy({left:d*rollo.clientWidth*.8,behavior:calm?'auto':'smooth'})});
  rollo.addEventListener('scroll',mira,{passive:true});new ResizeObserver(mira).observe(rollo);mira()}
 /* Los videos no se descargan hasta que alguien les da reproducir */
-{const video=x=>`<figure class="vid glass${x.w?' an':''}"><video controls playsinline preload="none"${x.p?` poster="${esc(x.p)}"`:''} src="${esc(x.f)}" aria-label="${esc('Video: '+x.t+(x.a?'. '+x.a:''))}"></video><figcaption><h3>${esc(x.t)}</h3>${x.d?`<p>${esc(x.d)}</p>`:''}</figcaption></figure>`;
- const pon=(v,l)=>{v.hidden=!l.length;v.innerHTML=l.map(video).join('')};pon($('vids'),MUSICA_VIDEOS.slice(0,1));pon($('vids2'),MUSICA_VIDEOS.slice(1))}
+{const video=x=>`<figure class="vid glass${x.w?' an':''}"><div class="vv"><video playsinline preload="none"${x.p?` poster="${esc(x.p)}"`:''} src="${esc(x.f)}" aria-label="${esc('Video: '+x.t+(x.a?'. '+x.a:''))}"></video><button type="button" class="vplay" aria-label="${esc('Reproducir '+x.t)}"><span><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></svg>Reproducir</span></button></div><figcaption><h3>${esc(x.t)}</h3>${x.d?`<p>${esc(x.d)}</p>`:''}</figcaption></figure>`;
+ const pon=(v,l)=>{v.hidden=!l.length;v.innerHTML=l.map(video).join('')};pon($('vids'),MUSICA_VIDEOS.slice(0,1));pon($('vids2'),MUSICA_VIDEOS.slice(1));
+ /* El botón grande arranca el video; a partir de ahí mandan los controles del navegador */
+ document.addEventListener('click',e=>{const b=e.target.closest('.vplay');if(!b)return;const v=b.previousElementSibling;v.controls=true;b.remove();v.focus({preventScroll:true});v.play().catch(()=>{})})}
 /* Mientras suena un video, la luz de fondo toma sus colores y late con la música, igual que el ecualizador */
 {const vs=[...document.querySelectorAll('.vids video')],amb=document.querySelector('.amb'),barras=[...$('eq').children],lz=document.createElement('canvas');lz.width=lz.height=6;const lg=lz.getContext('2d',{willReadFrequently:true});
  let ctx=null,an=null,datos=null,sonando=null,raf=0,ult=0;const cables=new WeakMap();
@@ -1085,7 +1101,7 @@ if(MUSICA_FOTOS.length){const p=$('polas');p.hidden=false;p.innerHTML=MUSICA_FOT
   {n:'Contratar a René',s:'Para cantar o para fotos',t:'Contacto',k:lim('contratar contacto whatsapp telefono llamar evento cantante cantar musico boda fiesta xv quince cumpleaños serenata fotografo sesion precio costo cotizar'),go:ve('contacto')},
   {n:'Música',s:'Lo que canto y mis videos',t:'Sección',k:lim('musica cantar cantante canto voz cancion guitarra rock ranchero regional mexicano big band evento boda sopren'),go:ve('musica')},
   {n:'Fotografía',s:'Todos mis álbumes',t:'Sección',k:lim('fotografia foto fotografo album retrato sesion evento boda'),go:ve('foto')},
-  ...MUSICA_VIDEOS.map((x,i)=>({n:x.t,s:x.d,t:'Video',i:x.p,k:lim(`${x.t} ${x.d} ${x.a||''} musica video cancion cantar`),go:()=>{const v=document.querySelectorAll('.vids video')[i];v.scrollIntoView({behavior:calm?'auto':'smooth',block:'center'});v.focus({preventScroll:true})}})),
+  ...MUSICA_VIDEOS.map((x,i)=>({n:x.t,s:x.d,t:'Video',i:x.p,k:lim(`${x.t} ${x.d} ${x.a||''} musica video cancion cantar`),go:()=>{const v=document.querySelectorAll('.vids video')[i];v.scrollIntoView({behavior:calm?'auto':'smooth',block:'center'});(v.nextElementSibling||v).focus({preventScroll:true})}})),
   {n:'Instagram de música',s:'@sopren_m',t:'Enlace',k:'instagram musica sopren redes',u:'https://www.instagram.com/sopren_m/'},
   {n:'Instagram de foto',s:'@rene.iso',t:'Enlace',k:'instagram foto rene iso redes',u:'https://www.instagram.com/rene.iso/'},
   {n:'TikTok',s:'@sopren.0',t:'Enlace',k:'tiktok tik tok sopren redes video',u:'https://www.tiktok.com/@sopren.0'},
