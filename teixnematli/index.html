@@ -1346,8 +1346,14 @@ function seed(){
   ]};
 }
 function blank(){return {v:1,updatedAt:0,current:'primera',subjects:[{id:'primera',name:'Mi primera materia',color:'azul',notes:[],view:null}]};}
+/* Una copia o una carpeta puede venir de otra persona. Los id van directo al HTML, así que pierden los signos con que se
+   mete código, y de las imágenes solo se aceptan imágenes. */
+function idSin(v){return v==null?v:String(v).replace(/[<>"'`&]/g,'');}
+function imgOk(d){return typeof d==='string'&&/^data:image\/[a-z0-9.+-]+;base64,/i.test(d)&&!/["'<>&\s]/.test(d);}
 function norm(o){
+  o.current=idSin(o.current);
   o.subjects.forEach(function(s){
+    s.id=idSin(s.id);(s.notes||[]).forEach(function(n){n.id=idSin(n.id);n.parent=idSin(n.parent);n.imgs=(n.imgs||[]).map(idSin);n.links=(n.links||[]).map(idSin);});
     s.notes=s.notes||[];s.color=s.color||'azul';s.layout=s.layout||'libre';s.spacing=+s.spacing||1;s.view=s.view||null;s.name=s.name||'Materia';
     s.notes.forEach(function(n){n.t=n.t||'Sin título';n.body=n.body||'';n.imgs=n.imgs||[];n.links=n.links||[];n.parent=n.parent||null;n.key=n.key||'';n.color=n.color||s.color;n.x=+n.x||0;n.y=+n.y||0;});
   });
@@ -1903,7 +1909,7 @@ $('#fileImp').addEventListener('change',function(e){
 function doImport(){
   var o=pendingImport;if(!o)return;
   try{localStorage.setItem(KEY+'-prev',localStorage.getItem(KEY)||'');}catch(e){}
-  Object.keys(o.imgs||{}).forEach(function(k){imgData.set(k,o.imgs[k]);imgEl.delete(k);idbPut(k,o.imgs[k]);});
+  Object.keys(o.imgs||{}).forEach(function(k){var d=o.imgs[k];k=idSin(k);if(!imgOk(d))return;imgData.set(k,d);imgEl.delete(k);idbPut(k,d);});
   S=norm(o.state);closeDlg();setSubject(S.current,true);applyTheme(S.theme,true);applyPrefs();alpha=0;save();histInit();toast('Copia importada.');
 }
 
@@ -2801,7 +2807,7 @@ function importDir(fl){
       var f=byPath[o.imgs[id]];if(!f){missing++;return Promise.resolve(null);}
       return readDataUrl(f,(o.imgs[id].split('.').pop()||'jpg').toLowerCase());
     })).then(function(datas){
-      ids.forEach(function(id,i){if(datas[i]){imgData.set(id,datas[i]);imgEl.delete(id);idbPut(id,datas[i]);}});
+      ids.forEach(function(id,i){id=idSin(id);if(imgOk(datas[i])){imgData.set(id,datas[i]);imgEl.delete(id);idbPut(id,datas[i]);}});
       var tmp=norm({subjects:o.subjects,current:o.subjects[0].id}),names=S.subjects.map(function(s){return s.name.toLowerCase();}),first=null;
       tmp.subjects.forEach(function(s){
         s.id=uid();s.view=null;
@@ -5973,7 +5979,7 @@ requestAnimationFrame(loop);
 updCur();showHome(true);
 setTimeout(function(){var sp=document.getElementById('splash');if(sp){sp.classList.add('out');setTimeout(function(){sp.remove();},500);}},900);
 idbOpen().then(function(db){idb=db;return idbAll();}).then(function(list){
-  list.forEach(function(kv){if(!imgData.has(kv[0]))imgData.set(kv[0],kv[1]);});
+  list.forEach(function(kv){if(imgOk(kv[1])&&!imgData.has(kv[0]))imgData.set(kv[0],kv[1]);});
   dirty=true;if(sel)renderPanel();setStatus();if(booted&&localOk)sweepImgs();
 });
 /* ---------- v34: compartir materias con un toque, tienda de planetas y suministros ---------- */
@@ -6011,7 +6017,7 @@ function sharedOffer(o){
 }
 function sharedAdd(o){
   var im=(o.imgs&&typeof o.imgs==='object')?o.imgs:{},okImg={};
-  Object.keys(im).forEach(function(k){var d=im[k];if(SAFEID.test(k)&&typeof d==='string'&&/^data:image\/[a-z0-9.+-]+;base64,/i.test(d)){okImg[k]=1;if(!imgData.has(k)){imgData.set(k,d);idbPut(k,d);}}});
+  Object.keys(im).forEach(function(k){var d=im[k];if(SAFEID.test(k)&&imgOk(d)){okImg[k]=1;if(!imgData.has(k)){imgData.set(k,d);idbPut(k,d);}}});
   var names=S.subjects.map(function(s){return s.name.toLowerCase();}),first=null,tot=0;
   o.subjects.filter(function(s){return s&&typeof s==='object'&&Array.isArray(s.notes);}).slice(0,20).forEach(function(rs){
     var col=COLORS.some(function(c){return c.id===rs.color;})?rs.color:COLORS[S.subjects.length%COLORS.length].id;
