@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>No encontré esa página · René Salas</title>
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="dark light">
+<script>
+/* La ficha de un proyecto que todavía no se crea manda a su tarjeta en la página principal */
+{const m=location.pathname.match(/^(.*)\/p\/([^/]+)\/?/);if(m)location.replace(m[1]+'/#'+m[2])}
+try{if(localStorage.getItem('tema')==='claro')document.documentElement.dataset.tema='claro'}catch(e){}
+</script>
+<link rel="icon" href="/Pagina/icono.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/Pagina/p/ficha.css">
+<style>
+body{min-height:100svh;display:grid;align-content:end;padding:var(--pad)}
+h1{font-size:clamp(64px,17vw,260px);line-height:.84;text-transform:uppercase;margin-left:-.05em}
+p{max-width:36ch;margin:24px 0;font-size:clamp(19px,2vw,26px);line-height:1.3}
+</style>
+</head>
+<body>
+<main>
+<h1>Aquí no hay nada</h1>
+<p>El enlace cambió o esa página ya no existe. Todo lo demás está en la página principal.</p>
+<div class="btns"><a class="btn k" href="/Pagina/">Ir a la página principal</a><a class="btn" href="/Pagina/#juegos">Ver los juegos</a></div>
+</main>
+</body>
+</html>

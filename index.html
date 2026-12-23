@@ -3,14 +3,29 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>René Salas</title>
-<meta name="claude:search" content="Página de trabajo de René Salas. Diseño editorial en blanco y negro con paneles de cristal esmerilado; el color sale de las capturas de sus videojuegos y apps. Tiene una vitrina a pantalla completa que cambia de proyecto al bajar, tarjetas para jugarlos o usarlos en el navegador y descargar su APK, su música, su fotografía y sus datos de contacto.">
-<meta name="description" content="René Salas: apps y videojuegos hechos con IA, música en vivo y fotografía en la Ciudad de México.">
+<title>René Salas · Apps, videojuegos, música y fotografía</title>
+<meta name="claude:search" content="Página de trabajo de René Salas. Diseño editorial en blanco y negro; el color sale de sus videojuegos y apps. La portada muestra sus juegos corriendo en píxeles grandes que se enfocan al bajar. Tiene una vitrina a pantalla completa, tarjetas para jugarlos o usarlos en el navegador y descargar su APK, una ficha por proyecto, buscador, su música con luz que reacciona al sonido, su fotografía en tira y en hoja de contactos, y un armador de mensaje para contratarlo por WhatsApp.">
+<meta name="description" content="René Salas: apps y videojuegos hechos con IA, música en vivo y fotografía en la Ciudad de México. Juega y usa sus proyectos aquí mismo.">
+<link rel="canonical" href="https://renesalascold-rgb.github.io/Pagina/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_MX">
+<meta property="og:site_name" content="René Salas">
+<meta property="og:url" content="https://renesalascold-rgb.github.io/Pagina/">
+<meta property="og:title" content="René Salas · Apps, videojuegos, música y fotografía">
+<meta property="og:description" content="Juega y usa mis proyectos aquí mismo, escucha mi música y mira mis fotos.">
+<meta property="og:image" content="https://renesalascold-rgb.github.io/Pagina/img/portada.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="El nombre René Salas en letras enormes sobre sus videojuegos en píxeles">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icono.svg" type="image/svg+xml">
+<link rel="icon" href="icono-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="icono-180.png">
+<link rel="manifest" href="manifest.webmanifest">
 <meta name="color-scheme" content="dark light">
 <meta name="theme-color" content="#000000" id="tc">
-<script>{const d=document.documentElement;d.classList.add('js');try{if(localStorage.getItem('tema')==='claro')d.dataset.tema='claro'}catch(e){}
-/* El telón de entrada sale una vez por visita; no sale si llegas con un enlace a una sección */
-try{if(sessionStorage.getItem('telon')||location.hash.length>1)d.classList.add('visto');else sessionStorage.setItem('telon','1')}catch(e){d.classList.add('visto')}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"René Salas","url":"https://renesalascold-rgb.github.io/Pagina/","image":"https://renesalascold-rgb.github.io/Pagina/img/portada.jpg","description":"Hace apps y videojuegos con ayuda de la IA, canta en vivo y hace fotografía en la Ciudad de México.","address":{"@type":"PostalAddress","addressLocality":"Ciudad de México","addressCountry":"MX"},"sameAs":["https://www.instagram.com/sopren_m/","https://www.instagram.com/rene.iso/","https://www.tiktok.com/@sopren.0","https://ko-fi.com/srcoldplaysp"]}</script>
+<script>{const d=document.documentElement;d.classList.add('js');try{if(localStorage.getItem('tema')==='claro')d.dataset.tema='claro'}catch(e){}}</script>
 <link rel="preload" href="fuentes/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 /* ===== Base: blanco y negro. El color lo ponen los proyectos (ver «Luz de fondo»). ===== */
@@ -23,9 +38,12 @@ try{if(sessionStorage.getItem('telon')||location.hash.length>1)d.classList.add('
  --f:'Bricolage Grotesque',ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;
  --pad:clamp(16px,5vw,56px);
  --ease:cubic-bezier(.2,.7,.2,1);
- --t0:.75s; /* lo que tarda el telón en abrir */
 }
-.visto{--t0:0s}
+/* Registrada como color para que pueda pasar suave de un proyecto a otro */
+@property --c{syntax:'<color>';inherits:true;initial-value:#000}
+/* Al abrir la ficha de un proyecto, su captura viaja de una página a la otra */
+@view-transition{navigation:auto}
+::view-transition-group(portada){animation-duration:.5s;animation-timing-function:cubic-bezier(.2,.7,.2,1)}
 /* Tema claro: se elige con el botón del menú y se recuerda en ese navegador */
 :root[data-tema=claro]{
  color-scheme:light;
@@ -42,6 +60,8 @@ h1,h2,h3,p{margin:0}
 h1,h2{font-weight:800;font-stretch:75%;letter-spacing:-.04em;text-wrap:balance}
 h3{font-weight:700;font-stretch:85%;letter-spacing:-.02em;line-height:1.1}
 :focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+::selection{background:var(--ink);color:var(--paper)}
+input,textarea{accent-color:var(--ink);caret-color:var(--ink)}
 [hidden]{display:none!important}
 .wrap{width:min(100%,1440px);margin-inline:auto}
 
@@ -60,15 +80,8 @@ h3{font-weight:700;font-stretch:85%;letter-spacing:-.02em;line-height:1.1}
 @keyframes deriva{from{transform:translate3d(-4%,-3%,0) rotate(-6deg)}to{transform:translate3d(4%,4%,0) rotate(7deg) scale(1.14)}}
 .enc .amb i{animation-play-state:paused}
 
-/* ===== Telón de entrada y barra de avance de la página ===== */
-.telon{position:fixed;inset:0;z-index:100;display:grid;place-content:center;justify-items:center;gap:16px;background:var(--paper);pointer-events:none;animation:telon .75s cubic-bezier(.7,0,.2,1) .55s forwards}
-.telon b{font-weight:800;font-stretch:75%;font-size:clamp(26px,5vw,44px);letter-spacing:-.02em;text-transform:uppercase;animation:sube .5s var(--ease) backwards}
-.telon i{position:relative;width:min(220px,50vw);height:2px;background:var(--line);overflow:hidden}
-.telon i::after{content:"";position:absolute;inset:0;background:var(--ink);transform-origin:0 50%;animation:llena .55s ease-out backwards}
-@keyframes telon{to{transform:translateY(-100%);visibility:hidden}}
-@keyframes llena{from{transform:scaleX(0)}}
+/* ===== Barra de avance de la página ===== */
 @keyframes sube{from{opacity:0;transform:translateY(.5em)}}
-.visto .telon{display:none}
 .prog{position:fixed;left:0;top:0;z-index:40;width:100%;height:2px;background:var(--ink);transform:scaleX(0);transform-origin:0 50%;pointer-events:none}
 
 /* ===== Cristal ===== */
@@ -111,112 +124,101 @@ h3{font-weight:700;font-stretch:85%;letter-spacing:-.02em;line-height:1.1}
  footer{padding-bottom:calc(100px + env(safe-area-inset-bottom,0px))!important}
 }
 
+/* ===== Escena: un solo lienzo (enfoque.js) detrás de la portada, la cinta y la vitrina.
+   Arriba se ve en píxeles grandes; al bajar se va enfocando hasta quedar nítido en la vitrina. ===== */
+.escena{position:relative;isolation:isolate}
+.esc{position:absolute;inset:0;z-index:-1;background:#000}
+.esc-fix{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden}
+.esc-fix canvas{display:block;width:100%;height:100%}
+
 /* ===== Portada: editorial, el nombre a todo lo ancho ===== */
-.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:108px var(--pad) clamp(24px,5vh,48px)}
-.hidx{display:flex;flex-wrap:wrap;gap:6px 28px;padding-bottom:14px;border-bottom:1px solid var(--line);font-size:14px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
-.hidx b{color:var(--ink);font-weight:700}
-h1{font-size:clamp(84px,21.5vw,340px);line-height:.78;margin:0 0 0 -.05em;padding-top:.2em;text-transform:uppercase;letter-spacing:-.05em}
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:92px var(--pad) clamp(24px,5vh,48px);
+ --v1:color-mix(in srgb,var(--paper),transparent 52%);--v2:color-mix(in srgb,var(--paper),transparent 12%);
+ background:linear-gradient(var(--v1),var(--v1) 46%,var(--v2) 88%)}
+h1{font-size:clamp(84px,21.5vw,340px);line-height:.78;margin:0 0 0 -.05em;padding-top:.2em;text-transform:uppercase;letter-spacing:-.045em}
 h1 span{display:block;white-space:nowrap}
 h1 span+span{text-align:right}
-h1 b{display:inline-block;font-weight:inherit;animation:enfoca 1s var(--ease) backwards;animation-delay:calc(var(--i)*60ms + .1s + var(--t0))}
+h1 b{display:inline-block;font-weight:inherit;animation:enfoca .9s var(--ease) backwards;animation-delay:calc(var(--i)*45ms)}
 @keyframes enfoca{from{opacity:0;filter:blur(22px);transform:translateY(.14em) scale(1.06)}}
-.hpie{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:20px 40px;align-items:end;margin-top:clamp(22px,3vw,40px);padding-top:clamp(18px,2vw,24px);border-top:1px solid var(--line)}
-.nums{list-style:none;display:flex;margin:0;padding:0}
-.nums li{padding:0 clamp(14px,2vw,28px);border-left:1px solid var(--line)}
-.nums li:first-child{padding-left:0;border:0}
-.nums b{display:block;min-width:2ch;font-weight:800;font-stretch:75%;font-size:clamp(36px,4.2vw,64px);line-height:.9;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
-.nums span{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
-.lead{max-width:34ch;font-size:clamp(19px,2vw,26px);line-height:1.3;font-weight:500;letter-spacing:-.01em}
-.baja{display:inline-flex;align-items:center;gap:10px;margin-top:14px;font-size:14px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);text-decoration:none}
-.baja:hover{color:var(--ink)}
-.baja svg{animation:baja 1.8s var(--ease) 4 calc(1.6s + var(--t0))}
+.hpie{display:flex;flex-wrap:wrap;gap:24px 40px;align-items:flex-end;justify-content:space-between;margin-top:clamp(22px,3vw,40px);padding-top:clamp(18px,2vw,24px);border-top:1px solid var(--line);animation:enfoca .8s var(--ease) .3s backwards}
+.lead{max-width:36ch;font-size:clamp(19px,2vw,26px);line-height:1.3;font-weight:500;letter-spacing:-.01em;text-wrap:pretty}
+.baja{display:inline-flex;align-items:center;gap:10px;min-height:44px;margin-top:6px;font-size:15.5px;font-weight:600;color:var(--ink);text-underline-offset:5px;text-decoration-thickness:1px}
+.baja svg{animation:baja 1.8s var(--ease) 1.2s 4}
 @keyframes baja{50%{transform:translateY(5px)}}
-.hero .hidx,.hero .hpie{animation:enfoca .9s var(--ease) backwards calc(.6s + var(--t0))}
-@media(max-width:1000px){.hpie{grid-template-columns:minmax(0,1fr) auto}.hpie>.btns{grid-column:1/-1}}
-/* En celular los botones «Ver juegos / Ver apps» sobran: ya está la barra de abajo */
-@media(max-width:720px){.hpie{grid-template-columns:minmax(0,1fr)}.hpie>.btns,.hidx span:last-child{display:none}.hero{padding:80px var(--pad) calc(88px + env(safe-area-inset-bottom,0px))}.hidx{font-size:12.5px;gap:4px 18px}h1{font-size:clamp(72px,40vw,250px)}}
+.ahora{display:flex;align-items:center;gap:10px 18px;flex-wrap:wrap}
+.ahora p{font-size:15px;line-height:1.25;color:var(--mute)}
+.ahora p b{display:block;font-size:21px;font-weight:700;font-stretch:85%;letter-spacing:-.02em;color:var(--ink)}
+@media(max-width:720px){.hero{padding:80px var(--pad) calc(88px + env(safe-area-inset-bottom,0px))}h1{font-size:clamp(72px,40vw,250px)}.ahora{width:100%;justify-content:space-between}}
 
 /* ===== Cinta: palabras gigantes que se mueven con el scroll ===== */
-.tick{overflow:hidden;padding:clamp(36px,6vw,88px) 0 clamp(28px,5vw,72px);user-select:none}
-.tick div{width:max-content;white-space:nowrap;font-weight:800;font-stretch:75%;text-transform:uppercase;font-size:clamp(46px,9.5vw,150px);line-height:.92;letter-spacing:-.045em;will-change:transform}
-.tick div+div{opacity:.22;transform:translateX(-30%)}
+.tick{overflow:hidden;padding:clamp(48px,8vw,120px) 0 clamp(64px,12vw,190px);user-select:none;background:linear-gradient(color-mix(in srgb,var(--paper),transparent 12%),transparent 82%)}
+.tick div{width:max-content;white-space:nowrap;font-weight:800;font-stretch:75%;text-transform:uppercase;font-size:clamp(46px,9.5vw,150px);line-height:.92;letter-spacing:-.04em;will-change:transform;color:var(--ink)}
+.tick div+div{opacity:.5;transform:translateX(-30%)}
 .tick em{font-style:normal;opacity:.35;margin:0 .22em}
 
-/* ===== Vitrina: scroll a pantalla completa. Cada pantalla es un proyecto con su captura de fondo.
-   Pasado a JavaScript normal desde el componente FullScreenScrollFX (React); usa GSAP, guardado en vendor/gsap. ===== */
-.fx{padding:0;--fx-text:rgba(250,250,250,.94)}
+/* ===== Vitrina: scroll a pantalla completa. Cada pantalla es un proyecto; de fondo, el lienzo de la escena
+   con su captura o su clip bien visible, y abajo su nombre, qué es y los botones. ===== */
+.fx{padding:0;scroll-margin-top:-92px}
 .fx-salta{position:absolute;left:var(--pad);z-index:5;translate:0 -120%;opacity:0}
 .fx-salta:focus{position:relative;opacity:1;translate:0;display:inline-flex;margin:0 0 12px var(--pad)}
 .fx-sec{position:relative}
-.fx-fix{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#000;color:var(--fx-text)}
-.fx-bgs{position:absolute;inset:0}
-.fx-bg{position:absolute;inset:0;opacity:0;visibility:hidden}
-.fx-bg.on{visibility:visible}
-.fx-bg>img{position:absolute;inset:-6% 0;width:100%;height:112%;object-fit:cover}
-.fx-bg.on>img.fondo{animation:acerca 14s ease-out both}
-@keyframes acerca{to{transform:scale(1.09)}}
-.fx-bg.tall>img.fondo{filter:blur(40px) brightness(.7) saturate(1.4);transform:scale(1.2);animation:none}
-.fx-bg .cel{inset:auto;left:50%;top:50%;width:auto;height:min(74svh,640px);translate:-50% -50%;object-fit:contain;border-radius:28px;box-shadow:0 50px 90px -30px rgba(0,0,0,.8)}
-.fx-bg::after{content:"";position:absolute;inset:0;background:radial-gradient(52% 26% at 50% 50%,rgba(0,0,0,.5),transparent 100%),linear-gradient(180deg,rgba(0,0,0,.66),rgba(0,0,0,.34) 30%,rgba(0,0,0,.4) 60%,color-mix(in srgb,var(--c,#000),#000 55%) 100%)}
-.fx-grid{position:relative;z-index:2;height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:88px var(--pad) clamp(18px,4vh,40px)}
-.fx-head{display:flex;justify-content:space-between;gap:16px;padding-bottom:12px;border-bottom:1px solid rgba(255,255,255,.22);font-size:14px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
-.fx-head span{white-space:nowrap}
-.fx-head span:last-child{opacity:.75;min-width:0;overflow:hidden;text-overflow:ellipsis}
-.fx-mid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) minmax(0,1fr);align-items:center;min-height:0}
-.fx-side{position:relative;height:58svh;overflow:hidden;display:grid;align-content:start;-webkit-mask:linear-gradient(transparent,#000 22%,#000 78%,transparent);mask:linear-gradient(transparent,#000 22%,#000 78%,transparent)}
-.fx-side.r{justify-items:end;text-align:right}
-.fx-track{display:grid;will-change:transform}
-.fx-item{position:relative;display:block;min-height:44px;padding:6px 0;border:0;background:none;color:inherit;font:800 clamp(17px,2.1vw,32px)/1.05 var(--f);font-stretch:80%;letter-spacing:-.01em;text-transform:uppercase;text-align:inherit;opacity:.35;cursor:pointer;transition:opacity .35s var(--ease),translate .45s var(--ease)}
-.fx-item:hover{opacity:.75}
-.fx-item.on{opacity:1}
-.fx-side.l .fx-item.on{translate:16px 0}
-.fx-side.r .fx-item.on{translate:-16px 0}
-.fx-item.on::before{content:"";position:absolute;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:currentColor}
-.fx-side.l .fx-item.on::before{left:-16px}
-.fx-side.r .fx-item.on::before{right:-16px}
-.fx-side.r .fx-item{font-weight:600;font-stretch:90%;text-transform:none;font-size:clamp(14px,1.3vw,18px)}
-.fx-center{position:relative;height:100%;display:grid;place-items:center;text-align:center}
-.fx-t{position:absolute;inset:auto 0;margin:0;padding:0 8px;font-weight:800;font-stretch:75%;text-transform:uppercase;letter-spacing:-.04em;line-height:.86;font-size:clamp(46px,8.4vw,150px);text-shadow:0 10px 60px rgba(0,0,0,.45);visibility:hidden;text-wrap:balance}
+.fx-fix{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden;color:#fff;transition:--c .8s ease}
+.fx-fix::before{content:"";position:absolute;inset:0;background:
+ linear-gradient(0deg,color-mix(in srgb,var(--c),#000 84%),color-mix(in srgb,color-mix(in srgb,var(--c),#000 84%),transparent 16%) 26%,transparent 64%)}
+.fx-fix::after{content:"";position:absolute;inset:0 0 auto;height:26%;background:linear-gradient(rgba(0,0,0,.68),transparent);opacity:var(--velo,1);pointer-events:none}
+.fx-cel{position:absolute;right:clamp(260px,27vw,470px);top:50%;height:min(76svh,760px);translate:0 -50%;border-radius:28px;box-shadow:0 50px 90px -30px rgba(0,0,0,.8);opacity:0;visibility:hidden}
+.fx-cel.on{visibility:visible}
+.fx-grid{position:relative;z-index:2;height:100%;display:grid;grid-template:auto minmax(0,1fr)/minmax(0,1fr) auto;gap:0 40px;padding:88px var(--pad) calc(clamp(18px,4vh,40px) + 100lvh - 100svh)}
+.fx-head{grid-column:1/-1;display:flex;justify-content:space-between;gap:16px;font-size:15px;font-weight:600;opacity:var(--velo,1)}
+.fx-head span,.fx-head h2{white-space:nowrap}
+.fx-head h2{margin:0;padding:0;font:inherit;letter-spacing:0;text-transform:none}
+.fx-head span:last-child{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.fx-side{grid-area:2/2;align-self:end;order:2}
+.fx-track{display:grid;justify-items:end;text-align:right}
+.fx-item{position:relative;min-height:44px;padding:6px 0;border:0;background:none;color:#fff;font:700 clamp(17px,1.7vw,24px)/1.05 var(--f);font-stretch:80%;letter-spacing:-.01em;opacity:.66;cursor:pointer;transition:opacity .3s var(--ease),translate .3s var(--ease)}
+.fx-item:hover{opacity:.9}
+.fx-item.on{opacity:1;translate:-18px 0}
+.fx-item::after{content:"";position:absolute;right:-18px;top:50%;width:8px;height:8px;margin-top:-4px;background:currentColor;opacity:0;transition:opacity .3s}
+.fx-item.on::after{opacity:1}
+.fx-info{grid-area:2/1;align-self:end;min-width:0}
+.fx-center{display:grid;align-items:end}
+.fx-t{grid-area:1/1;margin:0 0 0 -.04em;font-weight:800;font-stretch:75%;text-transform:uppercase;letter-spacing:-.04em;line-height:.84;font-size:clamp(52px,10.4vw,176px);visibility:hidden;text-wrap:balance}
 .fx-t.on{visibility:visible}
-.fx-m{display:inline-block;overflow:hidden;vertical-align:top;padding:.04em 0}
+@media(min-width:901px){.concel .fx-t{font-size:clamp(48px,8.2vw,140px)}}
+.fx-m{display:inline-block;overflow:hidden;vertical-align:top;padding:.14em .04em .04em;margin:-.14em -.04em -.04em}
 .fx-w{display:inline-block}
-.fx-foot{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:16px 32px;padding-top:14px;border-top:1px solid rgba(255,255,255,.22)}
-.fx-info{min-width:0}
-.fx-info p{max-width:52ch;font-size:15.5px;line-height:1.45;color:rgba(255,255,255,.82);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
-.fx-info .btns{margin-top:12px}
-.fx .btn{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.3);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.fx-info p{max-width:58ch;min-height:2.9em;margin-top:16px;font-size:16.5px;line-height:1.45;color:rgba(255,255,255,.88);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.fx-info .btns{margin-top:16px;min-height:48px}
+.fx .btn{background:rgba(0,0,0,.42);color:#fff;border-color:rgba(255,255,255,.36)}
 .fx .btn:hover,.fx .btn.k{background:#fff;color:#000;border-color:#fff}
-.fx .btn.k:hover{background:rgba(255,255,255,.12);color:#fff}
-.fx-prog{width:min(220px,40vw)}
-.fx-num{display:flex;justify-content:space-between;font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;margin-bottom:8px}
-.fx-bar{height:2px;background:rgba(255,255,255,.25)}
-.fx-bar i{display:block;height:100%;width:0;background:#fff;transition:width .4s var(--ease)}
+.fx .btn.k:hover{background:rgba(0,0,0,.42);color:#fff}
+.fx-mas{display:inline-flex;align-items:center;min-height:48px;padding:0 10px;color:#fff;font-size:15.5px;font-weight:600;text-underline-offset:5px;text-decoration-thickness:1px}
+.fx-mas:hover{text-decoration-thickness:2px}
+.fx :focus-visible{outline-color:#fff}
 @media(max-width:900px){
- .fx-grid{padding-top:80px}
- .fx-mid{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
+ .fx-grid{grid-template:auto auto minmax(0,1fr)/minmax(0,1fr);padding-top:80px}
  /* La lista de proyectos se vuelve una fila de botones que se desliza */
- .fx-side.l{height:auto;margin:12px calc(var(--pad)*-1) 0;padding:0 var(--pad);overflow-x:auto;scrollbar-width:none;-webkit-mask:none;mask:none}
- .fx-side.l::-webkit-scrollbar{display:none}
- .fx-side.l .fx-track{display:flex;gap:8px;width:max-content;transform:none!important}
- .fx-side.l .fx-item{min-height:44px;padding:0 15px;border:1px solid rgba(255,255,255,.3);border-radius:999px;font-size:14px;white-space:nowrap;opacity:.8;translate:none!important}
- .fx-side.l .fx-item.on{background:#fff;color:#000;border-color:#fff;opacity:1}
- .fx-side.l .fx-item::before{display:none}
- .fx-side.r{display:none}
- .fx-t{font-size:clamp(44px,15vw,96px)}
- .fx-foot{grid-template-columns:minmax(0,1fr)}
- .fx-prog{width:100%}
- .fx-bg .cel{height:min(44svh,420px);top:48%}
- .fx-bg::after{background:radial-gradient(70% 18% at 50% 46%,rgba(0,0,0,.5),transparent 100%),linear-gradient(180deg,rgba(0,0,0,.7),rgba(0,0,0,.34) 26%,rgba(0,0,0,.42) 50%,color-mix(in srgb,var(--c,#000),#000 62%) 70%,color-mix(in srgb,var(--c,#000),#000 48%) 100%)}
+ .fx-side{grid-area:2/1;align-self:start;min-width:0;margin:10px calc(var(--pad)*-1) 0;padding:0 var(--pad);overflow-x:auto;scrollbar-width:none}
+ .fx-side::-webkit-scrollbar{display:none}
+ .fx-track{display:flex;gap:8px;width:max-content}
+ .fx-item{padding:0 15px;border:1px solid rgba(255,255,255,.36);border-radius:999px;background:rgba(0,0,0,.42);font-size:14.5px;white-space:nowrap;opacity:1}
+ .fx-item.on{background:#fff;color:#000;border-color:#fff;translate:none}
+ .fx-item::after{display:none}
+ .fx-info{grid-area:3/1}
+ .fx-t{font-size:clamp(48px,16.5vw,112px)}
+ .fx-cel{right:auto;left:50%;top:172px;height:min(38svh,400px);translate:-50% 0;border-radius:20px}
+ .fx-fix::before{background:linear-gradient(0deg,color-mix(in srgb,var(--c),#000 84%) 22%,color-mix(in srgb,color-mix(in srgb,var(--c),#000 84%),transparent 14%) 42%,transparent 72%)}
 }
-@media(max-width:720px){.fx-grid{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}}
+@media(max-width:400px){.fx-info .btns{gap:6px}.fx-info .btn{padding:0 15px;font-size:15px}.fx-mas{padding:0 6px;font-size:15px}}
+@media(max-width:720px){.fx-grid{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px) + 100lvh - 100svh)}}
 
-/* ===== Secciones: numeradas, con una línea arriba como retícula ===== */
+/* ===== Secciones: una línea arriba como retícula y, a la derecha, cuántas cosas hay ===== */
 section{padding:clamp(80px,12vw,160px) var(--pad) 0}
 .sh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px 48px;align-items:end;margin-bottom:clamp(24px,4vw,48px);padding-top:14px;position:relative}
 .sh::after{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:var(--line);transform-origin:0 50%}
-.sh::before{content:attr(data-n);position:absolute;top:14px;right:0;font-size:14px;font-weight:600;letter-spacing:.06em;color:var(--mute);font-variant-numeric:tabular-nums}
+.sh::before{content:attr(data-n);position:absolute;top:14px;right:0;font-size:15px;font-weight:600;color:var(--mute);font-variant-numeric:tabular-nums}
 .sh>.filt{margin-top:28px}
-h2{font-size:clamp(56px,10.5vw,168px);line-height:.84;margin:28px 0 0 -.04em;text-transform:uppercase;letter-spacing:-.05em}
+h2{font-size:clamp(56px,10.5vw,168px);line-height:.84;margin:28px 0 0 -.04em;text-transform:uppercase;letter-spacing:-.04em}
 h2 b{display:inline-block;font-weight:inherit}
 .js .sh:not(.in)::after{transform:scaleX(0)}
 .js .sh:not(.in) h2 b{opacity:0;transform:translateY(.45em) rotate(5deg)}
@@ -231,8 +233,9 @@ h2 b{display:inline-block;font-weight:inherit}
 
 /* ===== Tarjetas de proyecto ===== */
 .grid{display:grid;gap:clamp(12px,1.8vw,22px)}
-.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
-.g3{grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr))}
+.gp{grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr))}
+/* En pantallas anchas la primera fila se agranda para que nunca quede un hueco al final */
+@media(min-width:1080px){.gp{grid-template-columns:repeat(6,minmax(0,1fr))}.gp .card{grid-column:span 2}.gp .card.m{grid-column:span 3}.gp .card.g{grid-column:1/-1;flex-direction:row}.gp .card.g .cov{flex:1.7}.gp .card.g .bd{padding:20px clamp(16px,3vw,44px);justify-content:flex-end}.gp .card.g .acts{margin-top:8px}.gp .card.g h3{font-size:clamp(36px,4.4vw,68px);font-weight:800;font-stretch:75%;letter-spacing:-.035em;line-height:.92}.gp .card.m .cov{aspect-ratio:16/9}.gp .card.m h3{font-size:32px}}
 .card{position:relative;display:flex;flex-direction:column;padding:8px;border-radius:22px;transition:transform .45s var(--ease),box-shadow .45s var(--ease)}
 .card>*{position:relative;z-index:1}
 .card::after{content:"";position:absolute;inset:0;z-index:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .35s;background:radial-gradient(380px circle at var(--mx,50%) var(--my,0%),var(--brillo),transparent 62%)}
@@ -240,23 +243,23 @@ h2 b{display:inline-block;font-weight:inherit}
 .cov{position:relative;display:block;width:100%;aspect-ratio:11/7;padding:0;border:0;border-radius:15px;overflow:hidden;container-type:inline-size;color:#fff;font:inherit;text-align:left;
  background:radial-gradient(130% 100% at 12% 0%,color-mix(in srgb,var(--c),#fff 38%),var(--c) 52%,color-mix(in srgb,var(--c),#000 40%))}
 button.cov{cursor:pointer}
-.g3 .cov{aspect-ratio:4/3}
-.cov img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease),translate .6s var(--ease)}
+.cov img,.cov video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease),translate .6s var(--ease)}
 .cov img.tall{inset:13% auto auto 50%;width:46%;height:auto;translate:-50% 0;border-radius:16px 16px 0 0;box-shadow:0 24px 44px rgba(0,0,0,.4)}
 @media(hover:hover){.card:hover .cov img{transform:scale(1.045)}.card:hover .cov img.tall{transform:none;translate:-50% -7%}}
+.cov video{opacity:0;transition:opacity .3s}
+.cov video.on{opacity:1}
 .word{position:absolute;left:5cqw;bottom:-.14em;font-weight:800;font-stretch:75%;font-size:25cqw;line-height:1;letter-spacing:-.05em;white-space:nowrap;opacity:.92;transition:translate .6s var(--ease)}
 @media(hover:hover){.card:hover .word{translate:-3cqw 0}}
 .here{position:absolute;left:10px;top:10px;padding:7px 13px;border-radius:999px;font-size:13px;font-weight:600;line-height:1;color:var(--ink)}
 .bd{display:flex;flex-direction:column;flex:1;gap:7px;padding:16px 12px 8px}
-.bd h3{font-size:27px}
-.g3 .bd h3{font-size:23px}
+.bd h3{font-size:25px}
+.bd h3 a{text-decoration:none;text-underline-offset:5px;text-decoration-thickness:2px}
+.bd h3 a:hover{text-decoration:underline}
 .meta{font-size:14px;color:var(--mute)}
 .d{font-size:15.5px;line-height:1.5;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
-.card.open .d{display:block;-webkit-line-clamp:unset;overflow:visible}
-.mas{align-self:start;min-height:32px;padding:0;border:0;background:none;color:var(--mute);font:600 14px var(--f);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
-.mas:hover{color:var(--ink)}
 .acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:auto;padding-top:10px}
-.soon{margin-top:auto;padding-top:10px;min-height:56px;display:flex;align-items:center;font-size:14.5px;color:var(--mute)}
+@media(min-width:721px) and (max-width:1100px){.acts{gap:6px!important}.acts .btn{padding:0 14px;font-size:14.5px}.acts .tx{padding:0 4px}}
+.soon{display:flex;align-items:center;min-height:48px;padding-right:6px;font-size:14.5px;color:var(--mute)}
 
 /* Las tarjetas entran «desempañándose», como un vidrio que se aclara */
 .js .rv{opacity:0;transform:translateY(22px) scale(.98)}
@@ -278,6 +281,8 @@ button.cov{cursor:pointer}
 .filt{display:flex;flex-wrap:wrap;gap:6px}
 .filt button{min-height:48px;padding:0 17px;border-radius:999px;border:1px solid var(--line);background:var(--glass);color:var(--ink);font:500 15px/1 var(--f);cursor:pointer;transition:background .2s,color .2s}
 .filt button:hover{background:var(--line)}
+@media(max-width:720px){#filt,#ffilt{flex-wrap:nowrap;width:calc(100vw - var(--pad));max-width:none;margin-right:calc(var(--pad)*-1);padding-right:var(--pad);overflow-x:auto;scrollbar-width:none;-webkit-mask:linear-gradient(90deg,#000 calc(100% - 44px),transparent);mask:linear-gradient(90deg,#000 calc(100% - 44px),transparent)}
+ #filt::-webkit-scrollbar,#ffilt::-webkit-scrollbar{display:none}#filt button,#ffilt button{flex:none}}
 .filt button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 
 /* ===== Paneles ===== */
@@ -285,11 +290,13 @@ button.cov{cursor:pointer}
 .duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(12px,1.8vw,22px)}
 .panel h3{font-size:26px}
 .panel>p{margin-top:8px;color:var(--mute)}
+.panel>.btns{margin-top:18px}
 
 /* Música */
 .eq{display:inline-flex;gap:3px;align-items:flex-end;height:20px;margin-left:12px;vertical-align:-1px}
 .eq i{width:4px;height:100%;border-radius:2px;background:var(--gc,var(--mute));transform:scaleY(.22);transform-origin:50% 100%;transition:background .4s}
 .eq i:nth-child(2){transform:scaleY(.6)}.eq i:nth-child(3){transform:scaleY(1)}.eq i:nth-child(4){transform:scaleY(.45)}.eq i:nth-child(5){transform:scaleY(.75)}
+.eq.vivo i{transform:scaleY(max(.08,var(--n,.2)))}
 .eq.toca i{animation:eq .42s ease-in-out 8 alternate}
 .eq.toca i:nth-child(2){animation-duration:.33s}.eq.toca i:nth-child(3){animation-duration:.5s}.eq.toca i:nth-child(4){animation-duration:.37s}.eq.toca i:nth-child(5){animation-duration:.46s}
 @keyframes eq{from{transform:scaleY(.2)}to{transform:scaleY(1)}}
@@ -300,7 +307,7 @@ button.cov{cursor:pointer}
 .frase{min-height:1.6em;margin-top:14px;font-size:19px;font-weight:500;letter-spacing:-.01em;color:var(--ink)!important}
 .frase.cambia{animation:enfoca .5s var(--ease)}
 .tel{display:block;margin-top:18px;font-weight:800;font-stretch:75%;font-size:clamp(44px,6.4vw,76px);line-height:1;letter-spacing:-.03em;text-decoration:none;white-space:nowrap}
-.vids{display:grid;gap:clamp(12px,1.8vw,22px);margin-top:clamp(12px,1.8vw,22px)}
+.vids{display:grid;gap:clamp(12px,1.8vw,22px);margin-bottom:clamp(12px,1.8vw,22px)}
 .vid{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);align-items:end;margin:0;padding:6px;border-radius:24px}
 .vid video{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:18px;background:#000}
 .vid.an video{aspect-ratio:16/9}
@@ -313,12 +320,13 @@ button.cov{cursor:pointer}
 .pola img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:18px;margin-bottom:8px}
 
 /* Fotografía: en blanco y negro hasta que pasan por el centro */
+.foto-fin{margin-top:20px}.foto-fin .fcuenta{margin:0}
 .foto-top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}
 .fcuenta{margin-top:12px;font-size:14.5px;color:var(--mute)}
 .rollo{display:flex;align-items:flex-start;gap:14px;margin:18px calc(var(--pad)*-1) 0;padding:6px var(--pad) 18px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;cursor:grab}
 .rollo::-webkit-scrollbar{display:none}
 .rollo.drag{cursor:grabbing;scroll-snap-type:none}
-.fr{flex:none;width:clamp(168px,21vw,248px);padding:0;border:0;background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer;scroll-snap-align:center}
+.fr{flex:none;width:clamp(208px,26vw,348px);padding:0;border:0;background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer;scroll-snap-align:center}
 .fr .ph{position:relative;display:block;aspect-ratio:3/4;border-radius:16px;overflow:hidden;background:var(--line)}
 .fr img{display:block;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05);transition:filter .7s var(--ease),transform .8s var(--ease);-webkit-user-drag:none;user-select:none}
 .fr.c img{filter:none}
@@ -327,21 +335,52 @@ button.cov{cursor:pointer}
 .fr .pie{display:block;margin-top:10px;font-size:15px;font-weight:600;line-height:1.25}
 .fr small{display:block;font-size:13px;font-weight:400;color:var(--mute)}
 .aviso{margin-top:18px;color:var(--mute)}
+/* Hoja de contactos: todas las fotos juntas, como en el cuarto oscuro. Al bajar, la fila del centro toma color. */
+.hoja{display:grid;grid-template-columns:repeat(auto-fill,minmax(clamp(84px,11vw,148px),1fr));gap:4px;margin-top:18px}
+.hoja button{position:relative;padding:0;border:0;background:var(--line);aspect-ratio:3/4;overflow:hidden;cursor:pointer}
+.hoja img{display:block;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05);transition:filter .3s var(--ease)}
+.hoja button.c img,.hoja button:focus-visible img{filter:none}
+@media(hover:hover){.hoja button:hover img{filter:none}}
+.hoja button:focus-visible{outline-offset:-3px;outline-width:3px}
 
-/* Contacto */
+/* Contacto: arma tu mensaje y sale ya escrito en WhatsApp */
+.cita{display:grid;gap:22px;align-content:start}
+.cita fieldset{border:0;margin:0;padding:0;min-width:0}
+.cita legend,.cita label{display:block;padding:0;margin-bottom:10px;font-size:15.5px;font-weight:600}
+.cita .ops{display:flex;flex-wrap:wrap;gap:8px}
+.cita .ops label{position:relative;margin:0}
+.cita .ops input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.cita .ops span{display:grid;place-items:center;min-height:48px;padding:0 18px;border:1px solid var(--line);border-radius:999px;font-weight:500;font-size:15.5px;transition:background .2s,color .2s}
+.cita .ops input:hover+span{background:var(--line)}
+.cita .ops input:checked+span{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.cita .ops input:focus-visible+span{outline:2px solid var(--ink);outline-offset:3px}
+.cita .dos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:18px}
+.cita .dos small{font-weight:400;color:var(--mute);font-size:14px}
+.campo{display:block;width:100%;min-height:48px;padding:10px 14px;border:1px solid color-mix(in srgb,var(--ink),transparent 55%);border-radius:12px;background:var(--paper);color:var(--ink);font:500 16px/1.4 var(--f)}
+.campo::placeholder{color:var(--mute);opacity:1}
+.msj{padding:16px 18px;border-radius:18px 18px 18px 4px;background:color-mix(in srgb,var(--ink),transparent 88%);font-size:17px;line-height:1.45;overflow-wrap:anywhere}
+.contacto{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(12px,1.8vw,22px);align-items:start}
+@media(max-width:900px){.contacto{grid-template-columns:minmax(0,1fr)}}
 .reach{list-style:none;margin:0;padding:clamp(6px,1.4vw,14px) clamp(20px,3.6vw,44px)}
+.reach{border-radius:22px}
 .reach li+li{border-top:1px solid var(--line)}
 .reach a{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 20px;padding:18px 0;text-decoration:none}
 .reach span{color:var(--mute);font-size:15.5px}
-.reach strong{font-size:clamp(20px,2.6vw,30px);font-weight:700;font-stretch:80%;letter-spacing:-.02em;transition:translate .3s var(--ease)}
+.reach strong{font-size:clamp(20px,2vw,26px);font-weight:700;font-stretch:80%;letter-spacing:-.02em;transition:translate .3s var(--ease)}
 .reach a:hover strong{translate:-8px 0}
-.kofi{margin-top:22px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 24px;padding:clamp(18px,2.6vw,28px) clamp(20px,3.6vw,44px);border-radius:22px}
+.kofi{margin-top:clamp(12px,1.8vw,22px);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 24px;padding:clamp(18px,2.6vw,28px) clamp(20px,3.6vw,44px);border-radius:22px}
 .kofi p{margin:0;max-width:46ch;color:var(--mute)}
 .nav .kofi-b{flex:none;min-height:42px;padding:0 16px;gap:7px;background:var(--ink);color:var(--paper);border-color:var(--ink)}
 .nav .kofi-b:hover{background:var(--glass);color:var(--ink)}
-@media(max-width:560px){.nav .kofi-b{width:42px;padding:0}.nav .kofi-b span{display:none}}
+@media(max-width:560px){.nav{gap:4px}.nav .kofi-b{width:42px;padding:0}.nav .kofi-b span{display:none}.nav .btn.ic{width:44px}}
+.indice{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,9fr);gap:28px 40px;margin-bottom:clamp(40px,7vw,96px)}
+.indice div{display:flex;flex-wrap:wrap;align-content:start;gap:0 22px}
+.indice h2{flex:0 0 100%;margin-bottom:6px;font-size:24px;letter-spacing:-.02em;color:var(--ink)}
+.indice a{display:inline-flex;align-items:center;min-height:44px;font-size:16px;text-decoration:none}
+.indice a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:5px}
+@media(max-width:720px){.indice{grid-template-columns:minmax(0,1fr)}}
 footer{padding:clamp(64px,9vw,120px) var(--pad) 32px;font-size:14px;color:var(--mute);overflow:hidden}
-.fnom{font-weight:800;font-stretch:75%;text-transform:uppercase;white-space:nowrap;font-size:clamp(56px,22.2vw,356px);line-height:.8;letter-spacing:-.05em;margin:0 0 clamp(18px,3vw,36px) -.05em;padding-top:.2em;background:linear-gradient(180deg,var(--ink),transparent 92%);-webkit-background-clip:text;background-clip:text;color:transparent;opacity:.5}
+.fnom{font-weight:800;font-stretch:75%;text-transform:uppercase;white-space:nowrap;font-size:clamp(56px,22.2vw,356px);line-height:.8;letter-spacing:-.05em;margin:0 0 clamp(18px,3vw,36px) -.05em;padding-top:.2em;color:var(--ink)}
 .fpie{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px;padding-top:18px;border-top:1px solid var(--line)}
 
 /* ===== Ventanas: para jugar o usar un proyecto, y para ver fotos ===== */
@@ -359,31 +398,42 @@ dialog[open]::backdrop{animation:velo .45s ease}
 @media(max-width:560px){.vbar .full{display:none}}
 .lb{width:100vw;height:100dvh}
 .lb[open]{display:grid;grid-template-rows:minmax(0,1fr) auto;gap:10px;padding:12px}
-.lb img{justify-self:center;align-self:center;max-width:100%;max-height:100%;min-height:0;border-radius:22px;box-shadow:0 40px 80px -30px var(--shade)}
+.lb img{touch-action:pan-y pinch-zoom;-webkit-user-drag:none;user-select:none;justify-self:center;align-self:center;max-width:100%;max-height:100%;min-height:0;border-radius:22px;box-shadow:0 40px 80px -30px var(--shade)}
 .lbar{justify-self:center;width:min(100%,720px);display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:6px 6px 6px 20px;border-radius:999px}
 .lbar p{flex:1 1 140px;min-width:0;font-weight:600;font-size:15px;line-height:1.2}
 .lbar small{font-size:13.5px;color:var(--mute)}
 .lctl{display:flex;align-items:center;gap:6px}
 @media(max-width:560px){.lbar{border-radius:28px;padding:12px 8px 8px 18px}}
 
+/* ===== Buscador ===== */
+.bus{width:min(100vw - 24px,680px);margin:max(12px,9vh) auto auto;border-radius:26px;padding:8px;background:var(--solid);box-shadow:0 50px 100px -30px #000,inset 0 0 0 1px var(--edge)}
+.bus[open]{display:flex;flex-direction:column;max-height:min(82dvh,720px)}
+.bus-h{display:flex;align-items:center;gap:6px;padding-left:14px}
+.bus-h svg{flex:none;color:var(--mute)}
+.bus-h input{flex:1;min-width:0;min-height:52px;padding:0 6px;border:0;background:none;color:var(--ink);font:500 19px/1 var(--f);outline:none}
+.bus-h input::placeholder{color:var(--mute);opacity:1}
+.bus-h input::-webkit-search-cancel-button{display:none}
+.bus ul{list-style:none;margin:8px 0 0;padding:0;overflow-y:auto;overscroll-behavior:contain}
+.bus li{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:2px 14px;align-items:center;min-height:60px;padding:6px 14px 6px 6px;border-radius:18px;cursor:pointer}
+.bus li[aria-selected=true]{background:var(--ink);color:var(--paper)}
+.bus li i{width:52px;height:48px;border-radius:12px;background:var(--c,var(--line)) center/cover no-repeat}
+.bus li b{font-weight:700;font-stretch:88%;font-size:18px;line-height:1.15}
+.bus li small{display:block;font-size:14px;font-weight:400;color:var(--mute)}
+.bus li span{font-size:14px;color:var(--mute)}
+.bus li[aria-selected=true] small,.bus li[aria-selected=true] span{color:inherit;opacity:.8}
+.bus p{padding:18px 16px 20px;color:var(--mute)}
+
 /* ===== Modo ligero para celulares: mismo diseño, menos trabajo para el teléfono ===== */
 @media(max-width:900px),(pointer:coarse){
  @keyframes enfoca{from{opacity:0;transform:translateY(.22em)}}
  @keyframes abre{from{opacity:0;transform:scale(.96)}}
  .frost{-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
- .here,.fx .btn{-webkit-backdrop-filter:none;backdrop-filter:none}
- .here{background:var(--solid)}
- .fx .btn{background:rgba(0,0,0,.45)}
+ .here{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--solid)}
  dialog::backdrop{-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);background:color-mix(in srgb,var(--paper),transparent 20%)}
  .amb i{inset:-8%;animation:none;will-change:opacity}
- .fx-bg.tall>img.fondo{display:none}
- .fx-bg.tall{background:radial-gradient(120% 80% at 50% 40%,color-mix(in srgb,var(--c),#000 25%),#000 85%)}
- .fx-bg.on>img.fondo{animation:none}
 }
 @media(prefers-reduced-motion:reduce){
  html{scroll-behavior:auto}
- :root{--t0:0s}
- .telon{display:none}
  .tick div+div{transform:none}
  *,*::before,*::after{animation-duration:.01s!important;animation-iteration-count:1!important;transition-duration:.01s!important}
  .amb i{animation:none}
@@ -392,22 +442,21 @@ dialog[open]::backdrop{animation:velo .45s ease}
 </style>
 </head>
 <body>
-<div class="telon" aria-hidden="true"><b>René Salas</b><i></i></div>
 <i class="prog" id="prog" aria-hidden="true"></i>
 <div class="amb" aria-hidden="true"><i class="on"></i><i></i></div>
 
-<nav class="nav glass frost" aria-label="Secciones"><a class="logo" href="#top">René Salas</a><div class="links" id="links"><a href="#juegos">Juegos</a><a href="#apps">Apps</a><a href="#musica">Música</a><a href="#foto">Foto</a><a href="#contacto">Contacto</a></div><a class="btn kofi-b" href="https://ko-fi.com/srcoldplaysp" aria-label="Apóyame en Ko-fi"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h12v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3.5c0 1.2 1 1.2 1 2.5M12 3.5c0 1.2 1 1.2 1 2.5"/><path d="M10 11.4c-.8-.9-2.4-.3-2.4.9 0 1.3 2.4 2.7 2.4 2.7s2.4-1.4 2.4-2.7c0-1.2-1.6-1.8-2.4-.9z" fill="#ff5e5b" stroke="none"/></svg><span>Ko-fi</span></a><button type="button" class="btn ic tema" id="tema" aria-label="Cambiar a tema claro"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg></button></nav>
-<nav class="tabs glass frost" id="tabs" aria-label="Secciones"><a href="#juegos"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 8h9a4.5 4.5 0 0 1 4.5 4.5v1a3.5 3.5 0 0 1-6.4 2L14 14.5h-4l-.6 1a3.5 3.5 0 0 1-6.4-2v-1A4.5 4.5 0 0 1 7.5 8z"/><path d="M8 10.2v2.6M6.7 11.5h2.6M15.6 10.6h.01M17.4 12.4h.01"/></svg>Juegos</a><a href="#apps"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg>Apps</a><a href="#musica"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M9 21h6"/></svg>Música</a><a href="#foto"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.5A1.5 1.5 0 0 1 5.5 7H8l1.5-2h5L16 7h2.5A1.5 1.5 0 0 1 20 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 17.5z"/><circle cx="12" cy="13" r="3.5"/></svg>Foto</a><a href="#contacto"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5a8 8 0 0 1-11.6 7.1L4 20l1.4-4.2A8 8 0 1 1 20 11.5z"/></svg>Contacto</a></nav>
+<nav class="nav glass frost" aria-label="Secciones"><a class="logo" href="#top">René Salas</a><div class="links" id="links"><a href="#juegos">Juegos</a><a href="#apps">Apps</a><a href="#musica">Música</a><a href="#foto">Foto</a><a href="#contacto">Contacto</a></div><a class="btn kofi-b" href="https://ko-fi.com/srcoldplaysp" aria-label="Apóyame en Ko-fi"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h12v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3.5c0 1.2 1 1.2 1 2.5M12 3.5c0 1.2 1 1.2 1 2.5"/><path d="M10 11.4c-.8-.9-2.4-.3-2.4.9 0 1.3 2.4 2.7 2.4 2.7s2.4-1.4 2.4-2.7c0-1.2-1.6-1.8-2.4-.9z" fill="#ff5e5b" stroke="none"/></svg><span>Ko-fi</span></a><button type="button" class="btn ic tema" id="buscar" aria-label="Buscar" aria-keyshortcuts="/ Control+K"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></svg></button><button type="button" class="btn ic tema" id="tema" aria-label="Cambiar a tema claro"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg></button></nav>
+<nav class="tabs glass frost" id="tabs" aria-label="Secciones, barra de abajo"><a href="#juegos"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 8h9a4.5 4.5 0 0 1 4.5 4.5v1a3.5 3.5 0 0 1-6.4 2L14 14.5h-4l-.6 1a3.5 3.5 0 0 1-6.4-2v-1A4.5 4.5 0 0 1 7.5 8z"/><path d="M8 10.2v2.6M6.7 11.5h2.6M15.6 10.6h.01M17.4 12.4h.01"/></svg>Juegos</a><a href="#apps"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg>Apps</a><a href="#musica"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M9 21h6"/></svg>Música</a><a href="#foto"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.5A1.5 1.5 0 0 1 5.5 7H8l1.5-2h5L16 7h2.5A1.5 1.5 0 0 1 20 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 17.5z"/><circle cx="12" cy="13" r="3.5"/></svg>Foto</a><a href="#contacto"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5a8 8 0 0 1-11.6 7.1L4 20l1.4-4.2A8 8 0 1 1 20 11.5z"/></svg>Contacto</a></nav>
 
+<div class="escena" id="escena">
+<div class="esc" aria-hidden="true"><div class="esc-fix"><canvas id="lienzo"></canvas></div></div>
 <header class="hero" id="top">
  <div class="wrap">
-  <p class="hidx" id="hidx"><span>Apps y juegos hechos con IA</span><span>Música en vivo</span><span>Fotografía</span><span>Ciudad de México</span></p>
   <h1 id="nombre"><span>René</span><span>Salas</span></h1>
   <div class="hpie">
-   <div><p class="lead">Hago mis propias apps y videojuegos con ayuda de la IA. También canto y hago fotografía.</p>
+   <div><p class="lead">Hago mis propias apps y videojuegos con ayuda de la IA. También canto y hago fotografía en la Ciudad de México.</p>
     <a class="baja" href="#vitrina"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v15M5.5 12.5 12 19l6.5-6.5"/></svg>Baja para ver mis favoritos</a></div>
-   <ul class="nums" id="nums" hidden></ul>
-   <div class="btns"><a class="btn k" href="#juegos">Ver juegos</a><a class="btn" href="#apps">Ver apps</a></div>
+   <div class="ahora" id="ahora" hidden><p>De fondo<b id="ahn"></b></p><div class="btns" id="aha"></div></div>
   </div>
  </div>
 </header>
@@ -417,29 +466,23 @@ dialog[open]::backdrop{animation:velo .45s ease}
 <section class="fx" id="vitrina" aria-label="Mis proyectos favoritos">
  <a class="btn fx-salta" href="#juegos">Saltar la vitrina</a>
  <div class="fx-sec" id="fxsec">
-  <div class="fx-fix">
-   <div class="fx-bgs" id="fxbgs" aria-hidden="true"></div>
+  <div class="fx-fix" id="fxfix">
+   <img class="fx-cel" id="fxcel" alt="" hidden>
    <div class="fx-grid">
-    <div class="fx-head"><span>Mis favoritos</span><span id="fxk"></span></div>
-    <div class="fx-mid">
-     <div class="fx-side l"><div class="fx-track" id="fxl" role="group" aria-label="Proyectos"></div></div>
-     <div class="fx-center" id="fxc" aria-live="polite"></div>
-     <div class="fx-side r" aria-hidden="true"><div class="fx-track" id="fxr"></div></div>
-    </div>
-    <div class="fx-foot">
-     <div class="fx-info"><p id="fxd"></p><div class="btns" id="fxa"></div></div>
-     <div class="fx-prog" aria-hidden="true"><div class="fx-num"><span id="fxn">01</span><span id="fxt">01</span></div><div class="fx-bar"><i id="fxb"></i></div></div>
-    </div>
+    <div class="fx-head"><h2>Mis favoritos</h2><span id="fxk"></span></div>
+    <div class="fx-info"><div class="fx-center" id="fxc"></div><p id="fxd"></p><div class="btns" id="fxa"></div></div>
+    <div class="fx-side"><div class="fx-track" id="fxl" role="group" aria-label="Elige un proyecto"></div></div>
    </div>
   </div>
  </div>
 </section>
+</div>
 
 <main>
 <section id="juegos">
  <div class="wrap">
-  <div class="sh" data-n="01"><h2>Juegos</h2><p>Pixel art, Godot y muchas ideas. Unos ya se juegan aquí mismo, otros se descargan para Android y otros siguen en diseño.</p></div>
-  <div class="grid g2" id="lj-play"></div>
+  <div class="sh" id="sh-j"><h2>Juegos</h2><p>Pixel art, Godot, 3D y muchas ideas. Todos se juegan aquí mismo y varios se descargan para Android.</p></div>
+  <div class="grid gp" id="lj-play"></div>
   <h3 class="sub" id="lj-sub">En diseño</h3>
   <ul class="ideas" id="lj-idea"></ul>
  </div>
@@ -447,16 +490,17 @@ dialog[open]::backdrop{animation:velo .45s ease}
 
 <section id="apps">
  <div class="wrap">
-  <div class="sh" data-n="02"><h2>Apps</h2>
+  <div class="sh" id="sh-a"><h2>Apps</h2>
    <div class="filt" id="filt" role="group" aria-label="Filtrar apps por tema"><button type="button" aria-pressed="true" data-f="">Todas</button><button type="button" aria-pressed="false" data-f="estudio">Estudio</button><button type="button" aria-pressed="false" data-f="musica">Música</button><button type="button" aria-pressed="false" data-f="vida">Día a día</button><button type="button" aria-pressed="false" data-f="taller">Taller</button><button type="button" aria-pressed="false" data-f="foto">Foto</button></div>
   </div>
-  <div class="grid g3" id="la"></div>
+  <div class="grid gp" id="la"></div>
  </div>
 </section>
 
 <section id="musica">
  <div class="wrap">
-  <div class="sh" data-n="03"><h2>Música</h2><p>Como cantante soy versátil: llevo muchos años cantando en eventos, también compongo y me encanta lo antiguo.</p></div>
+  <div class="sh"><h2>Música</h2><p>Como cantante soy versátil: llevo muchos años cantando en eventos, también compongo y me encanta lo antiguo.</p></div>
+  <div class="vids rv" id="vids" hidden></div>
   <div class="duo">
    <div class="glass panel rv">
     <h3>Lo que canto<span class="eq" id="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></h3>
@@ -468,42 +512,53 @@ dialog[open]::backdrop{animation:velo .45s ease}
     <h3>Lleva mi música a tu evento</h3>
     <p>Contrataciones por WhatsApp o llamada.</p>
     <a class="tel" href="tel:+525658105056">56 5810 5056</a>
-    <div class="btns"><a class="btn k" href="https://wa.me/525658105056">Escribir por WhatsApp</a></div>
+    <div class="btns"><a class="btn k" id="wam" href="https://wa.me/525658105056?text=Hola%20Ren%C3%A9%2C%20vi%20tu%20p%C3%A1gina%20y%20quiero%20que%20cantes%20en%20mi%20evento.">Escribir por WhatsApp</a></div>
    </div>
   </div>
-  <div class="vids rv" id="vids" hidden></div>
   <div class="polas" id="polas" hidden></div>
  </div>
 </section>
 
 <section id="foto">
  <div class="wrap">
-  <div class="sh" data-n="04"><h2>Fotografía</h2><p>Trabajo por mi cuenta como fotógrafo: retratos, eventos y lugares. Toca un álbum para verlo completo.</p></div>
-  <div class="foto-top"><div class="filt" id="ffilt" role="group" aria-label="Filtrar fotos por tema" hidden></div><a class="btn" href="https://www.instagram.com/rene.iso/">Instagram @rene.iso</a></div>
-  <p class="fcuenta" id="fcuenta" aria-live="polite"></p>
+  <div class="sh" id="sh-f"><h2>Fotografía</h2><p>Trabajo por mi cuenta como fotógrafo: retratos, eventos y lugares. Toca una foto para verla completa.</p></div>
+  <div class="foto-top"><div class="filt" id="ffilt" role="group" aria-label="Filtrar fotos por tema" hidden></div><div class="filt" id="fver" role="group" aria-label="Cómo ver las fotos"><button type="button" aria-pressed="true" data-v="tira">Tira de álbumes</button><button type="button" aria-pressed="false" data-v="hoja">Hoja de contactos</button></div></div>
   <div class="rollo" id="rollo" tabindex="0" role="group" aria-label="Álbumes de fotos, se deslizan hacia los lados"></div>
+  <div class="hoja" id="hoja" role="group" aria-label="Todas las fotos" hidden></div>
+  <div class="foto-top foto-fin"><p class="fcuenta" id="fcuenta" aria-live="polite"></p><a class="btn" href="https://www.instagram.com/rene.iso/">Instagram @rene.iso</a></div>
   <p class="aviso" id="aviso" hidden>Pronto verás aquí mis fotos. Mientras tanto están en mi Instagram.</p>
  </div>
 </section>
 
 <section id="contacto">
  <div class="wrap">
-  <div class="sh" data-n="05"><h2>Contacto</h2><p>Para contrataciones, sesiones de fotos o cualquier cosa sobre mis apps y juegos, escríbeme.</p></div>
-  <ul class="reach glass rv" style="border-radius:22px">
-   <li><a href="https://wa.me/525658105056"><span>WhatsApp y llamadas</span><strong>56 5810 5056</strong></a></li>
-   <li><a href="https://www.instagram.com/sopren_m/"><span>Instagram de música</span><strong>Ver perfil</strong></a></li>
-   <li><a href="https://www.instagram.com/rene.iso/"><span>Instagram de foto</span><strong>@rene.iso</strong></a></li>
-   <li><a href="https://www.tiktok.com/@sopren.0"><span>TikTok</span><strong>Ver videos</strong></a></li>
-  </ul>
+  <div class="sh"><h2>Contacto</h2><p>Para contrataciones, sesiones de fotos o cualquier cosa sobre mis apps y juegos, escríbeme.</p></div>
+  <div class="contacto">
+   <form class="panel glass rv cita" id="cita">
+    <fieldset><legend>¿Qué necesitas?</legend><div class="ops" id="citaq"></div></fieldset>
+    <div class="dos"><div><label for="citaf">Fecha <small>(si ya la sabes)</small></label><input class="campo" type="date" id="citaf"></div><div><label for="cital">Lugar <small>(si ya lo sabes)</small></label><input class="campo" type="text" id="cital" autocomplete="off" maxlength="80" placeholder="Coyoacán"></div></div>
+    <div><p class="msj" id="citam" aria-live="polite"></p></div>
+    <div class="btns"><a class="btn k" id="citaw" href="https://wa.me/525658105056">Enviar por WhatsApp</a></div>
+   </form>
+   <ul class="reach glass rv">
+    <li><a href="tel:+525658105056"><span>Llamadas</span><strong>56 5810 5056</strong></a></li>
+    <li><a href="https://www.instagram.com/sopren_m/"><span>Instagram de música</span><strong>@sopren_m</strong></a></li>
+    <li><a href="https://www.instagram.com/rene.iso/"><span>Instagram de foto</span><strong>@rene.iso</strong></a></li>
+    <li><a href="https://www.tiktok.com/@sopren.0"><span>TikTok</span><strong>@sopren.0</strong></a></li>
+   </ul>
+  </div>
   <div class="kofi glass rv"><p>Si alguno de mis juegos o apps te sirve, puedes invitarme un café para que siga creando.</p><a class="btn k" href="https://ko-fi.com/srcoldplaysp"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h12v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3.5c0 1.2 1 1.2 1 2.5M12 3.5c0 1.2 1 1.2 1 2.5"/><path d="M10 11.4c-.8-.9-2.4-.3-2.4.9 0 1.3 2.4 2.7 2.4 2.7s2.4-1.4 2.4-2.7c0-1.2-1.6-1.8-2.4-.9z" fill="#ff5e5b" stroke="none"/></svg>Invítame un café en Ko-fi</a></div>
  </div>
 </section>
 </main>
-<footer><div class="wrap"><p class="fnom" aria-hidden="true">René Salas</p><div class="fpie"><span>René Salas, Ciudad de México. Página, apps y juegos hechos con IA.</span><a class="btn" href="#top">Volver arriba</a></div></div></footer>
+<footer><div class="wrap"><!-- FICHAS:inicio (lo escribe herramientas/fichas.mjs) --><div class="indice"><div><h2>Juegos</h2><a href="p/ultima-fogata/">Última Fogata</a><a href="p/ha-lugar/">Ha lugar</a><a href="p/linaje/">Linaje</a><a href="p/casi-nada/">Casi nada</a><a href="p/la-taqueria-3d/">La taquería 3D</a></div><div><h2>Apps</h2><a href="p/teixnematli/">Teixnematli</a><a href="p/amoxcalli/">Amoxcalli</a><a href="p/memo/">Memo</a><a href="p/cuicacalli/">Cuicacalli</a><a href="p/arco/">Arco</a><a href="p/grabadora-con-teleprompter/">Grabadora con teleprompter</a><a href="p/rep/">Rep</a><a href="p/ahorro-a-golpes/">Ahorro a golpes</a><a href="p/costup/">Costup</a><a href="p/herreroapp/">HerreroApp</a><a href="p/fotoshow/">FotoShow</a></div></div><!-- FICHAS:fin -->
+<p class="fnom" aria-hidden="true">René Salas</p><div class="fpie"><span>René Salas, Ciudad de México. Página, apps y juegos hechos con IA.</span><a class="btn" href="#top">Volver arriba</a></div></div></footer>
 
 <dialog class="vis glass" id="vis" aria-labelledby="vt"><div class="vbar"><h2 id="vt"></h2><a class="btn full" id="vfull" href="#">Abrir en pantalla completa</a><button type="button" class="btn k" id="vcerrar">Cerrar</button></div><iframe id="vfr" title="" allow="fullscreen; autoplay; microphone; camera; gamepad; accelerometer; gyroscope"></iframe></dialog>
+<dialog class="bus" id="bus" aria-label="Buscar"><div class="bus-h"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></svg><input type="search" id="busq" role="combobox" aria-expanded="true" aria-controls="busl" aria-autocomplete="list" aria-label="Buscar un juego, una app o una foto" placeholder="Juego, app o foto" autocomplete="off" spellcheck="false" enterkeyhint="go"><button type="button" class="btn k" id="busc">Cerrar</button></div><ul id="busl" role="listbox" aria-label="Resultados"></ul><p id="busn" role="status" hidden></p></dialog>
 <dialog class="lb" id="lb" aria-label="Foto ampliada"><img id="lbi" alt=""><div class="lbar glass frost"><p><span id="lbt"></span> <small id="lbk"></small></p><div class="lctl"><button type="button" class="btn ic" id="lbp" aria-label="Foto anterior"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button><button type="button" class="btn ic" id="lbn" aria-label="Foto siguiente"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></button><button type="button" class="btn k" id="lbc">Cerrar</button></div></div></dialog>
 
+<script src="enfoque.js"></script>
 <script src="vendor/gsap/gsap.min.js"></script>
 <script src="vendor/gsap/ScrollTrigger.min.js"></script>
 <script>{
@@ -518,18 +573,19 @@ dialog[open]::backdrop{animation:velo .45s ease}
    i = captura para la portada, guardada en la carpeta img/ (opcional). Con captura, el proyecto también sale en la vitrina de la portada;
        sin captura, la portada muestra su nombre en grande sobre su color,
    w = carpeta o dirección donde corre en el navegador (se abre en una ventana),
-   v = 1 para que salga en la vitrina de favoritos (necesita captura en i),
+   v = su lugar en la vitrina de favoritos: 1 sale primero y abre la portada (necesita captura en i),
+   m = clip corto del juego corriendo, guardado en clips/ (opcional): se mueve en la portada, la vitrina y su tarjeta,
+   g = captura ancha para la vitrina, si la de i es de celular (opcional),
    a = APK para descargar, guardado en descargar/apk/ (opcional): sale el botón «Descargar APK». */
 const JUEGOS=[
- {n:'Última Fogata',v:1,c:'#ff7a00',p:'Web y Android · Godot',d:'Supervivencia zombie en pixel art: juntas recursos, construyes tu refugio y lo defiendes de noche. Armas que se rompen, objetos escondidos al azar, perks y multijugador en red local y por internet.',a:'descargar/apk/UltimaFogata.apk',w:'juegos/ultima-fogata/',i:'img/ultima-fogata.webp'},
- {n:'Ha lugar',c:'#1d4ed8',p:'Web · Android y PC',d:'Duelo de preguntas reales de Derecho en un juzgado, con un profesor como host. Pixel art, power-ups y humor mexicano: divertido pero educativo.',w:'juegos/ha-lugar/',i:'img/ha-lugar.webp'},
- {n:'Linaje',v:1,c:'#2a9d4b',p:'Web y Android · Godot',d:'Evolución de especies en pixel art: empiezas como célula en el mar y llegas a la tierra, la tribu, las naciones y el espacio. Lo que haces decide en qué te conviertes. Versión 0.8: el espacio trae guías, minijuegos y regatear en el mercado.',a:'descargar/apk/Linaje.apk',w:'juegos/linaje/',i:'img/linaje.webp'},
- {n:'Casi nada',c:'#33553d',p:'Web · Pixel art · Historia',d:'Una historia corta y grotesca sobre la soledad en el trabajo. Decides una sola vez cómo vivir: ser de piedra, tenerlo todo o casi nada. Después solo vives noventa días: caminas, contestas correos, haces mole con tu mamá. Al final ves en cámara rápida las otras dos vidas.',w:'juegos/casi-nada/',i:'img/casi-nada.webp'},
- {n:'La taquería',v:1,c:'#ff4fa3',p:'Web y Android · Godot · Pixel art',d:'Tycoon de taquerías con el mapa real de la CDMX: empiezas con el puesto de Doña Chela en Iztapalapa y llegas a Polanco. Contratas taqueros, armas el menú, decides precio y carne, aguantas a los rivales y tus gerentes venden aunque cierres el juego. Con voces, casa de Infonavit, coches y arrancones.',a:'descargar/apk/LaTaqueria.apk',w:'juegos/taqueria/',i:'img/taqueria.webp'},
- {n:'La taquería 3D',c:'#dd0077',p:'Web y Android · Three.js · 3D',d:'El puesto de Doña Chela, ahora en 3D: mueve la cámara, ve girar el trompo y atiende la fila en las 11 colonias. Contratas taqueros, mejoras el puesto y decides precio y carne. Tiene su propia partida, aparte de la versión en pixel art.',a:'descargar/apk/LaTaqueria3D.apk',w:'juegos/taqueria-3d/',i:'img/taqueria-3d.webp'}
+ {n:'Última Fogata',v:2,c:'#ff7a00',p:'Web y Android · Godot',d:'Supervivencia zombie en pixel art: juntas recursos, construyes tu refugio y lo defiendes de noche. Armas que se rompen, objetos escondidos al azar, perks y multijugador en red local y por internet.',a:'descargar/apk/UltimaFogata.apk',w:'juegos/ultima-fogata/',i:'img/ultima-fogata.webp',m:'clips/ultima-fogata.mp4'},
+ {n:'Ha lugar',c:'#1d4ed8',p:'Web · Android y PC',d:'Duelo de preguntas reales de Derecho en un juzgado, con un profesor como host. Pixel art, power-ups y humor mexicano: divertido pero educativo.',w:'juegos/ha-lugar/',i:'img/ha-lugar.webp',m:'clips/ha-lugar.mp4'},
+ {n:'Linaje',v:3,c:'#2a9d4b',p:'Web y Android · Godot',d:'Evolución de especies en pixel art: empiezas como célula en el mar y llegas a la tierra, la tribu, las naciones y el espacio. Lo que haces decide en qué te conviertes. Versión 0.8: el espacio trae guías, minijuegos y regatear en el mercado.',a:'descargar/apk/Linaje.apk',w:'juegos/linaje/',i:'img/linaje.webp',m:'clips/linaje.mp4'},
+ {n:'Casi nada',c:'#33553d',p:'Web · Pixel art · Historia',d:'Una historia corta y grotesca sobre la soledad en el trabajo. Decides una sola vez cómo vivir: ser de piedra, tenerlo todo o casi nada. Después solo vives noventa días: caminas, contestas correos, haces mole con tu mamá. Al final ves en cámara rápida las otras dos vidas.',w:'juegos/casi-nada/',i:'img/casi-nada.webp',m:'clips/casi-nada.mp4'},
+ {n:'La taquería 3D',v:1,c:'#dd0077',p:'Web y Android · Three.js · 3D',d:'El puesto de Doña Chela en 3D: mueve la cámara, ve girar el trompo y atiende la fila en las 11 colonias. Contratas taqueros, mejoras el puesto y decides precio y carne.',a:'descargar/apk/LaTaqueria3D.apk',w:'juegos/taqueria-3d/',i:'img/taqueria-3d.webp',m:'clips/taqueria-3d.mp4'}
 ];
 const APPS=[
- {n:'Teixnematli',v:1,c:'#1d4ed8',k:'estudio',p:'Android',s:'En prueba en Google Play',d:'Apuntes conectados por materia, como un mapa: notas enlazadas, imágenes y tarjetas de repaso.',w:'teixnematli/index.html',i:'img/teixnematli.webp'},
+ {n:'Teixnematli',v:4,c:'#1d4ed8',k:'estudio',p:'Android',s:'En prueba en Google Play',d:'Apuntes conectados por materia, como un mapa: notas enlazadas, imágenes y tarjetas de repaso.',w:'teixnematli/index.html',i:'img/teixnematli.webp',g:'img/teixnematli-ancha.webp'},
  {n:'Amoxcalli',c:'#7b5cff',k:'estudio',p:'Android',d:'«Casa de los libros» en náhuatl. Tu biblioteca de EPUB, PDF y videos, sin anuncios ni cuentas: pasas página con las teclas de volumen, eliges el estilo del cambio de hoja (deslizar, hoja que gira o fundido), lees PDF página por página y la portada crece hasta volverse el libro.',i:'img/amoxcalli.webp'},
  {n:'Memo',c:'#e63946',k:'musica',p:'Web y Android',d:'Memoriza letras de canciones con repaso activo: oculta palabras, deja solo las primeras letras, tarjetas de repaso y modo escenario. Ahora con look de escenario retro, 4 minijuegos de memoria (Arma el verso, Memorama, Palabra perdida y Ordena las líneas), XP y niveles de Aficionado a Leyenda, y un widget con tu verso del día.',a:'descargar/apk/Memo.apk',w:'apps/memo/',i:'img/memo-portada.webp'},
  {n:'Cuicacalli',c:'#ff7a00',k:'musica',p:'Android',d:'«Casa del canto» en náhuatl. Tu música sin anuncios ni internet: carpetas y playlists, letras sincronizadas, ecualizador y temporizador. Personalízala a tu gusto: temas con nombres en náhuatl, color libre, fondo vivo con la portada o una foto tuya, y portadas como disco que gira.',a:'descargar/apk/Cuicacalli.apk',i:'img/cuicacalli.webp'},
@@ -538,7 +594,7 @@ const APPS=[
  {n:'Rep',c:'#2a9d4b',k:'vida',p:'Web y Android',d:'Registra tus rutinas de calistenia y gym: más de 120 ejercicios animados, con las máquinas más usadas del gimnasio.',w:'apps/rep/',i:'img/rep.webp',a:'descargar/apk/Rep.apk'},
  {n:'Ahorro a golpes',c:'#ffb703',k:'vida',p:'Web',d:'Tus metas de ahorro son villanos de cómic: véncelos con XP, rachas y notificaciones.',w:'apps/ahorro-a-golpes/',i:'img/ahorro.webp'},
  {n:'Costup',c:'#ff4fa3',k:'taller',p:'Android · Sin internet',d:'Aprende costura: tutoriales, moldes según tus medidas, perfiles de medidas y trucos. Más de 50 diseños de mujer y hombre.',a:'descargar/apk/Costup.apk',i:'img/costup.webp'},
- {n:'HerreroApp',v:1,c:'#455a64',k:'taller',p:'Android',d:'Diseña tus propios muebles y estructuras de herrería minimalistas, con planos y cortes.',a:'descargar/apk/HerreroApp.apk',i:'img/herreroapp.webp'},
+ {n:'HerreroApp',v:5,c:'#455a64',k:'taller',p:'Android',d:'Diseña tus propios muebles y estructuras de herrería minimalistas, con planos y cortes.',a:'descargar/apk/HerreroApp.apk',i:'img/herreroapp.webp'},
  {n:'FotoShow',c:'#00a6c8',k:'foto',p:'Android',d:'Presenta tus fotos solas en el celular y ponles globos de cómic editables.',a:'descargar/apk/FotoShow.apk',i:'img/fotoshow.webp'}
 ];
 
@@ -629,7 +685,13 @@ const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const hover=matchMedia('(hover:hover)').matches;
 const TODO=[...JUEGOS.map(x=>[x,1]),...APPS.map(x=>[x,0])];
 const G=window.gsap&&window.ScrollTrigger?gsap:null;if(G)G.registerPlugin(ScrollTrigger);
-const chico=matchMedia('(max-width:900px)'),T0=root.classList.contains('visto')||calm?0:.75;
+const chico=matchMedia('(max-width:900px)');
+const WA='https://wa.me/525658105056?text=';
+/* Dirección de la ficha de cada proyecto: p/ultima-fogata/ (las crea herramientas/fichas.mjs) */
+const slug=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const lee=k=>{try{return localStorage.getItem(k)}catch(e){return null}},guarda=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+/* Clips: no se bajan si el teléfono ahorra datos, si pidió menos movimiento o si los pausaron con el botón */
+const ahorro=!!navigator.connection?.saveData,cine=!calm&&!ahorro;let quieto=lee('quieto')==='1';
 
 /* ---- Tema: oscuro de entrada; el botón del menú cambia a claro y se recuerda ---- */
 const tb=$('tema'),ponTema=c=>{c?root.dataset.tema='claro':delete root.dataset.tema;tb.setAttribute('aria-label',c?'Cambiar a tema oscuro':'Cambiar a tema claro');$('tc').content=c?'#ffffff':'#000000'};
@@ -659,34 +721,39 @@ const luzPon=x=>{if(luzDe===x)return;luzDe=x;const sig=capas[capa^=1];
 const acts=(x,j)=>{let h='';
  if(x.w)h+=`<button type="button" class="btn k" data-w="${esc(x.w)}" data-n="${esc(x.n)}">${j?'Jugar aquí':'Usar aquí'}</button>`;
  if(x.a)h+=`<a class="btn${x.w?'':' k'}" href="${esc(x.a)}">Descargar APK</a>`;
- return h?`<div class="acts">${h}</div>`:'<p class="soon">Próximamente</p>'};
+ return `<div class="acts">${h||'<p class="soon">Próximamente</p>'}<a class="tx" href="p/${slug(x.n)}/" aria-label="Ver más de ${esc(x.n)}">Ver más</a></div>`};
 const cov=(x,j)=>{
  const dentro=(x.i?`<img src="${esc(x.i)}" alt="${x.w?'':'Captura de '+esc(x.n)}" loading="lazy" decoding="async">`:`<span class="word" aria-hidden="true">${esc(x.n.split(' ')[0])}</span>`)+(x.w?`<span class="here glass frost">${j?'Se juega aquí':'Se usa aquí'}</span>`:'');
- return x.w?`<button type="button" class="cov" style="--c:${esc(x.c)}" data-w="${esc(x.w)}" data-n="${esc(x.n)}" aria-label="${j?'Jugar':'Usar'} ${esc(x.n)} aquí">${dentro}</button>`:`<div class="cov" style="--c:${esc(x.c)}">${dentro}</div>`};
+ return x.w?`<button type="button" class="cov" style="--c:${esc(x.c)}" data-w="${esc(x.w)}" data-n="${esc(x.n)}" aria-label="${j?'Se juega aquí':'Se usa aquí'}: ${esc(x.n)}">${dentro}</button>`:`<div class="cov" style="--c:${esc(x.c)}">${dentro}</div>`};
 const tier=x=>x.s==='En diseño'?'idea':'play';
-const card=j=>(x,n)=>`<article class="card glass rv" data-p="${TODO.findIndex(t=>t[0]===x)}"${x.k?` data-k="${esc(x.k)}" style="view-transition-name:app${n}"`:''}>${cov(x,j)}<div class="bd"><h3>${esc(x.n)}</h3><p class="meta">${esc(x.p)}. ${esc(x.s||'En desarrollo')}.</p><p class="d">${esc(x.d)}</p>${acts(x,j)}</div></article>`;
+const card=j=>(x,n)=>`<article class="card glass rv" data-p="${TODO.findIndex(t=>t[0]===x)}"${x.k?` data-k="${esc(x.k)}" style="view-transition-name:app${n}"`:''}>${cov(x,j)}<div class="bd"><h3><a href="p/${slug(x.n)}/">${esc(x.n)}</a></h3><p class="meta">${esc(x.p)}. ${esc(x.s||'En desarrollo')}.</p><p class="d">${esc(x.d)}</p>${acts(x,j)}</div></article>`;
 const jugables=JUEGOS.filter(x=>tier(x)==='play').sort((a,b)=>!!b.w-!!a.w),ideas=JUEGOS.filter(x=>tier(x)==='idea');
 $('lj-play').innerHTML=jugables.map(card(1)).join('');
 $('lj-idea').innerHTML=ideas.map(x=>`<li${x.i?' class="con"':''}>${x.i?`<img src="${esc(x.i)}" alt="" loading="lazy" decoding="async">`:''}<strong>${esc(x.n)}</strong><p>${esc(x.d)}</p><span>${esc(x.p)}</span></li>`).join('');
 $('lj-idea').hidden=$('lj-sub').hidden=!ideas.length;
 $('la').innerHTML=APPS.map(card(0)).join('');
+/* La primera fila se agranda según cuántas tarjetas hay, para que la última no quede con huecos */
+const acomoda=el=>{const v=[...el.children].filter(c=>!c.hidden),r=v.length%3;v.forEach((c,i)=>{c.classList.toggle('g',r===1&&i===0);c.classList.toggle('m',r===2&&i<2)})};
+acomoda($('lj-play'));acomoda($('la'));
+$('sh-j').dataset.n=`${JUEGOS.length} juegos`;$('sh-a').dataset.n=`${APPS.length} apps`;
+/* Al abrir una ficha, la captura de esa tarjeta es la que viaja a la otra página */
+{const limpia=()=>{document.querySelectorAll('.cov').forEach(c=>{c.style.viewTransitionName=''});$('lienzo').style.viewTransitionName=''};
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="p/"]');if(!a)return;limpia();const t=a.closest('.card')?.querySelector('.cov')||(a.closest('.fx')?$('lienzo'):null);if(t)t.style.viewTransitionName='portada'});
+/* Al regresar de una ficha, su portada vuelve a la tarjeta */
+addEventListener('pagereveal',e=>{if(!e.viewTransition)return;const m=(window.navigation?.activation?.from?.url||'').match(/\/p\/([^/]+)\//),i=m?TODO.findIndex(([x])=>slug(x.n)===m[1]):-1,c=document.querySelector(`.card[data-p="${i}"] .cov`);if(!c)return;limpia();c.style.viewTransitionName='portada';e.viewTransition.finished.finally(limpia)});
+addEventListener('pageshow',e=>{if(e.persisted&&!window.navigation)limpia()})}
 /* Capturas: las verticales (de celular) se acomodan distinto que las horizontales */
 const mide=(img,x)=>{const ok=()=>{img.classList.toggle('tall',img.naturalHeight>img.naturalWidth);muestra(x,img)};img.complete&&img.naturalWidth?ok():img.addEventListener('load',ok,{once:true})};
 document.querySelectorAll('.card').forEach(c=>{const x=TODO[c.dataset.p][0],img=c.querySelector('.cov img');if(img)mide(img,x)});
-/* «Leer más» solo donde la descripción no cabe en tres renglones */
-const masTexto=()=>document.querySelectorAll('.card:not(.open) .d').forEach(d=>{const sobra=d.scrollHeight>d.clientHeight+2,b=d.nextElementSibling;
- if(sobra&&!b.classList.contains('mas'))d.insertAdjacentHTML('afterend','<button type="button" class="mas" aria-expanded="false">Leer más</button>');
- else if(!sobra&&b.classList.contains('mas'))b.remove()});
-document.addEventListener('click',e=>{const b=e.target.closest('.mas');if(!b)return;const on=b.closest('.card').classList.toggle('open');b.textContent=on?'Leer menos':'Leer más';b.setAttribute('aria-expanded',on)});
-(document.fonts?document.fonts.ready:Promise.resolve()).then(masTexto);let rz=0;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(masTexto,200)});
+/* Clips de las tarjetas: con mouse, al pasar encima; en celular, la tarjeta que queda al centro */
+const mueve=(c,on)=>{const x=TODO[c.dataset.p][0];if(!x.m||!cine)return;let v=c.querySelector('.cov video');
+ if(on&&!quieto){if(!v){v=document.createElement('video');v.muted=v.loop=v.playsInline=true;v.src=x.m;v.tabIndex=-1;v.setAttribute('aria-hidden','true');v.addEventListener('playing',()=>v.classList.add('on'));c.querySelector('.cov img').after(v)}v.play().catch(()=>{})}
+ else if(v){v.pause();v.classList.remove('on')}};
+if(hover)document.querySelectorAll('.card').forEach(c=>{c.addEventListener('pointerenter',()=>mueve(c,1));c.addEventListener('pointerleave',()=>mueve(c,0));c.addEventListener('focusin',()=>mueve(c,1));c.addEventListener('focusout',()=>mueve(c,0))});
+else if('IntersectionObserver' in window){const o=new IntersectionObserver(es=>es.forEach(e=>mueve(e.target,e.isIntersecting)),{rootMargin:'-40% 0px -40% 0px'});document.querySelectorAll('.card').forEach(c=>o.observe(c))}
 
 /* ---- Nombre: las letras se enfocan una por una ---- */
 {let i=0;$('nombre').setAttribute('aria-label','René Salas');$('nombre').querySelectorAll('span').forEach(s=>{s.setAttribute('aria-hidden','true');s.innerHTML=[...s.textContent].map(c=>`<b style="--i:${i++}">${esc(c)}</b>`).join('')})}
-
-/* ---- Portada: números que cuentan lo que hay en la página ---- */
-{const nums=$('nums'),nf=FOTOS.reduce((t,a)=>t+[].concat(a.f).length,0);
- nums.innerHTML=[[APPS.length,'Apps'],[JUEGOS.length,'Juegos'],[nf,'Fotos']].map(([n,t])=>`<li><b>${n}</b><span>${t}</span></li>`).join('');nums.hidden=false;
- if(G&&!calm)nums.querySelectorAll('b').forEach((b,i)=>{const n=+b.textContent,o={v:0};b.textContent='0';gsap.to(o,{v:n,duration:1.5,delay:T0+.7+i*.14,ease:'power2.out',onUpdate:()=>{b.textContent=Math.round(o.v)}})})}
 
 /* ---- Cinta de palabras: se mueve con el scroll, no sola ---- */
 {const t=$('tick'),fila=['Apps','Juegos','Música','Fotografía','Hecho con IA'].map(esc).join('<em>/</em>')+'<em>/</em>';
@@ -710,64 +777,72 @@ document.addEventListener('click',e=>{const b=e.target.closest('.mas');if(!b)ret
 
 /* ---- Ventana para jugar o usar ---- */
 const vis=$('vis'),vfr=$('vfr');
-const pausa=()=>root.classList.toggle('enc',vis.open);
+const pausa=()=>{root.classList.toggle('enc',vis.open);lienzo.visible(!vis.open&&enEscena)};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(!b)return;
  $('vt').textContent=b.dataset.n;vfr.title=b.dataset.n;vfr.src=b.dataset.w;$('vfull').href=b.dataset.w;vis.showModal();pausa();vfr.focus()});
 $('vcerrar').addEventListener('click',()=>vis.close());
 vis.addEventListener('close',()=>{vfr.src='about:blank';pausa()});
 
-/* ---- Vitrina: scroll a pantalla completa (versión en JS normal del componente FullScreenScrollFX).
-        Entran solo los favoritos: los que tienen v:1 y captura (i). Al bajar cambia de proyecto;
-        tocar un nombre de la lista te lleva a ese. ---- */
-const SHOW=TODO.filter(([x])=>x.v&&x.i),N=SHOW.length,FXD=calm?0:.7;
-let fi=-1,enPortada=true,fxST=null;
-const fxsec=$('fxsec'),fxl=$('fxl'),fxr=$('fxr'),fxc=$('fxc');
+/* ---- Escena: un lienzo detrás de la portada y la vitrina ----
+   En la portada los favoritos pasan de fondo en píxeles grandes (la lente los deja ver nítidos).
+   Al bajar, los píxeles se enfocan hasta que el proyecto queda claro en la vitrina.
+   En la vitrina cada pantalla de scroll es un proyecto; tocar un nombre de la lista te lleva a ese. */
+const SHOW=TODO.filter(([x])=>x.v&&x.i).sort((a,b)=>a[0].v-b[0].v),N=SHOW.length,FXD=calm?0:.6;
+const lienzo=Enfoque($('lienzo'),{calma:!cine}),fxsec=$('fxsec'),fxl=$('fxl'),fxc=$('fxc'),fxcel=$('fxcel');
+let fi=-1,hi=0,enPantalla=-1,enPortada=true,enEscena=true,arriba=true,fxST=null,bajado=0;
+const GRANO=()=>chico.matches?4.4:5;
 const palabras=t=>t.split(/\s+/).filter(Boolean).map(w=>`<span class="fx-m"><span class="fx-w">${esc(w)}</span></span>`).join(' ');
+const jugar=(x,j)=>x.w?`<button type="button" class="btn k" data-w="${esc(x.w)}" data-n="${esc(x.n)}">${j?'Jugar aquí':'Usar aquí'}</button>`:'';
+/* Un proyecto de celular sin captura ancha se ve como teléfono, con sus píxeles grandes de fondo */
+const deCel=x=>x.alto&&!x.g;
+const grano=()=>{const x=SHOW[Math.max(0,enPantalla)]?.[0];lienzo.nivel(arriba?GRANO()*(1-bajado):x&&deCel(x)?5:0);lienzo.lente(arriba?1-Math.min(1,bajado*2.4):0)};
+const proyecta=i=>{if(i===enPantalla)return;enPantalla=i;const [x]=SHOW[i];
+ lienzo.pon({img:x.g||x.i,clip:x.m});if(N>1){const y=SHOW[(i+1)%N][0];setTimeout(()=>lienzo.pide({img:y.g||y.i,clip:y.m}),1200)}
+ if(enPortada)luzPon(x);grano()};
+const PAUSA=()=>`<button type="button" class="btn ic" id="quieto" aria-label="${quieto?'Reanudar movimiento':'Pausar movimiento'}"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">${quieto?'<path d="M8 5.5v13l10.5-6.5z"/>':'<path d="M7 5.5h3.6v13H7zM13.4 5.5H17v13h-3.6z"/>'}</svg></button>`;
+const portada=i=>{hi=i;const [x,j]=SHOW[i];$('ahn').textContent=x.n;$('aha').innerHTML=(jugar(x,j)||`<a class="btn k" href="p/${slug(x.n)}/">Ver más</a>`)+(cine?PAUSA():'');proyecta(i)};
 if(N&&G){
- fxsec.style.height=`calc(100vh + ${N-1} * 80vh)`;
- $('fxbgs').innerHTML=SHOW.map(([x],i)=>`<div class="fx-bg" style="--c:${esc(x.c)}"><img class="fondo" src="${esc(x.i)}" alt="" decoding="async"${i>1?' loading="lazy"':''}></div>`).join('');
+ fxsec.style.height=`calc(100lvh + ${N-1} * 85vh)`;
  fxl.innerHTML=SHOW.map(([x],i)=>`<button type="button" class="fx-item" data-fx="${i}">${esc(x.n)}</button>`).join('');
- fxr.innerHTML=SHOW.map(([x,j])=>`<span class="fx-item">${j?'Juego':'App'} · ${esc(x.p.split(' · ')[0])}</span>`).join('');
  fxc.innerHTML=SHOW.map(([x])=>`<h3 class="fx-t">${palabras(x.n)}</h3>`).join('');
- $('fxt').textContent=String(N).padStart(2,'0');
- var bgs=[...$('fxbgs').children],tits=[...fxc.children],lis=[...fxl.children],ris=[...fxr.children];
- /* Capturas de celular (verticales): fondo desenfocado y el celular al centro */
- bgs.forEach((b,i)=>{const img=b.querySelector('img'),x=SHOW[i][0];const ok=()=>{if(img.naturalHeight>img.naturalWidth&&!b.classList.contains('tall')){b.classList.add('tall');b.insertAdjacentHTML('beforeend',`<img class="cel" src="${esc(x.i)}" alt="" decoding="async">`)}muestra(x,img)};img.complete&&img.naturalWidth?ok():img.addEventListener('load',ok,{once:true})});
- /* Las listas de los lados se recorren para dejar el proyecto activo al centro */
- const centra=(tr,items,i,anim)=>{const it=items[i];if(!it)return;const y=tr.parentElement.clientHeight/2-(it.offsetTop-items[0].offsetTop+it.offsetHeight/2);anim&&FXD?gsap.to(tr,{y,duration:FXD*.9,ease:'power3.out',overwrite:true}):gsap.set(tr,{y})};
- const centraTodo=anim=>{centra(fxl,lis,fi,anim);centra(fxr,ris,fi,anim)};
+ var tits=[...fxc.children],lis=[...fxl.children];
+ /* Saber cuáles capturas son de celular y sacar los colores de cada una */
+ SHOW.forEach(([x])=>{const im=new Image();im.onload=()=>{x.alto=im.naturalHeight>im.naturalWidth;muestra(x,im);if(SHOW[fi]?.[0]===x)celular(x);grano()};im.src=x.i});
+ const celular=x=>{const on=deCel(x);$('fxfix').classList.toggle('concel',on);if(on){fxcel.hidden=false;if(fxcel.getAttribute('src')!==x.i)fxcel.src=x.i;fxcel.classList.add('on');gsap.fromTo(fxcel,{opacity:0,y:60,rotate:4},{opacity:1,y:0,rotate:0,duration:FXD*1.4,ease:'power3.out',overwrite:true})}
+  else if(fxcel.classList.contains('on'))gsap.to(fxcel,{opacity:0,y:-40,duration:FXD*.5,ease:'power2.in',overwrite:true,onComplete:()=>fxcel.classList.remove('on')})};
  const fxGo=to=>{if(to===fi)return;const from=fi,down=to>from,[x,j]=SHOW[to];fi=to;
-  const nb=bgs[to],ob=bgs[from],nt=tits[to],ot=tits[from];
-  gsap.killTweensOf([nb,nt.querySelectorAll('.fx-w')]);
-  nb.classList.add('on');nb.style.zIndex=2;
-  gsap.fromTo(nb,{opacity:0,scale:1.04,yPercent:down?1:-1},{opacity:1,scale:1,yPercent:0,duration:FXD,ease:'power2.out'});
-  if(ob){ob.style.zIndex=1;gsap.to(ob,{opacity:0,yPercent:down?-4:4,duration:FXD,ease:'power2.out',onComplete:()=>{if(fi!==from)ob.classList.remove('on')}})}
-  const cel=nb.querySelector('.cel');if(cel&&FXD)gsap.fromTo(cel,{y:down?70:-70,rotate:down?5:-5},{y:0,rotate:0,duration:FXD*1.4,ease:'power3.out',overwrite:true});
-  nt.classList.add('on');
-  gsap.fromTo(nt.querySelectorAll('.fx-w'),{yPercent:down?110:-110,opacity:0},{yPercent:0,opacity:1,duration:FXD,stagger:FXD?.05:0,ease:'power3.out'});
-  if(ot){const ow=ot.querySelectorAll('.fx-w');gsap.killTweensOf(ow);gsap.to(ow,{yPercent:down?-110:110,opacity:0,duration:FXD*.6,stagger:FXD?.03:0,ease:'power3.out',onComplete:()=>{if(fi!==from)ot.classList.remove('on')}})}
+  const nt=tits[to],ot=tits[from];
+  $('fxfix').style.setProperty('--c',x.c);
+  if(!arriba||bajado>.42)proyecta(to);
+  celular(x);
+  nt.classList.add('on');gsap.killTweensOf(nt.querySelectorAll('.fx-w'));
+  gsap.fromTo(nt.querySelectorAll('.fx-w'),{yPercent:down?112:-112},{yPercent:0,duration:FXD,stagger:FXD?.05:0,ease:'power3.out'});
+  if(ot){const ow=ot.querySelectorAll('.fx-w');gsap.killTweensOf(ow);gsap.to(ow,{yPercent:down?-112:112,duration:FXD*.6,ease:'power3.in',onComplete:()=>{if(fi!==from)ot.classList.remove('on')}})}
   lis.forEach((b,i)=>{b.classList.toggle('on',i===to);i===to?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current')});
-  ris.forEach((b,i)=>b.classList.toggle('on',i===to));
   if(chico.matches){const sc=fxl.parentElement,b=lis[to];sc.scrollTo({left:b.offsetLeft-(sc.clientWidth-b.offsetWidth)/2,behavior:calm||from<0?'auto':'smooth'})}
-  centraTodo(from>=0);
   $('fxk').textContent=(j?'Juego':'App')+' · '+x.p;
   $('fxd').textContent=x.d;
-  $('fxa').innerHTML=(x.w?`<button type="button" class="btn k" data-w="${esc(x.w)}" data-n="${esc(x.n)}">${j?'Jugar aquí':'Usar aquí'}</button>`:'')+(x.a?`<a class="btn${x.w?'':' k'}" href="${esc(x.a)}">Descargar APK</a>`:'')+`<a class="btn" href="#${j?'juegos':'apps'}">Ver ${j?'juegos':'apps'}</a>`;
-  $('fxn').textContent=String(to+1).padStart(2,'0');
-  $('fxb').style.width=(N>1?to/(N-1)*100:100)+'%';
-  if(enPortada)luzPon(x);
-  if(from>=0&&window.sonido)window.sonido('pasar')};
+  $('fxa').innerHTML=jugar(x,j)+(x.a?`<a class="btn${x.w?'':' k'}" href="${esc(x.a)}">Descargar APK</a>`:'')+`<a class="fx-mas" href="p/${slug(x.n)}/">Ver más</a>`;
+  if(from>=0&&!arriba&&window.sonido)window.sonido('pasar')};
  fxST=ScrollTrigger.create({trigger:fxsec,start:'top top',end:'bottom bottom',onUpdate:t=>fxGo(Math.min(N-1,Math.floor(t.progress*N)))});
- fxGo(0);
+ /* De la portada a la vitrina: el scroll enfoca los píxeles */
+ ScrollTrigger.create({trigger:'#top',start:'top top',endTrigger:fxsec,end:'top top',
+  onUpdate:t=>{bajado=Math.min(1,t.progress*1.08);arriba=t.progress<1;if(bajado>.42&&enPantalla!==Math.max(0,fi))proyecta(Math.max(0,fi));else if(bajado<.2&&enPantalla!==hi)proyecta(hi);$('fxfix').style.setProperty('--velo',Math.max(0,(t.progress-.93)/.07).toFixed(3));grano()}});
+ portada(0);fxGo(0);$('ahora').hidden=false;
  fxl.addEventListener('click',e=>{const b=e.target.closest('[data-fx]');if(!b)return;const i=+b.dataset.fx;fxGo(i);scrollTo({top:fxST.start+(i+.5)/N*(fxST.end-fxST.start),behavior:calm?'auto':'smooth'})});
- let fr=0;addEventListener('resize',()=>{clearTimeout(fr);fr=setTimeout(()=>centraTodo(false),150)});
- (document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{centraTodo(false);ScrollTrigger.refresh()});
+ (document.fonts?document.fonts.ready:Promise.resolve()).then(()=>ScrollTrigger.refresh());
+ /* En la portada pasa al siguiente favorito cada 8 segundos, si nadie lo pausó */
+ setInterval(()=>{if(cine&&!quieto&&N>1&&bajado<.15&&arriba&&!document.hidden&&!document.querySelector('dialog[open]')&&!$('ahora').contains(document.activeElement)&&!$('ahora').matches(':hover'))portada((hi+1)%N)},8000);
+ $('aha').addEventListener('click',e=>{if(!e.target.closest('#quieto'))return;quieto=!quieto;guarda('quieto',quieto?'1':'0');lienzo.pausa(quieto);$('quieto').outerHTML=PAUSA();$('quieto').focus();if(quieto)document.querySelectorAll('.card').forEach(c=>mueve(c,0))});
+ $('top').addEventListener('pointermove',e=>lienzo.mira(e.clientX,e.clientY));$('top').addEventListener('pointerdown',e=>lienzo.mira(e.clientX,e.clientY));
+ if(quieto)lienzo.pausa(true);
+ if('IntersectionObserver' in window)new IntersectionObserver(es=>{enEscena=es[es.length-1].isIntersecting;lienzo.visible(enEscena&&!vis.open)}).observe($('escena'));
 }else $('vitrina').hidden=true;
 
 /* ---- Filtro de apps ---- */
 const fb=[...$('filt').querySelectorAll('button')];
 fb.forEach(b=>b.addEventListener('click',()=>{const f=b.dataset.f;
- const go=()=>{fb.forEach(o=>o.setAttribute('aria-pressed',String(o===b)));$('la').querySelectorAll('.card').forEach(c=>{c.hidden=!!f&&c.dataset.k!==f;c.classList.remove('rv','in')});masTexto()};
+ const go=()=>{fb.forEach(o=>o.setAttribute('aria-pressed',String(o===b)));$('la').querySelectorAll('.card').forEach(c=>{c.hidden=!!f&&c.dataset.k!==f;c.classList.remove('rv','in')});acomoda($('la'))};
  if(!calm&&document.startViewTransition)document.startViewTransition(go);else go()}));
 
 /* ---- Entradas al bajar ---- */
@@ -783,11 +858,11 @@ const centra=a=>{if(lks.scrollWidth<=lks.clientWidth)return;const r=a.getBoundin
 if('IntersectionObserver' in window){
  const so=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;ln.forEach(a=>{const on=a.hash==='#'+e.target.id;if(on){if(!a.hasAttribute('aria-current')){a.setAttribute('aria-current','true');if(a.parentElement===lks)centra(a)}}else a.removeAttribute('aria-current')})}),{rootMargin:'-45% 0px -50% 0px'});
  ln.forEach(a=>{const s=document.querySelector(a.hash);if(s)so.observe(s)});
- so.observe($('top'));
+ so.observe($('top'));so.observe($('vitrina'));
 
  /* La luz de fondo sigue a lo que queda al centro de la pantalla: en la portada, la vitrina; en juegos y apps, la tarjeta;
     en lo demás vuelve a blanco y negro. */
- const vivos=new Set(),po=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?vivos.add(e.target):vivos.delete(e.target));enPortada=vivos.size>0;if(enPortada&&fi>=0)luzPon(SHOW[fi][0])},{rootMargin:'-45% 0px -45% 0px'});
+ const vivos=new Set(),po=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?vivos.add(e.target):vivos.delete(e.target));enPortada=vivos.size>0;if(enPortada&&enPantalla>=0)luzPon(SHOW[enPantalla][0])},{rootMargin:'-45% 0px -45% 0px'});
  po.observe($('top'));po.observe($('vitrina'));
  const centro=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting||enPortada)return;const p=e.target.dataset.p;luzPon(p!==undefined?TODO[p][0]:e.target.id==='musica'?genLuz:null)}),{rootMargin:'-46% 0px -46% 0px'});
  document.querySelectorAll('.card,#lj-idea,#musica,#foto,#contacto').forEach(el=>centro.observe(el));
@@ -806,28 +881,53 @@ const GEN=[{k:'rock',n:'Rock',c:'#e63946',t:'Guitarras arriba y a todo volumen.'
 const gen=$('gen'),frase=$('frase');
 gen.innerHTML=GEN.map(g=>`<button type="button" aria-pressed="false" data-g="${g.k}">${esc(g.n)}</button>`).join('');
 gen.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const g=GEN[[...gen.children].indexOf(b)];
- [...gen.children].forEach(o=>o.setAttribute('aria-pressed',String(o===b)));frase.textContent=g.t;genLuz=g;luzPon(g);const q=$('eq');q.style.setProperty('--gc',g.c);if(!calm){q.classList.remove('toca');void q.offsetWidth;q.classList.add('toca')}
+ [...gen.children].forEach(o=>o.setAttribute('aria-pressed',String(o===b)));frase.textContent=g.t;$('wam').href=WA+encodeURIComponent(`Hola René, vi tu página y quiero que cantes en mi evento. Me gusta: ${g.n.toLowerCase()}.`);genLuz=g;luzPon(g);const q=$('eq');q.style.setProperty('--gc',g.c);if(!calm){q.classList.remove('toca');void q.offsetWidth;q.classList.add('toca')}
  if(!calm){frase.classList.remove('cambia');void frase.offsetWidth;frase.classList.add('cambia')}});
 
 /* ---- Fotos: tira de álbumes y visor ---- */
-const lb=$('lb');let set=[],at=0;
-const show=i=>{at=(i+set.length)%set.length;const p=set[at];$('lbi').src=p.f;$('lbi').alt=p.t||'Foto de René Salas';$('lbt').textContent=p.t||'';$('lbk').textContent=p.n>1?`${p.j} de ${p.n}`:'';$('lbp').hidden=$('lbn').hidden=set.length<2};
-const openLb=(s,i)=>{set=s;show(i);lb.showModal()};
+const lb=$('lb'),lbi=$('lbi');let set=[],at=0;
+const show=i=>{at=(i+set.length)%set.length;const p=set[at];lbi.src=p.f;lbi.alt=p.t||'Foto de René Salas';$('lbt').textContent=p.t||'';$('lbk').textContent=p.n>1?`${p.j} de ${p.n}`:'';$('lbp').hidden=$('lbn').hidden=set.length<2;
+ /* La siguiente y la anterior se van bajando para que pasen sin espera */
+ [1,-1].forEach(d=>{const q=set[(at+d+set.length)%set.length];if(q)new Image().src=q.f})};
+/* La miniatura crece hasta volverse la foto grande */
+const openLb=(s,i,mini)=>{set=s;const abre=()=>{show(i);lb.showModal()};
+ if(calm||!mini||!document.startViewTransition){abre();return}
+ mini.style.viewTransitionName='foto';
+ const t=document.startViewTransition(async()=>{mini.style.viewTransitionName='';lbi.style.viewTransitionName='foto';abre();try{await Promise.race([lbi.decode(),new Promise(r=>setTimeout(r,350))])}catch(e){}});
+ t.finished.finally(()=>{lbi.style.viewTransitionName=''})};
 $('lbp').addEventListener('click',()=>show(at-1));$('lbn').addEventListener('click',()=>show(at+1));$('lbc').addEventListener('click',()=>lb.close());
 lb.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')show(at-1);if(e.key==='ArrowRight')show(at+1)});
 lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
+/* Deslizar con el dedo: la foto sigue al dedo y cambia al soltar */
+{let x0=0,on=0,dx=0;const suelta=()=>{if(!on)return;on=0;const w=innerWidth,ir=Math.abs(dx)>Math.min(90,w*.18)&&set.length>1?-Math.sign(dx):0;
+  if(!ir){lbi.style.transition='transform .2s';lbi.style.transform='';return}
+  if(calm){lbi.style.transform='';show(at+ir);return}
+  lbi.style.transition='transform .15s ease-in,opacity .15s';lbi.style.transform=`translateX(${-ir*w*.5}px)`;lbi.style.opacity=0;
+  setTimeout(()=>{show(at+ir);lbi.style.transition='none';lbi.style.transform=`translateX(${ir*60}px)`;void lbi.offsetWidth;lbi.style.transition='transform .2s ease-out,opacity .2s';lbi.style.transform='';lbi.style.opacity=''},150)};
+ lbi.addEventListener('pointerdown',e=>{if(!e.isPrimary||(visualViewport?.scale||1)>1.05)return;on=1;dx=0;x0=e.clientX;lbi.style.transition='none';lbi.setPointerCapture(e.pointerId)});
+ lbi.addEventListener('pointermove',e=>{if(!on)return;dx=e.clientX-x0;lbi.style.transform=`translateX(${dx}px)`});
+ lbi.addEventListener('pointerup',suelta);lbi.addEventListener('pointercancel',()=>{dx=0;suelta()})}
 const rollo=$('rollo');
 const ruta=x=>/[/.]/.test(x)?[x,x]:[`fotos/ig/${x}.webp`,`fotos/ig/min/${x}.webp`];
 const ALB=FOTOS.map(a=>({...a,f:[].concat(a.f).map(ruta)}));
 /* Las fotos toman color al pasar por el centro de la tira */
 const color='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('c',e.isIntersecting)),{root:rollo,rootMargin:'0px -24% 0px -24%'}):null;
-let fvis=ALB,plano=[];
+let fvis=ALB,plano=[],verHoja=false;
+/* Hoja de contactos: todas las fotos del filtro, chicas y juntas */
+const hoja=$('hoja'),fila='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('c',e.isIntersecting)),{rootMargin:'-36% 0px -36% 0px'}):null;
+const pintaHoja=()=>{fila?.disconnect();hoja.innerHTML=plano.map((p,i)=>`<button type="button" data-i="${i}" aria-label="Ver ${esc(p.t)}${p.n>1?`, foto ${p.j} de ${p.n}`:''}"><img src="${esc(p.m)}" alt="" loading="lazy" decoding="async"></button>`).join('');fila&&[...hoja.children].forEach(b=>fila.observe(b))};
+$('fver').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;verHoja=b.dataset.v==='hoja';[...$('fver').children].forEach(o=>o.setAttribute('aria-pressed',String(o===b)));
+ const go=()=>{rollo.hidden=verHoja;hoja.hidden=!verHoja;if(verHoja)pintaHoja();G&&ScrollTrigger.refresh()};
+ if(!calm&&document.startViewTransition)document.startViewTransition(go);else go()});
+hoja.addEventListener('click',e=>{const b=e.target.closest('button');if(b)openLb(plano,+b.dataset.i,b.querySelector('img'))});
 const pinta=()=>{
  plano=[];const ini=[];
- fvis.forEach(a=>{ini.push(plano.length);a.f.forEach(([f],j)=>plano.push({f,t:[a.t,a.l].filter(Boolean).join(', '),j:j+1,n:a.f.length}))});
+ fvis.forEach(a=>{ini.push(plano.length);a.f.forEach(([f,m],j)=>plano.push({f,m,t:[a.t,a.l].filter(Boolean).join(', '),j:j+1,n:a.f.length}))});
  color?.disconnect();
- rollo.innerHTML=fvis.map((a,i)=>`<button type="button" class="fr" data-i="${ini[i]}" aria-label="Ver ${a.f.length>1?a.f.length+' fotos':'foto'}: ${esc(a.t||'')}"><span class="ph"><img src="${esc(a.f[0][1])}" alt="" loading="lazy" decoding="async" draggable="false">${a.f.length>1?`<span class="num">${a.f.length} fotos</span>`:''}</span>${a.t?`<span class="pie">${esc(a.t)}${a.l?`<small>${esc(a.l)}</small>`:''}</span>`:''}</button>`).join('');
+ rollo.innerHTML=fvis.map((a,i)=>`<button type="button" class="fr" data-i="${ini[i]}" ${a.t?'':`aria-label="Ver ${a.f.length>1?a.f.length+' fotos':'foto'}"`}><span class="ph"><img src="${esc(a.f[0][1])}"${a.f[0][0]!==a.f[0][1]?` srcset="${esc(a.f[0][1])} 390w, ${esc(a.f[0][0])} 1050w" sizes="(max-width:900px) 208px, 26vw"`:''} alt="" loading="lazy" decoding="async" draggable="false">${a.f.length>1?`<span class="num">${a.f.length} fotos</span>`:''}</span>${a.t?`<span class="pie">${esc(a.t)}${a.l?`<small>${esc(a.l)}</small>`:''}</span>`:''}</button>`).join('');
+ if(verHoja)pintaHoja();
  rollo.scrollLeft=0;rollo.querySelectorAll('.fr').forEach(b=>color?color.observe(b):b.classList.add('c'));
+
  $('fcuenta').textContent=`${fvis.length} ${fvis.length===1?'álbum':'álbumes'}, ${plano.length} fotos.`};
 if(ALB.length){
  const temas=[...new Set(ALB.map(a=>a.k).filter(Boolean))],ff=$('ffilt');
@@ -836,17 +936,65 @@ if(ALB.length){
  pinta()}
 else{rollo.hidden=true;$('aviso').hidden=false}
 let mv=0;
-rollo.addEventListener('click',e=>{const b=e.target.closest('button.fr');if(b&&mv<6)openLb(plano,+b.dataset.i)});
+rollo.addEventListener('click',e=>{const b=e.target.closest('button.fr');if(b&&mv<6)openLb(plano,+b.dataset.i,b.querySelector('img'))});
 {let x0=0,s0=0,on=0;rollo.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;on=1;mv=0;x0=e.clientX;s0=rollo.scrollLeft});
  addEventListener('pointermove',e=>{if(!on)return;mv=Math.abs(e.clientX-x0);if(mv>5)rollo.classList.add('drag');rollo.scrollLeft=s0-(e.clientX-x0)});
  addEventListener('pointerup',()=>{on=0;rollo.classList.remove('drag')})}
 /* Los videos no se descargan hasta que alguien les da reproducir */
 if(MUSICA_VIDEOS.length){const v=$('vids');v.hidden=false;v.innerHTML=MUSICA_VIDEOS.map(x=>`<figure class="vid glass${x.w?' an':''}"><video controls playsinline preload="none"${x.p?` poster="${esc(x.p)}"`:''} src="${esc(x.f)}" aria-label="${esc('Video: '+x.t+(x.a?'. '+x.a:''))}"></video><figcaption><h3>${esc(x.t)}</h3>${x.d?`<p>${esc(x.d)}</p>`:''}</figcaption></figure>`).join('')}
+/* Mientras suena un video, la luz de fondo toma sus colores y late con la música, igual que el ecualizador */
+{const vs=[...document.querySelectorAll('#vids video')],amb=document.querySelector('.amb'),barras=[...$('eq').children],lz=document.createElement('canvas');lz.width=lz.height=6;const lg=lz.getContext('2d',{willReadFrequently:true});
+ let ctx=null,an=null,datos=null,sonando=null,raf=0,ult=0;const cables=new WeakMap();
+ const conecta=async v=>{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;ctx||=new AC();
+  /* Si el navegador no deja prender el audio, el video suena normal y solo no late */
+  try{await ctx.resume()}catch(e){}if(ctx.state!=='running'||cables.has(v))return;
+  try{const f=ctx.createMediaElementSource(v);if(!an){an=ctx.createAnalyser();an.fftSize=256;an.smoothingTimeConstant=.78;datos=new Uint8Array(an.frequencyBinCount);an.connect(ctx.destination)}f.connect(an);cables.set(v,f)}catch(e){}};
+ const late=t=>{raf=0;const v=sonando;if(!v||v.paused)return;
+  if(an&&!calm){an.getByteFrequencyData(datos);const cortes=[2,5,10,22,48];barras.forEach((b,i)=>{const a=i?cortes[i-1]:0;let x=0;for(let k=a;k<cortes[i];k++)x+=datos[k];b.style.setProperty('--n',(x/(cortes[i]-a)/255).toFixed(3))});
+   const bajo=(datos[1]+datos[2]+datos[3])/765;amb.style.transform=`scale(${(1+bajo*bajo*.16).toFixed(4)})`;amb.style.filter=`brightness(${(.8+bajo*.65).toFixed(3)})`}
+  if(t-ult>900){ult=t;try{lg.drawImage(v,0,0,6,6);const d=lg.getImageData(0,0,6,6).data,px=[];for(let i=0;i<d.length;i+=4){const [h,s,l]=hsl('#'+((1<<24)|(d[i]<<16)|(d[i+1]<<8)|d[i+2]).toString(16).slice(1));if(l>7)px.push([h,s,l])}
+   px.sort((a,b)=>b[1]*b[2]-a[1]*a[2]);if(px.length>3){const n=px.length;genLuz={pal:[0,2,Math.min(5,n-1),Math.min(9,n-1)].map(i=>px[i]).map(([h,s,l])=>`hsl(${h.toFixed(0)} ${Math.min(90,s).toFixed(0)}% ${Math.min(66,Math.max(30,l)).toFixed(0)}%)`)};luzPon(genLuz)}}catch(e){}}
+  raf=requestAnimationFrame(late)};
+ vs.forEach(v=>{v.addEventListener('play',()=>{vs.forEach(o=>o!==v&&o.pause());sonando=v;$('eq').classList.add('vivo');conecta(v);if(!raf)raf=requestAnimationFrame(late)});
+  const fin=()=>{if(sonando!==v)return;sonando=null;amb.style.transform=amb.style.filter='';$('eq').classList.remove('vivo');genLuz=null;luzPon(null)};v.addEventListener('pause',fin);v.addEventListener('ended',fin)});
+}
 if(MUSICA_FOTOS.length){const p=$('polas');p.hidden=false;p.innerHTML=MUSICA_FOTOS.map((x,i)=>`<button type="button" class="pola glass" data-i="${i}" aria-label="Ampliar foto${x.t?': '+esc(x.t):''}"><img src="${esc(x.f)}" alt="${esc(x.t||'René Salas cantando')}" loading="lazy" decoding="async">${esc(x.t||'')}</button>`).join('');p.addEventListener('click',e=>{const b=e.target.closest('.pola');if(b)openLb(MUSICA_FOTOS,+b.dataset.i)})}
+
+/* ---- Contacto: arma el mensaje de WhatsApp con lo que elijan ---- */
+{const Q=[['Cantante para un evento','Quiero que cantes en mi evento'],['Sesión de fotos','Quiero una sesión de fotos'],['Tus apps o juegos','Quiero hablarte de tus apps o juegos'],['Otra cosa','Quiero preguntarte algo']];
+ $('citaq').innerHTML=Q.map(([t],i)=>`<label><input type="radio" name="q" value="${i}"${i?'':' checked'}><span>${esc(t)}</span></label>`).join('');
+ const f=$('cita'),hoy=new Date();$('citaf').min=new Date(hoy-hoy.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+ const arma=()=>{const i=+f.elements.q.value,conCita=i<2,fe=$('citaf').value,lu=$('cital').value.trim().replace(/\s+/g,' ');
+  f.querySelector('.dos').hidden=!conCita;
+  const cuando=conCita&&fe?' el '+new Date(fe+'T12:00').toLocaleDateString('es-MX',{weekday:'long',day:'numeric',month:'long'}):'',donde=conCita&&lu?` en ${lu}`:'';
+  const m=`Hola René, vi tu página. ${Q[i][1]}${cuando}${donde}.`;$('citam').textContent=m;$('citaw').href=WA+encodeURIComponent(m)};
+ f.addEventListener('input',arma);f.addEventListener('submit',e=>{e.preventDefault();$('citaw').click()});arma()}
+
+/* ---- Buscador: juegos, apps, álbumes de fotos y secciones. Se abre con el botón, con / o con Ctrl+K ---- */
+{const bus=$('bus'),q=$('busq'),ul=$('busl'),no=$('busn'),lim=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+ const TODOS=[...TODO.map(([x,j])=>({n:x.n,s:x.p,t:j?'Juego':'App',c:x.c,i:x.i,k:lim(`${x.n} ${x.p} ${x.d} ${K[x.k]||''} ${j?'juego':'app'}`),go:()=>{location.href=`p/${slug(x.n)}/`}})),
+  ...MUSICA_VIDEOS.map((x,i)=>({n:x.t,s:x.d,t:'Video',i:x.p,k:lim(`${x.t} ${x.d} musica video cancion`),go:()=>{const v=document.querySelectorAll('#vids video')[i];v.scrollIntoView({behavior:calm?'auto':'smooth',block:'center'});v.focus({preventScroll:true})}})),
+  ...ALB.map(a=>({n:a.t,s:[FOTO_TEMAS[a.k],a.l].filter(Boolean).join(', '),t:a.f.length>1?`${a.f.length} fotos`:'Foto',i:a.f[0][1],k:lim(`${a.t} ${a.l||''} ${FOTO_TEMAS[a.k]||''} foto`),go:()=>openLb(a.f.map(([f],j)=>({f,t:[a.t,a.l].filter(Boolean).join(', '),j:j+1,n:a.f.length})),0)})),
+  {n:'Contratar a René',s:'Para cantar o para fotos',t:'Contacto',k:lim('contratar contacto whatsapp telefono evento cantante sesion precio'),go:()=>{$('contacto').scrollIntoView({behavior:calm?'auto':'smooth'})}}];
+ let vis=[],sel=0;
+ const marca=i=>{sel=i;[...ul.children].forEach((l,k)=>l.setAttribute('aria-selected',String(k===i)));const l=ul.children[i];if(l){q.setAttribute('aria-activedescendant',l.id);l.scrollIntoView({block:'nearest'})}else q.removeAttribute('aria-activedescendant')};
+ const lista=()=>{const p=lim(q.value.trim()).split(/\s+/).filter(Boolean);
+  vis=TODOS.map(x=>{if(!p.length)return [x,x.go&&TODO.some(([y])=>y.n===x.n)?1:0];if(!p.every(w=>x.k.includes(w)))return [x,0];const n=lim(x.n);return [x,n.startsWith(p[0])?4:n.includes(p[0])?3:1]}).filter(r=>r[1]).sort((a,b)=>b[1]-a[1]).slice(0,40).map(r=>r[0]);
+  ul.innerHTML=vis.map((x,i)=>`<li role="option" id="bo${i}" aria-selected="false" data-i="${i}"><i style="${x.c?`--c:${esc(x.c)};`:''}${x.i?`background-image:url('${esc(x.i)}')`:''}"></i><b>${esc(x.n)}${x.s?`<small>${esc(x.s)}</small>`:''}</b><span>${esc(x.t)}</span></li>`).join('');
+  ul.hidden=!vis.length;no.hidden=!!vis.length;no.textContent=vis.length?'':`No encontré «${q.value.trim()}». Prueba con el nombre de un juego, un disfraz o un lugar.`;marca(0)};
+ const abre=()=>{if(document.querySelector('dialog[open]'))return;q.value='';lista();bus.showModal();q.focus()};
+ const elige=i=>{const x=vis[i];if(!x)return;bus.close();x.go()};
+ $('buscar').addEventListener('click',abre);$('busc').addEventListener('click',()=>bus.close());q.addEventListener('input',lista);
+ q.addEventListener('keydown',e=>{const n=vis.length;if(e.key==='ArrowDown'&&n){e.preventDefault();marca((sel+1)%n)}else if(e.key==='ArrowUp'&&n){e.preventDefault();marca((sel-1+n)%n)}else if(e.key==='Enter'){e.preventDefault();elige(sel)}else if(e.key==='Escape'){e.preventDefault();bus.close()}});
+ ul.addEventListener('click',e=>{const l=e.target.closest('li');if(l)elige(+l.dataset.i)});ul.addEventListener('pointermove',e=>{const l=e.target.closest('li');if(l&&+l.dataset.i!==sel)marca(+l.dataset.i)});
+ bus.addEventListener('click',e=>{if(e.target===bus)bus.close()});
+ addEventListener('keydown',e=>{const escribe=/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName||'');if((e.key==='/'&&!escribe&&!e.ctrlKey&&!e.metaKey)||(e.key.toLowerCase()==='k'&&(e.ctrlKey||e.metaKey))){if(document.querySelector('dialog[open]'))return;e.preventDefault();abre()}})}
 
 /* ---- Si llegaron con un enlace a una sección (por ejemplo #apps), ir ahí ya con todo dibujado.
         Los enlaces viejos a secciones que ya no existen llevan a la más cercana. ---- */
-const VIEJOS={'#sopren':'#musica','#teixnematli':'#apps','#probar':'#apps','#origen':'#top'};
+const VIEJOS={'#sopren':'#musica','#teixnematli':'#apps','#probar':'#apps','#origen':'#top','#la-taqueria':'#la-taqueria-3d'};
+/* #ultima-fogata lleva a la tarjeta de ese proyecto */
+document.querySelectorAll('.card').forEach(c=>{const id=slug(TODO[c.dataset.p][0].n);if(!document.getElementById(id)&&!VIEJOS['#'+id])c.id=id});
 if(location.hash.length>1){let t=null,toco=0;try{t=document.querySelector(VIEJOS[location.hash]||location.hash)}catch(e){}
  if(t){let yo=-1;const ir=()=>{if(toco)return;t.scrollIntoView({behavior:'instant'});yo=scrollY};['wheel','touchstart','keydown','pointerdown'].forEach(e=>addEventListener(e,()=>{toco=1},{once:true,passive:true}));
   addEventListener('scroll',()=>{if(yo>=0&&Math.abs(scrollY-yo)>40)toco=1},{passive:true});
