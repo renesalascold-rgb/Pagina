@@ -303,6 +303,7 @@ button.cov{cursor:pointer}
 .vids{display:grid;gap:clamp(12px,1.8vw,22px);margin-top:clamp(12px,1.8vw,22px)}
 .vid{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);align-items:end;margin:0;padding:6px;border-radius:24px}
 .vid video{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:18px;background:#000}
+.vid.an video{aspect-ratio:16/9}
 .vid figcaption{padding:clamp(16px,2.6vw,38px)}
 .vid h3{font-weight:800;font-stretch:75%;font-size:clamp(36px,5vw,76px);line-height:.92;letter-spacing:-.03em;text-wrap:balance}
 .vid p{margin-top:12px;color:var(--mute)}
@@ -548,7 +549,8 @@ const APPS=[
    Ejemplo:  {t:'Madero de noche',k:'lugares',d:'2026-12-20',f:['fotos/centro-1.jpg','fotos/centro-2.jpg']},
    MUSICA_FOTOS sale como fotos debajo de la sección de Música: {f:'fotos/musica-1.jpg',t:'En el salón'}.
    MUSICA_VIDEOS sale justo arriba de esas fotos, un renglón por video:
-   f = el .mp4, p = su portada, t = título, d = texto chico, a = qué se ve (lo leen los lectores de pantalla). */
+   f = el .mp4, p = su portada, t = título, d = texto chico, a = qué se ve (lo leen los lectores de pantalla),
+   w:1 = se muestra completo en 16:9 en vez de recortado a 3:2 (para videos con letra). */
 const FOTO_TEMAS={retratos:'Retratos',halloween:'Halloween',muertos:'Día de Muertos',box:'Box',lugares:'Lugares',arte:'Artística'};
 const FOTOS=[
  {t:'Fabián en el ring',k:'box',l:'Campeonato de box',d:'2026-10-01',f:['2026-10-01-1','2026-10-01-2','2026-10-01-3','2026-10-01-4','2026-10-01-5','2026-10-01-6','2026-10-01-7','2026-10-01-8','2026-10-01-9']},
@@ -612,6 +614,7 @@ const FOTOS=[
  {t:'Talento venezolano',k:'retratos',l:'Centro Histórico',d:'2026-05-24',f:['2026-05-24-2-1','2026-05-24-2-2','2026-05-24-2-3']},
 ];
 const MUSICA_VIDEOS=[
+ {f:'videos/de-color-rojo.mp4',p:'videos/de-color-rojo.webp',w:1,t:'De color rojo',d:'Canción propia. Video musical con letra.',a:'Dibujos en tinta y acuarela: un chico con guitarra en una azotea en blanco y negro y una chica pelirroja de vestido rojo con un candado azul al cuello, entre mariposas rojas'},
  {f:'videos/boogie-wonderland.mp4',p:'videos/boogie-wonderland.webp',t:'Boogie Wonderland',d:'Earth, Wind & Fire con The Emotions',a:'Fotos de una presentación en un salón de eventos: un cantante de camisa blanca, a ratos con sombrero, y una cantante con estola negra, bajo luces rojas y moradas'},
 ];
 const MUSICA_FOTOS=[
@@ -838,7 +841,7 @@ rollo.addEventListener('click',e=>{const b=e.target.closest('button.fr');if(b&&m
  addEventListener('pointermove',e=>{if(!on)return;mv=Math.abs(e.clientX-x0);if(mv>5)rollo.classList.add('drag');rollo.scrollLeft=s0-(e.clientX-x0)});
  addEventListener('pointerup',()=>{on=0;rollo.classList.remove('drag')})}
 /* Los videos no se descargan hasta que alguien les da reproducir */
-if(MUSICA_VIDEOS.length){const v=$('vids');v.hidden=false;v.innerHTML=MUSICA_VIDEOS.map(x=>`<figure class="vid glass"><video controls playsinline preload="none"${x.p?` poster="${esc(x.p)}"`:''} src="${esc(x.f)}" aria-label="${esc('Video: '+x.t+(x.a?'. '+x.a:''))}"></video><figcaption><h3>${esc(x.t)}</h3>${x.d?`<p>${esc(x.d)}</p>`:''}</figcaption></figure>`).join('')}
+if(MUSICA_VIDEOS.length){const v=$('vids');v.hidden=false;v.innerHTML=MUSICA_VIDEOS.map(x=>`<figure class="vid glass${x.w?' an':''}"><video controls playsinline preload="none"${x.p?` poster="${esc(x.p)}"`:''} src="${esc(x.f)}" aria-label="${esc('Video: '+x.t+(x.a?'. '+x.a:''))}"></video><figcaption><h3>${esc(x.t)}</h3>${x.d?`<p>${esc(x.d)}</p>`:''}</figcaption></figure>`).join('')}
 if(MUSICA_FOTOS.length){const p=$('polas');p.hidden=false;p.innerHTML=MUSICA_FOTOS.map((x,i)=>`<button type="button" class="pola glass" data-i="${i}" aria-label="Ampliar foto${x.t?': '+esc(x.t):''}"><img src="${esc(x.f)}" alt="${esc(x.t||'René Salas cantando')}" loading="lazy" decoding="async">${esc(x.t||'')}</button>`).join('');p.addEventListener('click',e=>{const b=e.target.closest('.pola');if(b)openLb(MUSICA_FOTOS,+b.dataset.i)})}
 
 /* ---- Si llegaron con un enlace a una sección (por ejemplo #apps), ir ahí ya con todo dibujado.

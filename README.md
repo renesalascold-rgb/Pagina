@@ -75,6 +75,7 @@ Para agregar más sigue `fotos/LEEME.txt`. Las fotos de música van en `MUSICA_F
 
 Los videos van en `videos/` y salen en la sección de Música, arriba de sus fotos. Guarda el `.mp4` y una imagen de portada (`.webp`, 3:2)
 y agrega un renglón a `MUSICA_VIDEOS`, dentro de `EDITA AQUÍ`. Se muestran recortados a 3:2; en pantalla completa se ven enteros.
+Si el video lleva letra o no debe recortarse, agrega `w:1` y sale completo en 16:9.
 No se descargan hasta que alguien les da reproducir.
 
 ## Capturas de las portadas
