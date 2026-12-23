@@ -7,8 +7,10 @@ En vivo: https://renesalascold-rgb.github.io/Pagina/
 | --- | --- |
 | La página principal y todos los datos | `index.html` (busca `EDITA AQUÍ`) |
 | El fondo de la portada y la vitrina | `enfoque.js` |
+| La ventana para jugar, el botón «Atrás» y la pantalla completa | `ventana.js` |
 | Los clips de los juegos | `clips/` |
 | La ficha de cada proyecto | `p/<nombre>/` (las crea `herramientas/fichas.mjs`; no se editan a mano) |
+| Las pantallas reales de cada app | `img/apps/` |
 | La imagen que sale al compartir | `img/portada.jpg` y `p/<nombre>/portada.jpg` (las crea `herramientas/portadas.mjs`) |
 
 ## Cómo está diseñada
@@ -21,36 +23,46 @@ En vivo: https://renesalascold-rgb.github.io/Pagina/
 - **Vitrina:** cada pantalla de scroll es un favorito. Salen los proyectos que tienen `v`, en ese orden: `v:1` abre la portada.
   Usa GSAP, guardado en `vendor/gsap/`.
 - **Tarjetas:** las que tienen clip (`m`) se mueven al pasar el mouse o, en celular, al quedar al centro.
-- **Buscador:** con la lupa del menú, la tecla `/` o Ctrl+K. Encuentra juegos, apps, videos y álbumes de fotos.
+- **Ventana para jugar:** el botón «Atrás» la cierra sin salirse de la página. «Pantalla completa» también acuesta el juego si lleva `h:1`;
+  en iPhone, que no lo permite, abre el juego solo.
+- **Buscador:** con la lupa del menú, la tecla `/` o Ctrl+K. Encuentra juegos, apps, videos, álbumes, redes y cómo contratarte.
+  No importa si escriben en plural. Las palabras extra de cada proyecto van en `q`.
 - **Música:** mientras suena un video, la luz de fondo y el ecualizador laten con la canción.
 - **Fotografía:** en tira de álbumes o en hoja de contactos. En la foto grande se puede deslizar con el dedo.
-- **Contacto:** arma el mensaje de WhatsApp con lo que necesitan, la fecha y el lugar.
+- **Contacto:** arma el mensaje de WhatsApp con lo que necesitan, la fecha y el lugar. «Pedir una sesión de fotos» llega con esa opción elegida.
+- En iPhone y iPad no se ofrecen los APK, porque ahí no sirven.
 - Todo el movimiento se apaga si el sistema pide «reducir movimiento», y los clips no se bajan con «ahorro de datos».
 - La letra es Bricolage Grotesque y va dentro del repo, en `fuentes/` (licencia libre SIL OFL).
 
 ## Agregar un juego o una app
 
 1. Abre `index.html` y busca `EDITA AQUÍ`.
-2. Copia un renglón de `JUEGOS` o de `APPS` y cambia los datos.
+2. Copia un renglón de `JUEGOS` o de `APPS` y cambia los datos. `d` es la descripción completa, que sale en su ficha, y `b` un resumen
+   de hasta 90 letras para la tarjeta y la vitrina.
 3. Si corre en el navegador, pon en `w` su carpeta (por ejemplo `apps/memo/`): sale el botón para abrirlo en una ventana.
-4. Si tiene APK, guárdalo en `descargar/apk/` y pon su ruta en `a`: sale el botón «Descargar APK».
+   Si es un juego que se ve mejor con el celular acostado, agrega `h:1`: sale el aviso de girarlo.
+4. Si tiene APK, guárdalo en `descargar/apk/` y pon su ruta en `a`: sale el botón «Descargar APK» con su peso.
 5. Si tienes una captura, guárdala en `img/` y pon su ruta en `i` (por ejemplo `img/memo.webp`): las horizontales se muestran completas
    y las verticales como un celular. Si la captura es de celular y tienes una ancha, ponla en `g` para la vitrina.
+   Si es una ilustración y no una captura, agrega `il:1` para que la página no diga que es una captura.
    Para que salga en la vitrina, agrega `v` con su lugar (`v:6`).
 6. Si en `s` pones `En diseño`, el juego baja solo a la lista «En diseño», con su imagen en chico.
 7. Si no hay captura, la portada muestra el nombre en grande sobre el color `c`.
 8. Si tienes un clip corto del juego corriendo (6 a 8 segundos, 960 de ancho, `.mp4` sin sonido, menos de 600 KB), guárdalo en `clips/` y ponlo en `m`.
-9. Corre `node herramientas/fichas.mjs`. Crea la ficha del proyecto, actualiza los enlaces del pie y el `sitemap.xml`.
+9. Si tienes pantallas reales de la app, guárdalas como `img/apps/<nombre>-1.webp`, `-2.webp`… (480 × 960) y describe cada una en `t`.
+   Salen en su ficha, en «Así se ve».
+10. Corre `node herramientas/fichas.mjs`. Crea la ficha del proyecto y actualiza los enlaces del pie, el peso de los APK y el `sitemap.xml`.
    Hazlo también cuando cambies una descripción o un APK, para que la ficha no se quede atrás. Mientras no exista la ficha,
    su enlace lleva a la tarjeta del proyecto (lo hace `404.html`).
-10. Para la imagen que sale al compartir, sigue los pasos que están arriba de `herramientas/portadas.mjs`.
+11. Para la imagen que sale al compartir, sigue los pasos que están arriba de `herramientas/portadas.mjs`.
 
 `juegos/taqueria-3d/` es una copia de `web3d/` del repo `LaTaqueria` (sin `pruebas/`). Para actualizarla, vuelve a copiar esa carpeta.
 
 ## Botón «Descargar APK»
 
 Los APK viven aquí, en `descargar/apk/`, para que los repos de las apps puedan ser privados. El nombre del archivo no lleva
-versión, así el enlace nunca cambia. Para actualizar una app, baja el APK del último Release de su repo y reemplaza el archivo.
+versión, así el enlace nunca cambia. Para actualizar una app, baja el APK del último Release de su repo, reemplaza el archivo y corre
+`node herramientas/fichas.mjs` para que el botón diga el peso nuevo.
 
 | Archivo | Repo | Versión |
 | --- | --- | --- |
@@ -80,18 +92,23 @@ La carpeta `probar/` era el enlace corto a la sección de testers, que ya no exi
 
 Las fotos de Instagram están en `fotos/ig/` (con miniaturas en `fotos/ig/min/`), agrupadas en álbumes dentro de `FOTOS`.
 La tira de «Fotografía» muestra una portada por álbum, con filtros por tema; al tocarla se ve el álbum completo.
-Para agregar más sigue `fotos/LEEME.txt`. Las fotos de música van en `MUSICA_FOTOS`.
+Los filtros salen en el orden de `FOTO_TEMAS`. Para agregar más sigue `fotos/LEEME.txt`.
+Las fotos de música van en `MUSICA_FOTOS`. Las de ahora (`fotos/en-vivo-1.webp` a `-4.webp`) se sacaron del video de Boogie Wonderland.
 
 ## Agregar videos de música
 
-Los videos van en `videos/` y salen en la sección de Música, arriba de sus fotos. Guarda el `.mp4` y una imagen de portada (`.webp`, 3:2)
+Los videos van en `videos/` y salen en la sección de Música: el primero de la lista hasta arriba y los demás al final. Guarda el `.mp4` y una imagen de portada (`.webp`, 3:2)
 y agrega un renglón a `MUSICA_VIDEOS`, dentro de `EDITA AQUÍ`. Se muestran recortados a 3:2; en pantalla completa se ven enteros.
 Si el video lleva letra o no debe recortarse, agrega `w:1` y sale completo en 16:9.
 No se descargan hasta que alguien les da reproducir.
 
 ## Capturas de las portadas
 
-Las imágenes de `img/` son capturas reales de cada juego y app corriendo en el navegador.
+Las de los juegos y las de Teixnematli, Arco, Rep, Ahorro a golpes y HerreroApp son capturas reales.
+Las de Memo, Amoxcalli, Cuicacalli, Grabadora, Costup y FotoShow son ilustraciones (`il:1`). Memo y Amoxcalli llevan enfrente
+su primera pantalla real. **A Cuicacalli, Grabadora, Costup y FotoShow les faltan pantallas reales:** tómalas en tu celular y agrégalas con `t`.
+
+Las pantallas de `img/apps/` se tomaron con contenido de ejemplo: «Las mañanitas» en Memo y dos libros de dominio público en Amoxcalli.
 Si un proyecto cambia de aspecto, vuelve a tomar la captura y reemplaza el archivo con el mismo nombre.
 
 ## Verla en internet (GitHub Pages)

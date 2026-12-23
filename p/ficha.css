@@ -59,7 +59,14 @@ h1,h2{font-weight:800;font-stretch:75%;letter-spacing:-.04em;text-wrap:balance}
 .que{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:start;padding-block:clamp(56px,8vw,112px)}
 .que:not(:has(.inst)){grid-template-columns:minmax(0,1fr)}
 .que>p{max-width:46ch;font-size:clamp(21px,2.1vw,29px);line-height:1.4;font-weight:450;letter-spacing:-.012em;text-wrap:pretty}
-.inst{padding:clamp(20px,2.6vw,32px);border:1px solid var(--line);border-radius:22px;background:color-mix(in srgb,var(--c) var(--tinte),var(--paper))}
+.caps{padding-bottom:clamp(56px,8vw,112px)}
+.caps h2{font-size:clamp(30px,3.2vw,44px);line-height:1}
+.tira{display:flex;gap:clamp(14px,2.4vw,32px);margin:20px calc(var(--pad)*-1) 0;padding:4px var(--pad) 8px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-inline:var(--pad);scrollbar-width:none}
+.tira::-webkit-scrollbar{display:none}
+.tira figure{flex:0 0 min(66vw,300px);margin:0;scroll-snap-align:start}
+.tira img{display:block;width:100%;height:auto;border-radius:24px;border:1px solid var(--line)}
+.tira figcaption{margin-top:12px;font-size:15.5px;line-height:1.4;color:var(--mute);text-wrap:pretty}
+.inst{scroll-margin-top:88px;padding:clamp(20px,2.6vw,32px);border:1px solid var(--line);border-radius:22px;background:color-mix(in srgb,var(--c) var(--tinte),var(--paper))}
 .inst h2,.otros h2{font-size:clamp(30px,3.2vw,44px);line-height:1}
 .inst ol{margin-top:16px;padding-left:1.3em}
 .inst li{padding-left:.25em}
@@ -88,6 +95,13 @@ h1,h2{font-weight:800;font-stretch:75%;letter-spacing:-.04em;text-wrap:balance}
 .vbar{display:flex;align-items:center;gap:8px;padding-left:14px}
 .vbar h2{margin-right:auto;font-size:24px;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .vis iframe{flex:1;width:100%;border:0;border-radius:24px;background:#000}
+.vgira{display:none}
+@media(orientation:portrait) and (max-width:720px){.vgira:not([hidden]){display:flex;align-items:center;justify-content:space-between;gap:8px;padding:2px 4px 2px 16px;border:1px solid var(--line);border-radius:18px;font-size:15.5px;line-height:1.25}}
+.vgira .btn{border-color:transparent;background:none}
+@media(max-width:560px){#vfull{width:48px;padding:0}#vfull span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+/* Con el celular acostado, la barra pasa a un lado para darle toda la altura al juego */
+@media(max-height:500px){.vis{width:100vw;height:100dvh;border-radius:0;padding:6px}.vis[open]{flex-direction:row-reverse}.vbar{flex-direction:column;justify-content:space-between;padding:0}.vbar h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ #vfull{order:2;width:48px;padding:0}#vfull span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.vis iframe{height:100%;min-width:0;border-radius:14px}}
 
 @media(max-width:860px){
  /* En celular la captura se ve completa arriba y el texto queda debajo */
@@ -104,7 +118,10 @@ h1,h2{font-weight:800;font-stretch:75%;letter-spacing:-.04em;text-wrap:balance}
  .fila{display:flex;overflow-x:auto;margin-inline:calc(var(--pad)*-1);padding-inline:var(--pad);scroll-padding-inline:var(--pad);scroll-snap-type:x proximity;scrollbar-width:none}
  .fila::-webkit-scrollbar{display:none}
  .fila a{flex:0 0 min(70vw,280px);scroll-snap-align:start}
- .full{display:none}
+}
+@media(max-width:860px) and (max-height:500px){
+ /* Celular acostado: la captura no se lleva más de media pantalla */
+ .med{aspect-ratio:auto;height:62svh}
 }
 @media(prefers-reduced-motion:reduce){
  @view-transition{navigation:none}

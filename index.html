@@ -99,6 +99,11 @@ input,textarea{accent-color:var(--ink);caret-color:var(--ink)}
 .tx{display:inline-flex;align-items:center;min-height:48px;padding:0 6px;font-size:14.5px;font-weight:600;color:var(--mute);text-underline-offset:4px}
 .tx:hover{color:var(--ink)}
 .btns{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn small{font-size:.92em;font-weight:500;opacity:.8}
+.btn .dl{margin-right:-4px}
+/* Donde también está «Jugar aquí» no cabe la palabra completa */
+.card:not(.g,.m) .btn:not(.k) .dl{display:none}
+@media(max-width:560px){.btn:not(.k) .dl{display:none}}
 
 /* ===== Menú ===== */
 .nav{position:fixed;top:12px;left:50%;translate:-50% 0;z-index:30;width:min(100% - 20px,860px);display:flex;align-items:center;gap:10px;padding:5px 5px 5px 20px;border-radius:999px}
@@ -119,6 +124,7 @@ input,textarea{accent-color:var(--ink);caret-color:var(--ink)}
  .nav .logo{margin-right:auto}
  .tabs{display:flex;gap:2px;position:fixed;z-index:30;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));padding:5px;border-radius:28px}
  .tabs a{flex:1;min-width:0;display:grid;justify-items:center;align-content:center;gap:3px;min-height:54px;border-radius:23px;font-size:12px;font-weight:600;line-height:1;text-decoration:none;color:var(--mute);transition:background .25s,color .25s,transform .15s}
+ :root[data-tema=claro] .tabs{background:var(--solid)}
  .tabs a:active{transform:scale(.94)}
  .tabs a[aria-current]{background:var(--ink);color:var(--paper)}
  footer{padding-bottom:calc(100px + env(safe-area-inset-bottom,0px))!important}
@@ -166,9 +172,9 @@ h1 b{display:inline-block;font-weight:inherit;animation:enfoca .9s var(--ease) b
 .fx-fix::before{content:"";position:absolute;inset:0;background:
  linear-gradient(0deg,color-mix(in srgb,var(--c),#000 84%),color-mix(in srgb,color-mix(in srgb,var(--c),#000 84%),transparent 16%) 26%,transparent 64%)}
 .fx-fix::after{content:"";position:absolute;inset:0 0 auto;height:26%;background:linear-gradient(rgba(0,0,0,.68),transparent);opacity:var(--velo,1);pointer-events:none}
-.fx-cel{position:absolute;right:clamp(260px,27vw,470px);top:50%;height:min(76svh,760px);translate:0 -50%;border-radius:28px;box-shadow:0 50px 90px -30px rgba(0,0,0,.8);opacity:0;visibility:hidden}
+.fx-cel{position:absolute;right:max(clamp(260px,27vw,470px),50% - 420px);top:50%;height:min(76svh,760px);translate:0 -50%;border-radius:28px;box-shadow:0 50px 90px -30px rgba(0,0,0,.8);opacity:0;visibility:hidden}
 .fx-cel.on{visibility:visible}
-.fx-grid{position:relative;z-index:2;height:100%;display:grid;grid-template:auto minmax(0,1fr)/minmax(0,1fr) auto;gap:0 40px;padding:88px var(--pad) calc(clamp(18px,4vh,40px) + 100lvh - 100svh)}
+.fx-grid{position:relative;z-index:2;height:100%;display:grid;grid-template:auto minmax(0,1fr)/minmax(0,1fr) auto;gap:0 40px;padding:88px max(var(--pad),50% - 720px) calc(clamp(18px,4vh,40px) + 100lvh - 100svh)}
 .fx-head{grid-column:1/-1;display:flex;justify-content:space-between;gap:16px;font-size:15px;font-weight:600;opacity:var(--velo,1)}
 .fx-head span,.fx-head h2{white-space:nowrap}
 .fx-head h2{margin:0;padding:0;font:inherit;letter-spacing:0;text-transform:none}
@@ -185,14 +191,15 @@ h1 b{display:inline-block;font-weight:inherit;animation:enfoca .9s var(--ease) b
 .fx-t{grid-area:1/1;margin:0 0 0 -.04em;font-weight:800;font-stretch:75%;text-transform:uppercase;letter-spacing:-.04em;line-height:.84;font-size:clamp(52px,10.4vw,176px);visibility:hidden;text-wrap:balance}
 .fx-t.on{visibility:visible}
 @media(min-width:901px){.concel .fx-t{font-size:clamp(48px,8.2vw,140px)}}
-.fx-m{display:inline-block;overflow:hidden;vertical-align:top;padding:.14em .04em .04em;margin:-.14em -.04em -.04em}
+.fx-m{display:inline-block;overflow:hidden;vertical-align:top;padding:.14em .04em .16em;margin:-.14em -.04em -.16em}
 .fx-w{display:inline-block}
 .fx-info p{max-width:58ch;min-height:2.9em;margin-top:16px;font-size:16.5px;line-height:1.45;color:rgba(255,255,255,.88);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
 .fx-info .btns{margin-top:16px;min-height:48px}
 .fx .btn{background:rgba(0,0,0,.42);color:#fff;border-color:rgba(255,255,255,.36)}
 .fx .btn:hover,.fx .btn.k{background:#fff;color:#000;border-color:#fff}
 .fx .btn.k:hover{background:rgba(0,0,0,.42);color:#fff}
-.fx-mas{display:inline-flex;align-items:center;min-height:48px;padding:0 10px;color:#fff;font-size:15.5px;font-weight:600;text-underline-offset:5px;text-decoration-thickness:1px}
+.fx .soon{padding:0 10px 0 0;color:#fff}
+.fx-mas{white-space:nowrap;display:inline-flex;align-items:center;min-height:48px;padding:0 10px;color:#fff;font-size:15.5px;font-weight:600;text-underline-offset:5px;text-decoration-thickness:1px}
 .fx-mas:hover{text-decoration-thickness:2px}
 .fx :focus-visible{outline-color:#fff}
 @media(max-width:900px){
@@ -213,12 +220,13 @@ h1 b{display:inline-block;font-weight:inherit;animation:enfoca .9s var(--ease) b
 @media(max-width:720px){.fx-grid{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px) + 100lvh - 100svh)}}
 
 /* ===== Secciones: una línea arriba como retícula y, a la derecha, cuántas cosas hay ===== */
-section{padding:clamp(80px,12vw,160px) var(--pad) 0}
-.sh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px 48px;align-items:end;margin-bottom:clamp(24px,4vw,48px);padding-top:14px;position:relative}
+section{--sp:clamp(80px,12vw,160px);padding:var(--sp) var(--pad) 0;scroll-margin-top:calc(24px - var(--sp))}
+.sh{display:grid;grid-template-columns:minmax(50%,max-content) minmax(0,1fr);gap:14px 48px;align-items:end;margin-bottom:clamp(24px,4vw,48px);padding-top:14px;position:relative}
 .sh::after{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:var(--line);transform-origin:0 50%}
 .sh::before{content:attr(data-n);position:absolute;top:14px;right:0;font-size:15px;font-weight:600;color:var(--mute);font-variant-numeric:tabular-nums}
 .sh>.filt{margin-top:28px}
 h2{font-size:clamp(56px,10.5vw,168px);line-height:.84;margin:28px 0 0 -.04em;text-transform:uppercase;letter-spacing:-.04em}
+.sh h2{white-space:nowrap}
 h2 b{display:inline-block;font-weight:inherit}
 .js .sh:not(.in)::after{transform:scaleX(0)}
 .js .sh:not(.in) h2 b{opacity:0;transform:translateY(.45em) rotate(5deg)}
@@ -228,6 +236,7 @@ h2 b{display:inline-block;font-weight:inherit}
 .sh.in>p,.sh.in>.filt,.sh.in::before{transition:opacity .7s var(--ease) .3s,transform .7s var(--ease) .3s}
 .sh>p{max-width:44ch;font-size:18px;color:var(--mute)}
 .sh>.filt{justify-self:end}
+@media(max-width:720px){section{scroll-margin-top:calc(4px - var(--sp))}.sh h2{margin-top:12px}}
 @media(max-width:820px){.sh{grid-template-columns:minmax(0,1fr)}.sh>.filt{justify-self:start}}
 .sub{margin-top:clamp(36px,5vw,64px);font-size:22px}
 
@@ -244,7 +253,7 @@ h2 b{display:inline-block;font-weight:inherit}
  background:radial-gradient(130% 100% at 12% 0%,color-mix(in srgb,var(--c),#fff 38%),var(--c) 52%,color-mix(in srgb,var(--c),#000 40%))}
 button.cov{cursor:pointer}
 .cov img,.cov video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease),translate .6s var(--ease)}
-.cov img.tall{inset:13% auto auto 50%;width:46%;height:auto;translate:-50% 0;border-radius:16px 16px 0 0;box-shadow:0 24px 44px rgba(0,0,0,.4)}
+.cov img.tall{inset:13% auto auto 50%;width:46%;height:auto;translate:-50% 0;border-radius:16px 16px 0 0;box-shadow:0 24px 44px rgba(0,0,0,.4),0 0 0 1px rgba(255,255,255,.14)}
 @media(hover:hover){.card:hover .cov img{transform:scale(1.045)}.card:hover .cov img.tall{transform:none;translate:-50% -7%}}
 .cov video{opacity:0;transition:opacity .3s}
 .cov video.on{opacity:1}
@@ -259,6 +268,8 @@ button.cov{cursor:pointer}
 .d{font-size:15.5px;line-height:1.5;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
 .acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:auto;padding-top:10px}
 @media(min-width:721px) and (max-width:1100px){.acts{gap:6px!important}.acts .btn{padding:0 14px;font-size:14.5px}.acts .tx{padding:0 4px}}
+@media(max-width:560px){.acts{gap:6px}.acts .btn{padding:0 14px;gap:6px;font-size:14.5px}.acts .tx{padding:0 4px}}
+@media(max-width:380px){.acts .btn{padding:0 11px}.acts .tx{padding:0 2px}}
 .soon{display:flex;align-items:center;min-height:48px;padding-right:6px;font-size:14.5px;color:var(--mute)}
 
 /* Las tarjetas entran «desempañándose», como un vidrio que se aclara */
@@ -287,7 +298,6 @@ button.cov{cursor:pointer}
 
 /* ===== Paneles ===== */
 .panel{padding:clamp(20px,3.6vw,44px);border-radius:22px}
-.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(12px,1.8vw,22px)}
 .panel h3{font-size:26px}
 .panel>p{margin-top:8px;color:var(--mute)}
 .panel>.btns{margin-top:18px}
@@ -307,7 +317,12 @@ button.cov{cursor:pointer}
 .frase{min-height:1.6em;margin-top:14px;font-size:19px;font-weight:500;letter-spacing:-.01em;color:var(--ink)!important}
 .frase.cambia{animation:enfoca .5s var(--ease)}
 .tel{display:block;margin-top:18px;font-weight:800;font-stretch:75%;font-size:clamp(44px,6.4vw,76px);line-height:1;letter-spacing:-.03em;text-decoration:none;white-space:nowrap}
-.vids{display:grid;gap:clamp(12px,1.8vw,22px);margin-bottom:clamp(12px,1.8vw,22px)}
+.lleva{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px clamp(24px,5vw,72px);align-items:end}
+.lleva h3{font-size:clamp(28px,3vw,42px);font-weight:800;font-stretch:75%;letter-spacing:-.03em;line-height:1;text-wrap:balance}
+.lleva .tel{margin-top:0}.lleva .btns{margin-top:18px}
+@media(max-width:820px){.lleva{grid-template-columns:minmax(0,1fr)}}
+.vids{display:grid;gap:clamp(12px,1.8vw,22px)}
+#vids{margin-bottom:clamp(12px,1.8vw,22px)}#vids2{margin-top:clamp(12px,1.8vw,22px)}
 .vid{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);align-items:end;margin:0;padding:6px;border-radius:24px}
 .vid video{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:18px;background:#000}
 .vid.an video{aspect-ratio:16/9}
@@ -315,13 +330,17 @@ button.cov{cursor:pointer}
 .vid h3{font-weight:800;font-stretch:75%;font-size:clamp(36px,5vw,76px);line-height:.92;letter-spacing:-.03em;text-wrap:balance}
 .vid p{margin-top:12px;color:var(--mute)}
 @media(max-width:820px){.vid{grid-template-columns:minmax(0,1fr)}.vid figcaption{padding:16px 14px 14px}.vid p{margin-top:6px}}
-.polas{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:12px;margin-top:clamp(12px,1.8vw,22px)}
-.pola{padding:6px 6px 10px;border-radius:24px;color:var(--ink);font:500 14px var(--f);cursor:pointer}
-.pola img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:18px;margin-bottom:8px}
+.polas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(46%,240px),1fr));gap:clamp(8px,1.2vw,14px);margin-top:clamp(12px,1.8vw,22px)}
+.pola{padding:0;border:0;border-radius:18px;overflow:hidden;background:var(--line);cursor:pointer}
+.pola img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;transition:transform .3s var(--ease)}
+@media(hover:hover){.pola:hover img{transform:scale(1.04)}}
 
 /* Fotografía: en blanco y negro hasta que pasan por el centro */
 .foto-fin{margin-top:20px}.foto-fin .fcuenta{margin:0}
 .foto-top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}
+.pasa{display:none;gap:6px}
+@media(hover:hover){.pasa:not([hidden]){display:flex}}
+.pasa .btn:disabled{opacity:.35;pointer-events:none}
 .fcuenta{margin-top:12px;font-size:14.5px;color:var(--mute)}
 .rollo{display:flex;align-items:flex-start;gap:14px;margin:18px calc(var(--pad)*-1) 0;padding:6px var(--pad) 18px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;cursor:grab}
 .rollo::-webkit-scrollbar{display:none}
@@ -359,6 +378,20 @@ button.cov{cursor:pointer}
 .campo{display:block;width:100%;min-height:48px;padding:10px 14px;border:1px solid color-mix(in srgb,var(--ink),transparent 55%);border-radius:12px;background:var(--paper);color:var(--ink);font:500 16px/1.4 var(--f)}
 .campo::placeholder{color:var(--mute);opacity:1}
 .msj{padding:16px 18px;border-radius:18px 18px 18px 4px;background:color-mix(in srgb,var(--ink),transparent 88%);font-size:17px;line-height:1.45;overflow-wrap:anywhere}
+/* En celular la fecha y el lugar van juntos y las opciones de dos en dos, para que el botón de enviar
+   quede a la vista también con la barra del navegador abierta. Por lo mismo va antes que el mensaje. */
+@media(max-width:720px){
+ #contacto .sh{margin-bottom:14px}
+ .cita{gap:16px;padding:18px 16px}
+ .cita .ops{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .cita .ops span{padding:6px 10px;border-radius:20px;font-size:15px;line-height:1.15;text-align:center}
+ .cita .dos{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .cita legend,.cita label{margin-bottom:8px}
+ .cita .campo{min-width:0;padding-inline:12px}
+ .cita .btns{order:1;margin-top:2px!important}.cita .btns .btn{flex:1}
+ .cita>div:has(.msj){order:2}
+ .msj{padding:12px 14px;font-size:16px;line-height:1.35}
+}
 .contacto{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(12px,1.8vw,22px);align-items:start}
 @media(max-width:900px){.contacto{grid-template-columns:minmax(0,1fr)}}
 .reach{list-style:none;margin:0;padding:clamp(6px,1.4vw,14px) clamp(20px,3.6vw,44px)}
@@ -370,8 +403,8 @@ button.cov{cursor:pointer}
 .reach a:hover strong{translate:-8px 0}
 .kofi{margin-top:clamp(12px,1.8vw,22px);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 24px;padding:clamp(18px,2.6vw,28px) clamp(20px,3.6vw,44px);border-radius:22px}
 .kofi p{margin:0;max-width:46ch;color:var(--mute)}
-.nav .kofi-b{flex:none;min-height:42px;padding:0 16px;gap:7px;background:var(--ink);color:var(--paper);border-color:var(--ink)}
-.nav .kofi-b:hover{background:var(--glass);color:var(--ink)}
+.nav .kofi-b{flex:none;min-height:42px;padding:0 16px;gap:7px;background:none}
+.nav .kofi-b:hover{background:var(--line);color:var(--ink);border-color:var(--line)}
 @media(max-width:560px){.nav{gap:4px}.nav .kofi-b{width:42px;padding:0}.nav .kofi-b span{display:none}.nav .btn.ic{width:44px}}
 .indice{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,9fr);gap:28px 40px;margin-bottom:clamp(40px,7vw,96px)}
 .indice div{display:flex;flex-wrap:wrap;align-content:start;gap:0 22px}
@@ -395,7 +428,21 @@ dialog[open]::backdrop{animation:velo .45s ease}
 .vbar{display:flex;align-items:center;gap:8px;padding-left:16px}
 .vbar h2{flex:1;min-width:0;margin:0;font-size:22px;line-height:1.1;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .vis iframe{flex:1;width:100%;border:0;border-radius:24px;background:#000}
-@media(max-width:560px){.vbar .full{display:none}}
+.vgira{display:none}
+@media(orientation:portrait) and (max-width:720px){.vgira:not([hidden]){display:flex;align-items:center;justify-content:space-between;gap:8px;padding:2px 4px 2px 16px;border:1px solid var(--line);border-radius:18px;font-size:15.5px;line-height:1.25}}
+.vgira .btn{border-color:transparent;background:none}
+@media(max-width:560px){#vfull{width:48px;padding:0}#vfull span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+/* Con el celular acostado, la barra pasa a un lado para darle toda la altura al juego */
+@media(max-height:500px){.vis{width:100vw;height:100dvh;border-radius:0;padding:6px}.vis[open]{flex-direction:row-reverse}.vbar{flex-direction:column;justify-content:space-between;padding:0}.vbar h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ #vfull{order:2;width:48px;padding:0}#vfull span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.vis iframe{height:100%;min-width:0;border-radius:14px}}
+/* Aviso al bajar un APK */
+.nota{position:fixed;z-index:40;left:50%;bottom:20px;translate:-50% 0;width:min(100% - 20px,480px);pointer-events:none}
+.nota>div{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:5px 5px 5px 20px;border-radius:28px;background:var(--solid);pointer-events:auto;animation:nota .3s var(--ease)}
+.nota p{font-size:15.5px;line-height:1.3}
+.nota a{display:inline-block;padding:6px 0;font-weight:600;text-underline-offset:4px}
+.nota .btn{flex:none;border-color:transparent;background:none}
+@keyframes nota{from{opacity:0;transform:translateY(8px)}}
+@media(max-width:720px){.nota{bottom:calc(84px + env(safe-area-inset-bottom,0px))}}
 .lb{width:100vw;height:100dvh}
 .lb[open]{display:grid;grid-template-rows:minmax(0,1fr) auto;gap:10px;padding:12px}
 .lb img{touch-action:pan-y pinch-zoom;-webkit-user-drag:none;user-select:none;justify-self:center;align-self:center;max-width:100%;max-height:100%;min-height:0;border-radius:22px;box-shadow:0 40px 80px -30px var(--shade)}
@@ -421,7 +468,27 @@ dialog[open]::backdrop{animation:velo .45s ease}
 .bus li small{display:block;font-size:14px;font-weight:400;color:var(--mute)}
 .bus li span{font-size:14px;color:var(--mute)}
 .bus li[aria-selected=true] small,.bus li[aria-selected=true] span{color:inherit;opacity:.8}
-.bus p{padding:18px 16px 20px;color:var(--mute)}
+.bus p{padding:18px 16px 14px;color:var(--mute)}
+.bus>.btns{padding:0 12px 14px}
+
+/* ===== Celular acostado: todo cabe en la altura de la pantalla ===== */
+@media(max-height:500px) and (max-width:1000px){
+ .hero{padding-top:62px;padding-bottom:12px}
+ h1{font-size:clamp(60px,25vh,130px)}
+ .hpie{flex-wrap:nowrap;gap:28px;margin-top:10px;padding-top:10px}
+ .lead{max-width:40ch;font-size:16px}.baja{margin-top:0}.ahora{flex:none;width:auto;flex-wrap:nowrap}.ahora .btns{flex-wrap:nowrap}.ahora p{white-space:nowrap}
+ .tick{padding:40px 0 56px}
+ .fx-grid{padding-top:72px}
+ .fx-cel,.fx-head h2{display:none}
+ .fx-head{justify-content:flex-end}
+ .fx-info{display:grid;grid-template:auto auto/minmax(0,1fr) minmax(0,1.15fr);gap:0 32px;align-items:end}
+ .fx-center{grid-row:1/3}
+ .fx-t,.concel .fx-t{font-size:clamp(40px,17vh,72px)}
+ .fx-info p{min-height:0;margin-top:0;font-size:15.5px}
+ .fx-info .btns{flex-wrap:nowrap;margin-top:12px}.fx .dl{display:none}
+ section{--sp:56px}
+ .sh h2{margin-top:18px;font-size:clamp(48px,20vh,84px)}
+}
 
 /* ===== Modo ligero para celulares: mismo diseño, menos trabajo para el teléfono ===== */
 @media(max-width:900px),(pointer:coarse){
@@ -456,7 +523,7 @@ dialog[open]::backdrop{animation:velo .45s ease}
   <div class="hpie">
    <div><p class="lead">Hago mis propias apps y videojuegos con ayuda de la IA. También canto y hago fotografía en la Ciudad de México.</p>
     <a class="baja" href="#vitrina"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v15M5.5 12.5 12 19l6.5-6.5"/></svg>Baja para ver mis favoritos</a></div>
-   <div class="ahora" id="ahora" hidden><p>De fondo<b id="ahn"></b></p><div class="btns" id="aha"></div></div>
+   <div class="ahora" id="ahora" hidden><p>Juega ahora<b id="ahn"></b></p><div class="btns" id="aha"></div></div>
   </div>
  </div>
 </header>
@@ -501,42 +568,40 @@ dialog[open]::backdrop{animation:velo .45s ease}
  <div class="wrap">
   <div class="sh"><h2>Música</h2><p>Como cantante soy versátil: llevo muchos años cantando en eventos, también compongo y me encanta lo antiguo.</p></div>
   <div class="vids rv" id="vids" hidden></div>
-  <div class="duo">
-   <div class="glass panel rv">
-    <h3>Lo que canto<span class="eq" id="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></h3>
+  <div class="glass panel rv lleva">
+   <div>
+    <h3>Lleva mi música a tu evento<span class="eq" id="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></h3>
     <div class="gen" id="gen" role="group" aria-label="Géneros que canto"></div>
-    <p class="frase" id="frase" aria-live="polite">Toca un género.</p>
-    <div class="btns"><a class="btn" href="https://www.instagram.com/sopren_m/">Instagram de música</a><a class="btn" href="https://www.tiktok.com/@sopren.0">TikTok</a></div>
+    <p class="frase" id="frase" aria-live="polite">Elige un género y lo pongo en tu mensaje.</p>
    </div>
-   <div class="glass panel rv">
-    <h3>Lleva mi música a tu evento</h3>
-    <p>Contrataciones por WhatsApp o llamada.</p>
+   <div>
     <a class="tel" href="tel:+525658105056">56 5810 5056</a>
-    <div class="btns"><a class="btn k" id="wam" href="https://wa.me/525658105056?text=Hola%20Ren%C3%A9%2C%20vi%20tu%20p%C3%A1gina%20y%20quiero%20que%20cantes%20en%20mi%20evento.">Escribir por WhatsApp</a></div>
+    <div class="btns"><a class="btn k" id="wam" href="https://wa.me/525658105056?text=Hola%20Ren%C3%A9%2C%20vi%20tu%20p%C3%A1gina%20y%20quiero%20que%20cantes%20en%20mi%20evento.">Escribir por WhatsApp</a><a class="btn" href="https://www.instagram.com/sopren_m/">Instagram de música</a><a class="btn" href="https://www.tiktok.com/@sopren.0">TikTok</a></div>
    </div>
   </div>
-  <div class="polas" id="polas" hidden></div>
+  <div class="polas rv" id="polas" hidden></div>
+  <div class="vids rv" id="vids2" hidden></div>
  </div>
 </section>
 
 <section id="foto">
  <div class="wrap">
   <div class="sh" id="sh-f"><h2>Fotografía</h2><p>Trabajo por mi cuenta como fotógrafo: retratos, eventos y lugares. Toca una foto para verla completa.</p></div>
-  <div class="foto-top"><div class="filt" id="ffilt" role="group" aria-label="Filtrar fotos por tema" hidden></div><div class="filt" id="fver" role="group" aria-label="Cómo ver las fotos"><button type="button" aria-pressed="true" data-v="tira">Tira de álbumes</button><button type="button" aria-pressed="false" data-v="hoja">Hoja de contactos</button></div></div>
+  <div class="foto-top"><div class="filt" id="ffilt" role="group" aria-label="Filtrar fotos por tema" hidden></div><div class="filt" id="fver" role="group" aria-label="Cómo ver las fotos"><button type="button" aria-pressed="true" data-v="tira">Tira de álbumes</button><button type="button" aria-pressed="false" data-v="hoja">Hoja de contactos</button></div><div class="pasa" id="pasa"><button type="button" class="btn ic" data-d="-1" aria-label="Álbumes anteriores"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button><button type="button" class="btn ic" data-d="1" aria-label="Álbumes siguientes"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></button></div></div>
   <div class="rollo" id="rollo" tabindex="0" role="group" aria-label="Álbumes de fotos, se deslizan hacia los lados"></div>
   <div class="hoja" id="hoja" role="group" aria-label="Todas las fotos" hidden></div>
-  <div class="foto-top foto-fin"><p class="fcuenta" id="fcuenta" aria-live="polite"></p><a class="btn" href="https://www.instagram.com/rene.iso/">Instagram @rene.iso</a></div>
+  <div class="foto-top foto-fin"><p class="fcuenta" id="fcuenta" aria-live="polite"></p><div class="btns"><a class="btn k" href="#contacto" data-cita="1">Pedir una sesión de fotos</a><a class="btn" href="https://www.instagram.com/rene.iso/">Instagram @rene.iso</a></div></div>
   <p class="aviso" id="aviso" hidden>Pronto verás aquí mis fotos. Mientras tanto están en mi Instagram.</p>
  </div>
 </section>
 
 <section id="contacto">
  <div class="wrap">
-  <div class="sh"><h2>Contacto</h2><p>Para contrataciones, sesiones de fotos o cualquier cosa sobre mis apps y juegos, escríbeme.</p></div>
+  <div class="sh"><h2>Contacto</h2><p>Elige qué necesitas y el mensaje se escribe solo.</p></div>
   <div class="contacto">
    <form class="panel glass rv cita" id="cita">
     <fieldset><legend>¿Qué necesitas?</legend><div class="ops" id="citaq"></div></fieldset>
-    <div class="dos"><div><label for="citaf">Fecha <small>(si ya la sabes)</small></label><input class="campo" type="date" id="citaf"></div><div><label for="cital">Lugar <small>(si ya lo sabes)</small></label><input class="campo" type="text" id="cital" autocomplete="off" maxlength="80" placeholder="Coyoacán"></div></div>
+    <div class="dos"><div><label for="citaf">Fecha <small>(opcional)</small></label><input class="campo" type="date" id="citaf"></div><div><label for="cital">Lugar <small>(opcional)</small></label><input class="campo" type="text" id="cital" autocomplete="off" maxlength="160" placeholder="Coyoacán"></div></div>
     <div><p class="msj" id="citam" aria-live="polite"></p></div>
     <div class="btns"><a class="btn k" id="citaw" href="https://wa.me/525658105056">Enviar por WhatsApp</a></div>
    </form>
@@ -554,10 +619,12 @@ dialog[open]::backdrop{animation:velo .45s ease}
 <footer><div class="wrap"><!-- FICHAS:inicio (lo escribe herramientas/fichas.mjs) --><div class="indice"><div><h2>Juegos</h2><a href="p/ultima-fogata/">Última Fogata</a><a href="p/ha-lugar/">Ha lugar</a><a href="p/linaje/">Linaje</a><a href="p/casi-nada/">Casi nada</a><a href="p/la-taqueria-3d/">La taquería 3D</a></div><div><h2>Apps</h2><a href="p/teixnematli/">Teixnematli</a><a href="p/amoxcalli/">Amoxcalli</a><a href="p/memo/">Memo</a><a href="p/cuicacalli/">Cuicacalli</a><a href="p/arco/">Arco</a><a href="p/grabadora-con-teleprompter/">Grabadora con teleprompter</a><a href="p/rep/">Rep</a><a href="p/ahorro-a-golpes/">Ahorro a golpes</a><a href="p/costup/">Costup</a><a href="p/herreroapp/">HerreroApp</a><a href="p/fotoshow/">FotoShow</a></div></div><!-- FICHAS:fin -->
 <p class="fnom" aria-hidden="true">René Salas</p><div class="fpie"><span>René Salas, Ciudad de México. Página, apps y juegos hechos con IA.</span><a class="btn" href="#top">Volver arriba</a></div></div></footer>
 
-<dialog class="vis glass" id="vis" aria-labelledby="vt"><div class="vbar"><h2 id="vt"></h2><a class="btn full" id="vfull" href="#">Abrir en pantalla completa</a><button type="button" class="btn k" id="vcerrar">Cerrar</button></div><iframe id="vfr" title="" allow="fullscreen; autoplay; microphone; camera; gamepad; accelerometer; gyroscope"></iframe></dialog>
-<dialog class="bus" id="bus" aria-label="Buscar"><div class="bus-h"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></svg><input type="search" id="busq" role="combobox" aria-expanded="true" aria-controls="busl" aria-autocomplete="list" aria-label="Buscar un juego, una app o una foto" placeholder="Juego, app o foto" autocomplete="off" spellcheck="false" enterkeyhint="go"><button type="button" class="btn k" id="busc">Cerrar</button></div><ul id="busl" role="listbox" aria-label="Resultados"></ul><p id="busn" role="status" hidden></p></dialog>
+<dialog class="vis glass" id="vis" aria-labelledby="vt"><div class="vbar"><h2 id="vt"></h2><button type="button" class="btn" id="vfull"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Pantalla completa</span></button><button type="button" class="btn k" id="vcerrar">Cerrar</button></div><div class="vgira" id="vgira" hidden><p>Gira tu celular para verlo más grande.</p><button type="button" class="btn ic" id="vgirax" aria-label="Quitar aviso"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div></dialog>
+<div class="nota" id="nota" role="status"></div>
+<dialog class="bus" id="bus" aria-label="Buscar"><div class="bus-h"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></svg><input type="search" id="busq" role="combobox" aria-expanded="true" aria-controls="busl" aria-autocomplete="list" aria-label="Buscar un juego, una app, una foto o cómo contratarme" placeholder="Juego, app, foto…" autocomplete="off" spellcheck="false" enterkeyhint="go"><button type="button" class="btn k" id="busc">Cerrar</button></div><ul id="busl" role="listbox" aria-label="Resultados"></ul><p id="busn" role="status" hidden></p><div class="btns" id="bussug" hidden><button type="button" class="btn" data-ir="contacto">Contratar a René</button><button type="button" class="btn" data-ir="juegos">Ver juegos</button><button type="button" class="btn" data-ir="apps">Ver apps</button></div></dialog>
 <dialog class="lb" id="lb" aria-label="Foto ampliada"><img id="lbi" alt=""><div class="lbar glass frost"><p><span id="lbt"></span> <small id="lbk"></small></p><div class="lctl"><button type="button" class="btn ic" id="lbp" aria-label="Foto anterior"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button><button type="button" class="btn ic" id="lbn" aria-label="Foto siguiente"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></button><button type="button" class="btn k" id="lbc">Cerrar</button></div></div></dialog>
 
+<script src="ventana.js"></script>
 <script src="enfoque.js"></script>
 <script src="vendor/gsap/gsap.min.js"></script>
 <script src="vendor/gsap/ScrollTrigger.min.js"></script>
@@ -568,7 +635,8 @@ dialog[open]::backdrop{animation:velo .45s ease}
    n = nombre,
    c = color del proyecto: pinta su portada y la luz de fondo de la página cuando se está viendo,
    p = plataforma, s = estado ('En diseño' lo manda a la lista «En diseño», con su imagen en chico),
-   d = descripción,
+   d = descripción completa (sale en su ficha),
+   b = resumen de un renglón o dos, hasta 90 letras, para su tarjeta y la vitrina (si falta, se usa d),
    k = tema de la app (estudio, musica, vida, taller, foto),
    i = captura para la portada, guardada en la carpeta img/ (opcional). Con captura, el proyecto también sale en la vitrina de la portada;
        sin captura, la portada muestra su nombre en grande sobre su color,
@@ -576,38 +644,44 @@ dialog[open]::backdrop{animation:velo .45s ease}
    v = su lugar en la vitrina de favoritos: 1 sale primero y abre la portada (necesita captura en i),
    m = clip corto del juego corriendo, guardado en clips/ (opcional): se mueve en la portada, la vitrina y su tarjeta,
    g = captura ancha para la vitrina, si la de i es de celular (opcional),
-   a = APK para descargar, guardado en descargar/apk/ (opcional): sale el botón «Descargar APK». */
+   a = APK para descargar, guardado en descargar/apk/ (opcional): sale el botón «Descargar APK» con su peso,
+   h = 1 si el juego se ve mejor con el celular acostado: sale el aviso de girarlo,
+   il = 1 si la imagen de i es una ilustración y no una captura,
+   t = pantallas reales de la app para su ficha (opcional): qué se ve en cada una. Los archivos son
+       img/apps/<nombre>-1.webp, -2.webp, -3.webp, en ese orden; con il, la primera también sale en la portada,
+   q = otras palabras con las que alguien lo buscaría (opcional), para el buscador.
+   Al terminar corre  node herramientas/fichas.mjs  (escribe las fichas, los enlaces y el peso de los APK). */
 const JUEGOS=[
- {n:'Última Fogata',v:2,c:'#ff7a00',p:'Web y Android · Godot',d:'Supervivencia zombie en pixel art: juntas recursos, construyes tu refugio y lo defiendes de noche. Armas que se rompen, objetos escondidos al azar, perks y multijugador en red local y por internet.',a:'descargar/apk/UltimaFogata.apk',w:'juegos/ultima-fogata/',i:'img/ultima-fogata.webp',m:'clips/ultima-fogata.mp4'},
- {n:'Ha lugar',c:'#1d4ed8',p:'Web · Android y PC',d:'Duelo de preguntas reales de Derecho en un juzgado, con un profesor como host. Pixel art, power-ups y humor mexicano: divertido pero educativo.',w:'juegos/ha-lugar/',i:'img/ha-lugar.webp',m:'clips/ha-lugar.mp4'},
- {n:'Linaje',v:3,c:'#2a9d4b',p:'Web y Android · Godot',d:'Evolución de especies en pixel art: empiezas como célula en el mar y llegas a la tierra, la tribu, las naciones y el espacio. Lo que haces decide en qué te conviertes. Versión 0.8: el espacio trae guías, minijuegos y regatear en el mercado.',a:'descargar/apk/Linaje.apk',w:'juegos/linaje/',i:'img/linaje.webp',m:'clips/linaje.mp4'},
- {n:'Casi nada',c:'#33553d',p:'Web · Pixel art · Historia',d:'Una historia corta y grotesca sobre la soledad en el trabajo. Decides una sola vez cómo vivir: ser de piedra, tenerlo todo o casi nada. Después solo vives noventa días: caminas, contestas correos, haces mole con tu mamá. Al final ves en cámara rápida las otras dos vidas.',w:'juegos/casi-nada/',i:'img/casi-nada.webp',m:'clips/casi-nada.mp4'},
- {n:'La taquería 3D',v:1,c:'#dd0077',p:'Web y Android · Three.js · 3D',d:'El puesto de Doña Chela en 3D: mueve la cámara, ve girar el trompo y atiende la fila en las 11 colonias. Contratas taqueros, mejoras el puesto y decides precio y carne.',a:'descargar/apk/LaTaqueria3D.apk',w:'juegos/taqueria-3d/',i:'img/taqueria-3d.webp',m:'clips/taqueria-3d.mp4'}
+ {n:'Última Fogata',v:2,c:'#ff7a00',p:'Web y Android · Godot',d:'Supervivencia zombie en pixel art: juntas recursos, construyes tu refugio y lo defiendes de noche. Armas que se rompen, objetos escondidos al azar, perks y multijugador en red local y por internet.',a:'descargar/apk/UltimaFogata.apk',w:'juegos/ultima-fogata/',i:'img/ultima-fogata.webp',m:'clips/ultima-fogata.mp4',h:1,b:'Supervivencia zombie en pixel art: juntas recursos, construyes tu refugio y lo defiendes.',q:'zombies terror sobrevivir apocalipsis multijugador'},
+ {n:'Ha lugar',c:'#1d4ed8',p:'Web · Android y PC',d:'Duelo de preguntas reales de Derecho en un juzgado, con un profesor como host. Pixel art, power-ups y humor mexicano: divertido pero educativo.',w:'juegos/ha-lugar/',i:'img/ha-lugar.webp',m:'clips/ha-lugar.mp4',b:'Duelo de preguntas reales de Derecho en un juzgado, con humor mexicano.',q:'abogado leyes trivia estudiar'},
+ {n:'Linaje',v:3,c:'#2a9d4b',p:'Web y Android · Godot',d:'Evolución de especies en pixel art: empiezas como célula en el mar y llegas a la tierra, la tribu, las naciones y el espacio. Lo que haces decide en qué te conviertes. Versión 0.8: el espacio trae guías, minijuegos y regatear en el mercado.',a:'descargar/apk/Linaje.apk',w:'juegos/linaje/',i:'img/linaje.webp',m:'clips/linaje.mp4',h:1,b:'De célula en el mar hasta el espacio: lo que haces decide en qué te conviertes.',q:'evolucion animales vida'},
+ {n:'Casi nada',c:'#33553d',p:'Web · Pixel art · Historia',d:'Una historia corta y grotesca sobre la soledad en el trabajo. Decides una sola vez cómo vivir: ser de piedra, tenerlo todo o casi nada. Después solo vives noventa días: caminas, contestas correos, haces mole con tu mamá. Al final ves en cámara rápida las otras dos vidas.',w:'juegos/casi-nada/',i:'img/casi-nada.webp',m:'clips/casi-nada.mp4',b:'Historia corta y grotesca sobre la soledad en el trabajo. Decides una sola vez cómo vivir.',q:'terror cuento narrativa oficina'},
+ {n:'La taquería 3D',v:1,c:'#dd0077',p:'Web y Android · Three.js · 3D',d:'El puesto de Doña Chela en 3D: mueve la cámara, ve girar el trompo y atiende la fila en las 11 colonias. Contratas taqueros, mejoras el puesto y decides precio y carne.',a:'descargar/apk/LaTaqueria3D.apk',w:'juegos/taqueria-3d/',i:'img/taqueria-3d.webp',m:'clips/taqueria-3d.mp4',b:'El puesto de Doña Chela en 3D: atiende la fila y mejora el puesto en las 11 colonias.',q:'tacos taquero comida cocina negocio pastor'}
 ];
 const APPS=[
- {n:'Teixnematli',v:4,c:'#1d4ed8',k:'estudio',p:'Android',s:'En prueba en Google Play',d:'Apuntes conectados por materia, como un mapa: notas enlazadas, imágenes y tarjetas de repaso.',w:'teixnematli/index.html',i:'img/teixnematli.webp',g:'img/teixnematli-ancha.webp'},
- {n:'Amoxcalli',c:'#7b5cff',k:'estudio',p:'Android',d:'«Casa de los libros» en náhuatl. Tu biblioteca de EPUB, PDF y videos, sin anuncios ni cuentas: pasas página con las teclas de volumen, eliges el estilo del cambio de hoja (deslizar, hoja que gira o fundido), lees PDF página por página y la portada crece hasta volverse el libro.',i:'img/amoxcalli.webp'},
- {n:'Memo',c:'#e63946',k:'musica',p:'Web y Android',d:'Memoriza letras de canciones con repaso activo: oculta palabras, deja solo las primeras letras, tarjetas de repaso y modo escenario. Ahora con look de escenario retro, 4 minijuegos de memoria (Arma el verso, Memorama, Palabra perdida y Ordena las líneas), XP y niveles de Aficionado a Leyenda, y un widget con tu verso del día.',a:'descargar/apk/Memo.apk',w:'apps/memo/',i:'img/memo-portada.webp'},
- {n:'Cuicacalli',c:'#ff7a00',k:'musica',p:'Android',d:'«Casa del canto» en náhuatl. Tu música sin anuncios ni internet: carpetas y playlists, letras sincronizadas, ecualizador y temporizador. Personalízala a tu gusto: temas con nombres en náhuatl, color libre, fondo vivo con la portada o una foto tuya, y portadas como disco que gira.',a:'descargar/apk/Cuicacalli.apk',i:'img/cuicacalli.webp'},
- {n:'Arco',c:'#8a4b2a',k:'musica',p:'Web y Android',d:'Aprende violín: lecciones, afinador, metrónomo y práctica con el micrófono.',a:'descargar/apk/Arco.apk',w:'apps/arco/',i:'img/arco.webp'},
- {n:'Grabadora con teleprompter',c:'#c1121f',k:'musica',p:'Linux y Android',d:'Graba leyendo tu guion en un teleprompter y mejora las frecuencias de tu voz.',i:'img/grabadora.webp'},
- {n:'Rep',c:'#2a9d4b',k:'vida',p:'Web y Android',d:'Registra tus rutinas de calistenia y gym: más de 120 ejercicios animados, con las máquinas más usadas del gimnasio.',w:'apps/rep/',i:'img/rep.webp',a:'descargar/apk/Rep.apk'},
- {n:'Ahorro a golpes',c:'#ffb703',k:'vida',p:'Web',d:'Tus metas de ahorro son villanos de cómic: véncelos con XP, rachas y notificaciones.',w:'apps/ahorro-a-golpes/',i:'img/ahorro.webp'},
- {n:'Costup',c:'#ff4fa3',k:'taller',p:'Android · Sin internet',d:'Aprende costura: tutoriales, moldes según tus medidas, perfiles de medidas y trucos. Más de 50 diseños de mujer y hombre.',a:'descargar/apk/Costup.apk',i:'img/costup.webp'},
- {n:'HerreroApp',v:5,c:'#455a64',k:'taller',p:'Android',d:'Diseña tus propios muebles y estructuras de herrería minimalistas, con planos y cortes.',a:'descargar/apk/HerreroApp.apk',i:'img/herreroapp.webp'},
- {n:'FotoShow',c:'#00a6c8',k:'foto',p:'Android',d:'Presenta tus fotos solas en el celular y ponles globos de cómic editables.',a:'descargar/apk/FotoShow.apk',i:'img/fotoshow.webp'}
+ {n:'Teixnematli',v:4,c:'#1d4ed8',k:'estudio',p:'Android',s:'En prueba en Google Play',d:'Apuntes conectados por materia, como un mapa: notas enlazadas, imágenes y tarjetas de repaso.',w:'teixnematli/index.html',i:'img/teixnematli.webp',g:'img/teixnematli-ancha.webp',t:['Una materia como mapa de planetas: cada nota es un planeta conectado','Repaso con preguntas de opción múltiple','La lista de materias, con cuántas tarjetas faltan por repasar'],q:'notas escuela estudiar tareas flashcards'},
+ {n:'Amoxcalli',c:'#7b5cff',k:'estudio',p:'Android',d:'«Casa de los libros» en náhuatl. Tu biblioteca de EPUB, PDF y videos, sin anuncios ni cuentas: pasas página con las teclas de volumen, eliges el estilo del cambio de hoja (deslizar, hoja que gira o fundido), lees PDF página por página y la portada crece hasta volverse el libro.',i:'img/amoxcalli.webp',il:1,b:'Tu biblioteca de EPUB, PDF y videos, sin anuncios ni cuentas.',t:['Tu biblioteca como planetas: PDF, EPUB, presentaciones y videos','La lista de libros con sus portadas y filtros','Los ajustes de lectura, con las teclas de volumen para pasar página'],q:'libros leer lector lectura ebook'},
+ {n:'Memo',c:'#e63946',k:'musica',p:'Web y Android',d:'Memoriza letras de canciones con repaso activo: oculta palabras, deja solo las primeras letras, tarjetas de repaso y modo escenario. Ahora con look de escenario retro, 4 minijuegos de memoria (Arma el verso, Memorama, Palabra perdida y Ordena las líneas), XP y niveles de Aficionado a Leyenda, y un widget con tu verso del día.',a:'descargar/apk/Memo.apk',w:'apps/memo/',i:'img/memo-portada.webp',il:1,b:'Memoriza letras de canciones con repaso activo, modo escenario y 4 minijuegos.',t:['La letra de «Las mañanitas» con palabras ocultas para repasar','Los cuatro minijuegos de memoria','El modo escenario, con la letra en grande'],q:'cantar cantante memorizar letra'},
+ {n:'Cuicacalli',c:'#ff7a00',k:'musica',p:'Android',d:'«Casa del canto» en náhuatl. Tu música sin anuncios ni internet: carpetas y playlists, letras sincronizadas, ecualizador y temporizador. Personalízala a tu gusto: temas con nombres en náhuatl, color libre, fondo vivo con la portada o una foto tuya, y portadas como disco que gira.',a:'descargar/apk/Cuicacalli.apk',i:'img/cuicacalli.webp',il:1,b:'Tu música sin anuncios ni internet, con letras sincronizadas y ecualizador.',q:'reproductor mp3 canciones escuchar'},
+ {n:'Arco',c:'#8a4b2a',k:'musica',p:'Web y Android',d:'Aprende violín: lecciones, afinador, metrónomo y práctica con el micrófono.',a:'descargar/apk/Arco.apk',w:'apps/arco/',i:'img/arco.webp',t:['Una lección ilustrada: las partes del violín y del arco','El afinador, que escucha tu violín','El repertorio, de Estrellita a Cielito lindo'],q:'tocar instrumento cuerdas clases'},
+ {n:'Grabadora con teleprompter',c:'#c1121f',k:'musica',p:'Linux y Android',d:'Graba leyendo tu guion en un teleprompter y mejora las frecuencias de tu voz.',i:'img/grabadora.webp',il:1,q:'grabar voz guion microfono podcast'},
+ {n:'Rep',c:'#2a9d4b',k:'vida',p:'Web y Android',d:'Registra tus rutinas de calistenia y gym: más de 120 ejercicios animados, con las máquinas más usadas del gimnasio.',w:'apps/rep/',i:'img/rep.webp',a:'descargar/apk/Rep.apk',b:'Registra tus rutinas de calistenia y gym, con más de 120 ejercicios animados.',t:['La pantalla de hoy: tu rutina, tu racha y tu semana','Una rutina lista, con sus ejercicios, series y repeticiones'],q:'ejercicio gimnasio entrenar pesas deporte'},
+ {n:'Ahorro a golpes',c:'#ffb703',k:'vida',p:'Web',d:'Tus metas de ahorro son villanos de cómic: véncelos con XP, rachas y notificaciones.',w:'apps/ahorro-a-golpes/',i:'img/ahorro.webp',t:['Tu primera meta convertida en villano','Un abono, que le pega al villano','La misión del día y los atajos para crear metas'],q:'dinero ahorrar finanzas guardar'},
+ {n:'Costup',c:'#ff4fa3',k:'taller',p:'Android · Sin internet',d:'Aprende costura: tutoriales, moldes según tus medidas, perfiles de medidas y trucos. Más de 50 diseños de mujer y hombre.',a:'descargar/apk/Costup.apk',i:'img/costup.webp',il:1,b:'Aprende costura: tutoriales, trucos y moldes según tus medidas.',q:'coser ropa vestido patrones'},
+ {n:'HerreroApp',v:5,c:'#455a64',k:'taller',p:'Android',d:'Diseña tus propios muebles y estructuras de herrería minimalistas, con planos y cortes.',a:'descargar/apk/HerreroApp.apk',i:'img/herreroapp.webp',q:'herreria muebles soldar metal mesa planos'},
+ {n:'FotoShow',c:'#00a6c8',k:'foto',p:'Android',d:'Presenta tus fotos solas en el celular y ponles globos de cómic editables.',a:'descargar/apk/FotoShow.apk',i:'img/fotoshow.webp',il:1,q:'presentacion diapositivas globos comic'}
 ];
 
 /* Tus fotos. FOTOS sale en la tira de «Fotografía»: un cuadro por álbum.
-   t = título, k = tema (retratos, halloween, muertos, box, lugares, arte), l = lugar (opcional), d = fecha,
+   t = título, k = tema (retratos, muertos, box, lugares, arte, halloween: los filtros salen en el orden de FOTO_TEMAS), l = lugar (opcional), d = fecha,
    f = fotos del álbum: un nombre de fotos/ig/ sin .webp (su miniatura va en fotos/ig/min/)
        o la ruta completa de otra foto, por ejemplo 'fotos/centro-1.jpg'.
    Ejemplo:  {t:'Madero de noche',k:'lugares',d:'2026-12-20',f:['fotos/centro-1.jpg','fotos/centro-2.jpg']},
-   MUSICA_FOTOS sale como fotos debajo de la sección de Música: {f:'fotos/musica-1.jpg',t:'En el salón'}.
-   MUSICA_VIDEOS sale justo arriba de esas fotos, un renglón por video:
+   MUSICA_FOTOS sale en Música, debajo de «Lleva mi música a tu evento»: f = la foto, t = qué se ve.
+   MUSICA_VIDEOS también sale en Música: el primero hasta arriba y los demás al final. Un renglón por video:
    f = el .mp4, p = su portada, t = título, d = texto chico, a = qué se ve (lo leen los lectores de pantalla),
    w:1 = se muestra completo en 16:9 en vez de recortado a 3:2 (para videos con letra). */
-const FOTO_TEMAS={retratos:'Retratos',halloween:'Halloween',muertos:'Día de Muertos',box:'Box',lugares:'Lugares',arte:'Artística'};
+const FOTO_TEMAS={retratos:'Retratos',muertos:'Día de Muertos',box:'Box',lugares:'Lugares',arte:'Artística',halloween:'Halloween'};
 const FOTOS=[
  {t:'Fabián en el ring',k:'box',l:'Campeonato de box',d:'2026-10-01',f:['2026-10-01-1','2026-10-01-2','2026-10-01-3','2026-10-01-4','2026-10-01-5','2026-10-01-6','2026-10-01-7','2026-10-01-8','2026-10-01-9']},
  {t:'Katia',k:'retratos',d:'2026-11-18',f:['2026-11-18-1','2026-11-18-2','2026-11-18-3','2026-11-18-4','2026-11-18-5']},
@@ -670,12 +744,17 @@ const FOTOS=[
  {t:'Talento venezolano',k:'retratos',l:'Centro Histórico',d:'2026-05-24',f:['2026-05-24-2-1','2026-05-24-2-2','2026-05-24-2-3']},
 ];
 const MUSICA_VIDEOS=[
+ {f:'videos/boogie-wonderland.mp4',p:'videos/boogie-wonderland.webp',t:'Boogie Wonderland',d:'Fotos de una presentación en un salón de eventos. Canción de Earth, Wind & Fire con The Emotions.',a:'Fotos de una presentación en un salón de eventos: un cantante de camisa blanca, a ratos con sombrero, y una cantante con estola negra, bajo luces rojas y moradas'},
  {f:'videos/de-color-rojo.mp4',p:'videos/de-color-rojo.webp',w:1,t:'De color rojo',d:'Canción propia. Video musical con letra.',a:'Dibujos en tinta y acuarela: un chico con guitarra en una azotea en blanco y negro y una chica pelirroja de vestido rojo con un candado azul al cuello, entre mariposas rojas'},
- {f:'videos/boogie-wonderland.mp4',p:'videos/boogie-wonderland.webp',t:'Boogie Wonderland',d:'Earth, Wind & Fire con The Emotions',a:'Fotos de una presentación en un salón de eventos: un cantante de camisa blanca, a ratos con sombrero, y una cantante con estola negra, bajo luces rojas y moradas'},
 ];
 const MUSICA_FOTOS=[
+ {f:'fotos/en-vivo-1.webp',t:'Cantante de camisa blanca con el brazo extendido y el micrófono en la mano, bajo luz roja'},
+ {f:'fotos/en-vivo-2.webp',t:'Cantante de lentes canta de frente entre las mesas de los invitados'},
+ {f:'fotos/en-vivo-3.webp',t:'Cantante se acomoda el sombrero en la pista, bajo luz morada'},
+ {f:'fotos/en-vivo-4.webp',t:'Cantante con sombrero extiende la mano hacia el público'},
 ];
 /* ===== FIN DE LO EDITABLE ===== */
+/* PESOS:inicio (lo escribe herramientas/fichas.mjs) */const PESOS={"descargar/apk/UltimaFogata.apk":"26.7 MB","descargar/apk/Linaje.apk":"27.7 MB","descargar/apk/LaTaqueria3D.apk":"5.8 MB","descargar/apk/Memo.apk":"4.6 MB","descargar/apk/Cuicacalli.apk":"2.5 MB","descargar/apk/Arco.apk":"10.5 MB","descargar/apk/Rep.apk":"8.9 MB","descargar/apk/Costup.apk":"11.7 MB","descargar/apk/HerreroApp.apk":"23.7 MB","descargar/apk/FotoShow.apk":"10.1 MB"};/* PESOS:fin */
 
 const K={estudio:'Estudio',musica:'Música',vida:'Día a día',taller:'Taller',foto:'Foto'};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
@@ -718,15 +797,20 @@ const luzPon=x=>{if(luzDe===x)return;luzDe=x;const sig=capas[capa^=1];
  sig.classList.add('on');capas[capa^1].classList.remove('on')};
 
 /* ---- Tarjetas ---- */
-const acts=(x,j)=>{let h='';
- if(x.w)h+=`<button type="button" class="btn k" data-w="${esc(x.w)}" data-n="${esc(x.n)}">${j?'Jugar aquí':'Usar aquí'}</button>`;
- if(x.a)h+=`<a class="btn${x.w?'':' k'}" href="${esc(x.a)}">Descargar APK</a>`;
+/* Botones de un proyecto. En iPhone y iPad el APK no sirve, así que no se ofrece */
+const IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const abreEn=x=>`data-w="${esc(x.w)}" data-n="${esc(x.n)}"${x.h?' data-h="1"':''}`;
+const jugar=(x,j)=>x.w?`<button type="button" class="btn k" ${abreEn(x)}>${j?'Jugar aquí':'Usar aquí'}</button>`:'';
+const apk=x=>{if(!x.a)return '';if(IOS)return x.w?'':'<p class="soon">Solo para Android</p>';const mb=PESOS[x.a];
+ return `<a class="btn${x.w?'':' k'}" href="${esc(x.a)}" data-apk="${TODO.findIndex(t=>t[0]===x)}" aria-label="Descargar APK${mb?' '+mb:''} de ${esc(x.n)}"><span class="dl">Descargar </span>APK ${mb?`<small>${mb}</small>`:''}</a>`};
+const pantalla=(x,i)=>`img/apps/${slug(x.n)}-${i}.webp`;
+const acts=(x,j)=>{const h=jugar(x,j)+apk(x);
  return `<div class="acts">${h||'<p class="soon">Próximamente</p>'}<a class="tx" href="p/${slug(x.n)}/" aria-label="Ver más de ${esc(x.n)}">Ver más</a></div>`};
 const cov=(x,j)=>{
- const dentro=(x.i?`<img src="${esc(x.i)}" alt="${x.w?'':'Captura de '+esc(x.n)}" loading="lazy" decoding="async">`:`<span class="word" aria-hidden="true">${esc(x.n.split(' ')[0])}</span>`)+(x.w?`<span class="here glass frost">${j?'Se juega aquí':'Se usa aquí'}</span>`:'');
- return x.w?`<button type="button" class="cov" style="--c:${esc(x.c)}" data-w="${esc(x.w)}" data-n="${esc(x.n)}" aria-label="${j?'Se juega aquí':'Se usa aquí'}: ${esc(x.n)}">${dentro}</button>`:`<div class="cov" style="--c:${esc(x.c)}">${dentro}</div>`};
+ const dentro=(x.i?`<img src="${esc(x.i)}" alt="${x.w||(x.il&&x.t)?'':(x.il?'Ilustración de ':'Captura de ')+esc(x.n)}" loading="lazy" decoding="async">${x.il&&x.t?`<img class="tall" src="${pantalla(x,1)}" alt="${x.w?'':'Captura de '+esc(x.n)}" loading="lazy" decoding="async">`:''}`:`<span class="word" aria-hidden="true">${esc(x.n.split(' ')[0])}</span>`)+(x.w?`<span class="here glass frost">${j?'Se juega aquí':'Se usa aquí'}</span>`:'');
+ return x.w?`<button type="button" class="cov" style="--c:${esc(x.c)}" ${abreEn(x)} aria-label="${j?'Se juega aquí':'Se usa aquí'}: ${esc(x.n)}">${dentro}</button>`:`<div class="cov" style="--c:${esc(x.c)}">${dentro}</div>`};
 const tier=x=>x.s==='En diseño'?'idea':'play';
-const card=j=>(x,n)=>`<article class="card glass rv" data-p="${TODO.findIndex(t=>t[0]===x)}"${x.k?` data-k="${esc(x.k)}" style="view-transition-name:app${n}"`:''}>${cov(x,j)}<div class="bd"><h3><a href="p/${slug(x.n)}/">${esc(x.n)}</a></h3><p class="meta">${esc(x.p)}. ${esc(x.s||'En desarrollo')}.</p><p class="d">${esc(x.d)}</p>${acts(x,j)}</div></article>`;
+const card=j=>(x,n)=>`<article class="card glass rv" data-p="${TODO.findIndex(t=>t[0]===x)}"${x.k?` data-k="${esc(x.k)}" style="view-transition-name:app${n}"`:''}>${cov(x,j)}<div class="bd"><h3><a href="p/${slug(x.n)}/">${esc(x.n)}</a></h3><p class="meta">${esc(x.p)}${x.s?`. ${esc(x.s)}`:''}</p><p class="d">${esc(x.b||x.d)}</p>${acts(x,j)}</div></article>`;
 const jugables=JUEGOS.filter(x=>tier(x)==='play').sort((a,b)=>!!b.w-!!a.w),ideas=JUEGOS.filter(x=>tier(x)==='idea');
 $('lj-play').innerHTML=jugables.map(card(1)).join('');
 $('lj-idea').innerHTML=ideas.map(x=>`<li${x.i?' class="con"':''}>${x.i?`<img src="${esc(x.i)}" alt="" loading="lazy" decoding="async">`:''}<strong>${esc(x.n)}</strong><p>${esc(x.d)}</p><span>${esc(x.p)}</span></li>`).join('');
@@ -775,13 +859,18 @@ else if('IntersectionObserver' in window){const o=new IntersectionObserver(es=>e
  if('IntersectionObserver' in window){const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');o.unobserve(e.target)}}),{rootMargin:'0px 0px -12% 0px'});shs.forEach(x=>o.observe(x))}
  else shs.forEach(x=>x.classList.add('in'))}
 
-/* ---- Ventana para jugar o usar ---- */
-const vis=$('vis'),vfr=$('vfr');
+/* ---- Ventana para jugar o usar (ventana.js) ---- */
+const vis=$('vis');
 const pausa=()=>{root.classList.toggle('enc',vis.open);lienzo.visible(!vis.open&&enEscena)};
-document.addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(!b)return;
- $('vt').textContent=b.dataset.n;vfr.title=b.dataset.n;vfr.src=b.dataset.w;$('vfull').href=b.dataset.w;vis.showModal();pausa();vfr.focus()});
-$('vcerrar').addEventListener('click',()=>vis.close());
-vis.addEventListener('close',()=>{vfr.src='about:blank';pausa()});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(b){Ventana.juega(b.dataset);pausa()}});
+vis.addEventListener('close',pausa);
+
+/* Al tocar un APK: qué sigue. La descarga sola no dice cómo instalarla */
+{const nota=$('nota');let reloj=0;const quita=()=>{clearTimeout(reloj);nota.replaceChildren()};
+document.addEventListener('click',e=>{const a=e.target.closest('[data-apk]');if(!a)return;const [x,j]=TODO[a.dataset.apk];
+ nota.innerHTML=`<div class="glass frost"><p>Se está bajando ${esc(x.n)}. <a href="p/${slug(x.n)}/#instalar">Cómo ${j?'instalarlo':'instalarla'}</a></p><button type="button" class="btn ic" aria-label="Quitar aviso"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>`;
+ clearTimeout(reloj);reloj=setTimeout(quita,20000)});
+nota.addEventListener('click',e=>{if(e.target.closest('button'))quita()})}
 
 /* ---- Escena: un lienzo detrás de la portada y la vitrina ----
    En la portada los favoritos pasan de fondo en píxeles grandes (la lente los deja ver nítidos).
@@ -792,7 +881,6 @@ const lienzo=Enfoque($('lienzo'),{calma:!cine}),fxsec=$('fxsec'),fxl=$('fxl'),fx
 let fi=-1,hi=0,enPantalla=-1,enPortada=true,enEscena=true,arriba=true,fxST=null,bajado=0;
 const GRANO=()=>chico.matches?4.4:5;
 const palabras=t=>t.split(/\s+/).filter(Boolean).map(w=>`<span class="fx-m"><span class="fx-w">${esc(w)}</span></span>`).join(' ');
-const jugar=(x,j)=>x.w?`<button type="button" class="btn k" data-w="${esc(x.w)}" data-n="${esc(x.n)}">${j?'Jugar aquí':'Usar aquí'}</button>`:'';
 /* Un proyecto de celular sin captura ancha se ve como teléfono, con sus píxeles grandes de fondo */
 const deCel=x=>x.alto&&!x.g;
 const grano=()=>{const x=SHOW[Math.max(0,enPantalla)]?.[0];lienzo.nivel(arriba?GRANO()*(1-bajado):x&&deCel(x)?5:0);lienzo.lente(arriba?1-Math.min(1,bajado*2.4):0)};
@@ -816,13 +904,13 @@ if(N&&G){
   if(!arriba||bajado>.42)proyecta(to);
   celular(x);
   nt.classList.add('on');gsap.killTweensOf(nt.querySelectorAll('.fx-w'));
-  gsap.fromTo(nt.querySelectorAll('.fx-w'),{yPercent:down?112:-112},{yPercent:0,duration:FXD,stagger:FXD?.05:0,ease:'power3.out'});
-  if(ot){const ow=ot.querySelectorAll('.fx-w');gsap.killTweensOf(ow);gsap.to(ow,{yPercent:down?-112:112,duration:FXD*.6,ease:'power3.in',onComplete:()=>{if(fi!==from)ot.classList.remove('on')}})}
+  gsap.fromTo(nt.querySelectorAll('.fx-w'),{yPercent:down?136:-136},{yPercent:0,duration:FXD,stagger:FXD?.05:0,ease:'power3.out'});
+  if(ot){const ow=ot.querySelectorAll('.fx-w');gsap.killTweensOf(ow);gsap.to(ow,{yPercent:down?-136:136,duration:FXD*.6,ease:'power3.in',onComplete:()=>{if(fi!==from)ot.classList.remove('on')}})}
   lis.forEach((b,i)=>{b.classList.toggle('on',i===to);i===to?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current')});
   if(chico.matches){const sc=fxl.parentElement,b=lis[to];sc.scrollTo({left:b.offsetLeft-(sc.clientWidth-b.offsetWidth)/2,behavior:calm||from<0?'auto':'smooth'})}
   $('fxk').textContent=(j?'Juego':'App')+' · '+x.p;
-  $('fxd').textContent=x.d;
-  $('fxa').innerHTML=jugar(x,j)+(x.a?`<a class="btn${x.w?'':' k'}" href="${esc(x.a)}">Descargar APK</a>`:'')+`<a class="fx-mas" href="p/${slug(x.n)}/">Ver más</a>`;
+  $('fxd').textContent=x.b||x.d;
+  $('fxa').innerHTML=jugar(x,j)+apk(x)+`<a class="fx-mas" href="p/${slug(x.n)}/">Ver más</a>`;
   if(from>=0&&!arriba&&window.sonido)window.sonido('pasar')};
  fxST=ScrollTrigger.create({trigger:fxsec,start:'top top',end:'bottom bottom',onUpdate:t=>fxGo(Math.min(N-1,Math.floor(t.progress*N)))});
  /* De la portada a la vitrina: el scroll enfoca los píxeles */
@@ -831,8 +919,9 @@ if(N&&G){
  portada(0);fxGo(0);$('ahora').hidden=false;
  fxl.addEventListener('click',e=>{const b=e.target.closest('[data-fx]');if(!b)return;const i=+b.dataset.fx;fxGo(i);scrollTo({top:fxST.start+(i+.5)/N*(fxST.end-fxST.start),behavior:calm?'auto':'smooth'})});
  (document.fonts?document.fonts.ready:Promise.resolve()).then(()=>ScrollTrigger.refresh());
- /* En la portada pasa al siguiente favorito cada 8 segundos, si nadie lo pausó */
- setInterval(()=>{if(cine&&!quieto&&N>1&&bajado<.15&&arriba&&!document.hidden&&!document.querySelector('dialog[open]')&&!$('ahora').contains(document.activeElement)&&!$('ahora').matches(':hover'))portada((hi+1)%N)},8000);
+ /* En la portada pasa al siguiente juego favorito cada 8 segundos, si nadie lo pausó ni acaba de tocar la pantalla */
+ const pasan=SHOW.map((_,i)=>i).filter(i=>SHOW[i][1]);let toque=0;addEventListener('pointerdown',()=>{toque=Date.now()},{passive:true,capture:true});
+ setInterval(()=>{if(cine&&!quieto&&N>1&&bajado<.15&&arriba&&!document.hidden&&!document.querySelector('dialog[open]')&&!$('ahora').contains(document.activeElement)&&!$('ahora').matches(':hover')&&pasan.length>1&&Date.now()-toque>8000)portada(pasan[(pasan.indexOf(hi)+1)%pasan.length])},8000);
  $('aha').addEventListener('click',e=>{if(!e.target.closest('#quieto'))return;quieto=!quieto;guarda('quieto',quieto?'1':'0');lienzo.pausa(quieto);$('quieto').outerHTML=PAUSA();$('quieto').focus();if(quieto)document.querySelectorAll('.card').forEach(c=>mueve(c,0))});
  $('top').addEventListener('pointermove',e=>lienzo.mira(e.clientX,e.clientY));$('top').addEventListener('pointerdown',e=>lienzo.mira(e.clientX,e.clientY));
  if(quieto)lienzo.pausa(true);
@@ -862,9 +951,10 @@ if('IntersectionObserver' in window){
 
  /* La luz de fondo sigue a lo que queda al centro de la pantalla: en la portada, la vitrina; en juegos y apps, la tarjeta;
     en lo demás vuelve a blanco y negro. */
- const vivos=new Set(),po=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?vivos.add(e.target):vivos.delete(e.target));enPortada=vivos.size>0;if(enPortada&&enPantalla>=0)luzPon(SHOW[enPantalla][0])},{rootMargin:'-45% 0px -45% 0px'});
+ let alCentro=null;const tinte=()=>{if(enPortada||!alCentro)return;const p=alCentro.dataset.p;luzPon(p!==undefined?TODO[p][0]:alCentro.id==='musica'?genLuz:null)};
+ const vivos=new Set(),po=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?vivos.add(e.target):vivos.delete(e.target));enPortada=vivos.size>0;if(enPortada){if(enPantalla>=0)luzPon(SHOW[enPantalla][0])}else tinte()},{rootMargin:'-45% 0px -45% 0px'});
  po.observe($('top'));po.observe($('vitrina'));
- const centro=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting||enPortada)return;const p=e.target.dataset.p;luzPon(p!==undefined?TODO[p][0]:e.target.id==='musica'?genLuz:null)}),{rootMargin:'-46% 0px -46% 0px'});
+ const centro=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)alCentro=e.target});tinte()},{rootMargin:'-46% 0px -46% 0px'});
  document.querySelectorAll('.card,#lj-idea,#musica,#foto,#contacto').forEach(el=>centro.observe(el));
 }
 
@@ -881,7 +971,7 @@ const GEN=[{k:'rock',n:'Rock',c:'#e63946',t:'Guitarras arriba y a todo volumen.'
 const gen=$('gen'),frase=$('frase');
 gen.innerHTML=GEN.map(g=>`<button type="button" aria-pressed="false" data-g="${g.k}">${esc(g.n)}</button>`).join('');
 gen.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const g=GEN[[...gen.children].indexOf(b)];
- [...gen.children].forEach(o=>o.setAttribute('aria-pressed',String(o===b)));frase.textContent=g.t;$('wam').href=WA+encodeURIComponent(`Hola René, vi tu página y quiero que cantes en mi evento. Me gusta: ${g.n.toLowerCase()}.`);genLuz=g;luzPon(g);const q=$('eq');q.style.setProperty('--gc',g.c);if(!calm){q.classList.remove('toca');void q.offsetWidth;q.classList.add('toca')}
+ [...gen.children].forEach(o=>o.setAttribute('aria-pressed',String(o===b)));frase.textContent=`${g.t} Ya va en tu mensaje.`;$('wam').href=WA+encodeURIComponent(`Hola René, vi tu página y quiero que cantes en mi evento. Me gusta: ${g.n.toLowerCase()}.`);genLuz=g;luzPon(g);const q=$('eq');q.style.setProperty('--gc',g.c);if(!calm){q.classList.remove('toca');void q.offsetWidth;q.classList.add('toca')}
  if(!calm){frase.classList.remove('cambia');void frase.offsetWidth;frase.classList.add('cambia')}});
 
 /* ---- Fotos: tira de álbumes y visor ---- */
@@ -890,7 +980,7 @@ const show=i=>{at=(i+set.length)%set.length;const p=set[at];lbi.src=p.f;lbi.alt=
  /* La siguiente y la anterior se van bajando para que pasen sin espera */
  [1,-1].forEach(d=>{const q=set[(at+d+set.length)%set.length];if(q)new Image().src=q.f})};
 /* La miniatura crece hasta volverse la foto grande */
-const openLb=(s,i,mini)=>{set=s;const abre=()=>{show(i);lb.showModal()};
+const openLb=(s,i,mini)=>{set=s;const abre=()=>{show(i);Capas.abre(lb)};
  if(calm||!mini||!document.startViewTransition){abre();return}
  mini.style.viewTransitionName='foto';
  const t=document.startViewTransition(async()=>{mini.style.viewTransitionName='';lbi.style.viewTransitionName='foto';abre();try{await Promise.race([lbi.decode(),new Promise(r=>setTimeout(r,350))])}catch(e){}});
@@ -917,7 +1007,7 @@ let fvis=ALB,plano=[],verHoja=false;
 const hoja=$('hoja'),fila='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('c',e.isIntersecting)),{rootMargin:'-36% 0px -36% 0px'}):null;
 const pintaHoja=()=>{fila?.disconnect();hoja.innerHTML=plano.map((p,i)=>`<button type="button" data-i="${i}" aria-label="Ver ${esc(p.t)}${p.n>1?`, foto ${p.j} de ${p.n}`:''}"><img src="${esc(p.m)}" alt="" loading="lazy" decoding="async"></button>`).join('');fila&&[...hoja.children].forEach(b=>fila.observe(b))};
 $('fver').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;verHoja=b.dataset.v==='hoja';[...$('fver').children].forEach(o=>o.setAttribute('aria-pressed',String(o===b)));
- const go=()=>{rollo.hidden=verHoja;hoja.hidden=!verHoja;if(verHoja)pintaHoja();G&&ScrollTrigger.refresh()};
+ const go=()=>{rollo.hidden=$('pasa').hidden=verHoja;hoja.hidden=!verHoja;if(verHoja)pintaHoja();G&&ScrollTrigger.refresh()};
  if(!calm&&document.startViewTransition)document.startViewTransition(go);else go()});
 hoja.addEventListener('click',e=>{const b=e.target.closest('button');if(b)openLb(plano,+b.dataset.i,b.querySelector('img'))});
 const pinta=()=>{
@@ -930,7 +1020,7 @@ const pinta=()=>{
 
  $('fcuenta').textContent=`${fvis.length} ${fvis.length===1?'álbum':'álbumes'}, ${plano.length} fotos.`};
 if(ALB.length){
- const temas=[...new Set(ALB.map(a=>a.k).filter(Boolean))],ff=$('ffilt');
+ const hay=new Set(ALB.map(a=>a.k).filter(Boolean)),temas=[...new Set([...Object.keys(FOTO_TEMAS),...hay])].filter(k=>hay.has(k)),ff=$('ffilt');
  if(temas.length>1){ff.hidden=false;ff.innerHTML=`<button type="button" aria-pressed="true" data-k="">Todas</button>`+temas.map(k=>`<button type="button" aria-pressed="false" data-k="${esc(k)}">${esc(FOTO_TEMAS[k]||k)}</button>`).join('');
   ff.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ff.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));const k=b.dataset.k;fvis=k?ALB.filter(a=>a.k===k):ALB;pinta()})}
  pinta()}
@@ -940,10 +1030,15 @@ rollo.addEventListener('click',e=>{const b=e.target.closest('button.fr');if(b&&m
 {let x0=0,s0=0,on=0;rollo.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;on=1;mv=0;x0=e.clientX;s0=rollo.scrollLeft});
  addEventListener('pointermove',e=>{if(!on)return;mv=Math.abs(e.clientX-x0);if(mv>5)rollo.classList.add('drag');rollo.scrollLeft=s0-(e.clientX-x0)});
  addEventListener('pointerup',()=>{on=0;rollo.classList.remove('drag')})}
+/* Flechas de la tira, para quien usa mouse */
+{const pasa=$('pasa'),[a,b]=pasa.children,mira=()=>{a.disabled=rollo.scrollLeft<8;b.disabled=rollo.scrollLeft>rollo.scrollWidth-rollo.clientWidth-8};
+ pasa.addEventListener('click',e=>{const d=e.target.closest('button')?.dataset.d;if(d)rollo.scrollBy({left:d*rollo.clientWidth*.8,behavior:calm?'auto':'smooth'})});
+ rollo.addEventListener('scroll',mira,{passive:true});new ResizeObserver(mira).observe(rollo);mira()}
 /* Los videos no se descargan hasta que alguien les da reproducir */
-if(MUSICA_VIDEOS.length){const v=$('vids');v.hidden=false;v.innerHTML=MUSICA_VIDEOS.map(x=>`<figure class="vid glass${x.w?' an':''}"><video controls playsinline preload="none"${x.p?` poster="${esc(x.p)}"`:''} src="${esc(x.f)}" aria-label="${esc('Video: '+x.t+(x.a?'. '+x.a:''))}"></video><figcaption><h3>${esc(x.t)}</h3>${x.d?`<p>${esc(x.d)}</p>`:''}</figcaption></figure>`).join('')}
+{const video=x=>`<figure class="vid glass${x.w?' an':''}"><video controls playsinline preload="none"${x.p?` poster="${esc(x.p)}"`:''} src="${esc(x.f)}" aria-label="${esc('Video: '+x.t+(x.a?'. '+x.a:''))}"></video><figcaption><h3>${esc(x.t)}</h3>${x.d?`<p>${esc(x.d)}</p>`:''}</figcaption></figure>`;
+ const pon=(v,l)=>{v.hidden=!l.length;v.innerHTML=l.map(video).join('')};pon($('vids'),MUSICA_VIDEOS.slice(0,1));pon($('vids2'),MUSICA_VIDEOS.slice(1))}
 /* Mientras suena un video, la luz de fondo toma sus colores y late con la música, igual que el ecualizador */
-{const vs=[...document.querySelectorAll('#vids video')],amb=document.querySelector('.amb'),barras=[...$('eq').children],lz=document.createElement('canvas');lz.width=lz.height=6;const lg=lz.getContext('2d',{willReadFrequently:true});
+{const vs=[...document.querySelectorAll('.vids video')],amb=document.querySelector('.amb'),barras=[...$('eq').children],lz=document.createElement('canvas');lz.width=lz.height=6;const lg=lz.getContext('2d',{willReadFrequently:true});
  let ctx=null,an=null,datos=null,sonando=null,raf=0,ult=0;const cables=new WeakMap();
  const conecta=async v=>{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;ctx||=new AC();
   /* Si el navegador no deja prender el audio, el video suena normal y solo no late */
@@ -958,7 +1053,7 @@ if(MUSICA_VIDEOS.length){const v=$('vids');v.hidden=false;v.innerHTML=MUSICA_VID
  vs.forEach(v=>{v.addEventListener('play',()=>{vs.forEach(o=>o!==v&&o.pause());sonando=v;$('eq').classList.add('vivo');conecta(v);if(!raf)raf=requestAnimationFrame(late)});
   const fin=()=>{if(sonando!==v)return;sonando=null;amb.style.transform=amb.style.filter='';$('eq').classList.remove('vivo');genLuz=null;luzPon(null)};v.addEventListener('pause',fin);v.addEventListener('ended',fin)});
 }
-if(MUSICA_FOTOS.length){const p=$('polas');p.hidden=false;p.innerHTML=MUSICA_FOTOS.map((x,i)=>`<button type="button" class="pola glass" data-i="${i}" aria-label="Ampliar foto${x.t?': '+esc(x.t):''}"><img src="${esc(x.f)}" alt="${esc(x.t||'René Salas cantando')}" loading="lazy" decoding="async">${esc(x.t||'')}</button>`).join('');p.addEventListener('click',e=>{const b=e.target.closest('.pola');if(b)openLb(MUSICA_FOTOS,+b.dataset.i)})}
+if(MUSICA_FOTOS.length){const p=$('polas');p.hidden=false;p.innerHTML=MUSICA_FOTOS.map((x,i)=>`<button type="button" class="pola" data-i="${i}" aria-label="Ampliar foto${x.t?': '+esc(x.t):''}"><img src="${esc(x.f)}" alt="" loading="lazy" decoding="async"></button>`).join('');p.addEventListener('click',e=>{const b=e.target.closest('.pola');if(b)openLb(MUSICA_FOTOS.map((x,i,l)=>({...x,j:i+1,n:l.length})),+b.dataset.i,b.querySelector('img'))})}
 
 /* ---- Contacto: arma el mensaje de WhatsApp con lo que elijan ---- */
 {const Q=[['Cantante para un evento','Quiero que cantes en mi evento'],['Sesión de fotos','Quiero una sesión de fotos'],['Tus apps o juegos','Quiero hablarte de tus apps o juegos'],['Otra cosa','Quiero preguntarte algo']];
@@ -966,24 +1061,36 @@ if(MUSICA_FOTOS.length){const p=$('polas');p.hidden=false;p.innerHTML=MUSICA_FOT
  const f=$('cita'),hoy=new Date();$('citaf').min=new Date(hoy-hoy.getTimezoneOffset()*6e4).toISOString().slice(0,10);
  const arma=()=>{const i=+f.elements.q.value,conCita=i<2,fe=$('citaf').value,lu=$('cital').value.trim().replace(/\s+/g,' ');
   f.querySelector('.dos').hidden=!conCita;
-  const cuando=conCita&&fe?' el '+new Date(fe+'T12:00').toLocaleDateString('es-MX',{weekday:'long',day:'numeric',month:'long'}):'',donde=conCita&&lu?` en ${lu}`:'';
+  const cuando=conCita&&fe?' el '+new Date(fe+'T12:00').toLocaleDateString('es-MX',{weekday:'long',day:'numeric',month:'long'}).replace(',',''):'',donde=conCita&&lu?` en ${lu}`:'';
   const m=`Hola René, vi tu página. ${Q[i][1]}${cuando}${donde}.`;$('citam').textContent=m;$('citaw').href=WA+encodeURIComponent(m)};
- f.addEventListener('input',arma);f.addEventListener('submit',e=>{e.preventDefault();$('citaw').click()});arma()}
+ f.addEventListener('input',arma);f.addEventListener('submit',e=>{e.preventDefault();$('citaw').click()});arma();
+ /* «Pedir una sesión de fotos» llega con esa opción ya elegida */
+ document.addEventListener('click',e=>{const a=e.target.closest('[data-cita]');if(a){f.elements.q.value=a.dataset.cita;arma()}})}
 
 /* ---- Buscador: juegos, apps, álbumes de fotos y secciones. Se abre con el botón, con / o con Ctrl+K ---- */
-{const bus=$('bus'),q=$('busq'),ul=$('busl'),no=$('busn'),lim=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
- const TODOS=[...TODO.map(([x,j])=>({n:x.n,s:x.p,t:j?'Juego':'App',c:x.c,i:x.i,k:lim(`${x.n} ${x.p} ${x.d} ${K[x.k]||''} ${j?'juego':'app'}`),go:()=>{location.href=`p/${slug(x.n)}/`}})),
-  ...MUSICA_VIDEOS.map((x,i)=>({n:x.t,s:x.d,t:'Video',i:x.p,k:lim(`${x.t} ${x.d} musica video cancion`),go:()=>{const v=document.querySelectorAll('#vids video')[i];v.scrollIntoView({behavior:calm?'auto':'smooth',block:'center'});v.focus({preventScroll:true})}})),
-  ...ALB.map(a=>({n:a.t,s:[FOTO_TEMAS[a.k],a.l].filter(Boolean).join(', '),t:a.f.length>1?`${a.f.length} fotos`:'Foto',i:a.f[0][1],k:lim(`${a.t} ${a.l||''} ${FOTO_TEMAS[a.k]||''} foto`),go:()=>openLb(a.f.map(([f],j)=>({f,t:[a.t,a.l].filter(Boolean).join(', '),j:j+1,n:a.f.length})),0)})),
-  {n:'Contratar a René',s:'Para cantar o para fotos',t:'Contacto',k:lim('contratar contacto whatsapp telefono evento cantante sesion precio'),go:()=>{$('contacto').scrollIntoView({behavior:calm?'auto':'smooth'})}}];
+{const bus=$('bus'),q=$('busq'),ul=$('busl'),no=$('busn'),sug=$('bussug'),lim=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+ const ve=id=>()=>$(id).scrollIntoView({behavior:calm?'auto':'smooth'});
+ const TODOS=[...TODO.map(([x,j])=>({n:x.n,s:x.p,t:j?'Juego':'App',c:x.c,i:x.i,k:lim(`${x.n} ${x.p} ${x.d} ${K[x.k]||''} ${j?'juego videojuego jugar':'app aplicacion'} ${x.a?'apk descargar bajar instalar android':''} ${x.w?'web navegador':''} ${x.q||''}`),u:`p/${slug(x.n)}/`})),
+  {n:'Contratar a René',s:'Para cantar o para fotos',t:'Contacto',k:lim('contratar contacto whatsapp telefono llamar evento cantante cantar musico boda fiesta xv quince cumpleaños serenata fotografo sesion precio costo cotizar'),go:ve('contacto')},
+  {n:'Música',s:'Lo que canto y mis videos',t:'Sección',k:lim('musica cantar cantante canto voz cancion guitarra rock ranchero regional mexicano big band evento boda sopren'),go:ve('musica')},
+  {n:'Fotografía',s:'Todos mis álbumes',t:'Sección',k:lim('fotografia foto fotografo album retrato sesion evento boda'),go:ve('foto')},
+  ...MUSICA_VIDEOS.map((x,i)=>({n:x.t,s:x.d,t:'Video',i:x.p,k:lim(`${x.t} ${x.d} ${x.a||''} musica video cancion cantar`),go:()=>{const v=document.querySelectorAll('.vids video')[i];v.scrollIntoView({behavior:calm?'auto':'smooth',block:'center'});v.focus({preventScroll:true})}})),
+  {n:'Instagram de música',s:'@sopren_m',t:'Enlace',k:'instagram musica sopren redes',u:'https://www.instagram.com/sopren_m/'},
+  {n:'Instagram de foto',s:'@rene.iso',t:'Enlace',k:'instagram foto rene iso redes',u:'https://www.instagram.com/rene.iso/'},
+  {n:'TikTok',s:'@sopren.0',t:'Enlace',k:'tiktok tik tok sopren redes video',u:'https://www.tiktok.com/@sopren.0'},
+  {n:'Ko-fi',s:'Invítame un café',t:'Enlace',k:'ko-fi kofi cafe donar apoyar propina',u:'https://ko-fi.com/srcoldplaysp'},
+  ...ALB.map(a=>({n:a.t,s:[FOTO_TEMAS[a.k],a.l].filter(Boolean).join(', '),t:a.f.length>1?`${a.f.length} fotos`:'Foto',i:a.f[0][1],k:lim(`${a.t} ${a.l||''} ${FOTO_TEMAS[a.k]||''} foto`),go:()=>openLb(a.f.map(([f],j)=>({f,t:[a.t,a.l].filter(Boolean).join(', '),j:j+1,n:a.f.length})),0)}))];
+ /* «tacos» encuentra «taco» y «zombies», «zombie»: se compara sin la terminación del plural */
+ const raiz=w=>{const c=w.replace(/(es|s)$/,'');return c.length>2?c:w};
  let vis=[],sel=0;
  const marca=i=>{sel=i;[...ul.children].forEach((l,k)=>l.setAttribute('aria-selected',String(k===i)));const l=ul.children[i];if(l){q.setAttribute('aria-activedescendant',l.id);l.scrollIntoView({block:'nearest'})}else q.removeAttribute('aria-activedescendant')};
- const lista=()=>{const p=lim(q.value.trim()).split(/\s+/).filter(Boolean);
-  vis=TODOS.map(x=>{if(!p.length)return [x,x.go&&TODO.some(([y])=>y.n===x.n)?1:0];if(!p.every(w=>x.k.includes(w)))return [x,0];const n=lim(x.n);return [x,n.startsWith(p[0])?4:n.includes(p[0])?3:1]}).filter(r=>r[1]).sort((a,b)=>b[1]-a[1]).slice(0,40).map(r=>r[0]);
+ const lista=()=>{const p=lim(q.value.trim()).split(/\s+/).filter(Boolean).map(raiz);
+  vis=TODOS.map(x=>{if(!p.length)return [x,TODO.some(([y])=>y.n===x.n)?1:0];if(!p.every(w=>x.k.includes(w)))return [x,0];const n=lim(x.n);return [x,n.startsWith(p[0])?4:n.includes(p[0])?3:1]}).filter(r=>r[1]).sort((a,b)=>b[1]-a[1]).slice(0,40).map(r=>r[0]);
   ul.innerHTML=vis.map((x,i)=>`<li role="option" id="bo${i}" aria-selected="false" data-i="${i}"><i style="${x.c?`--c:${esc(x.c)};`:''}${x.i?`background-image:url('${esc(x.i)}')`:''}"></i><b>${esc(x.n)}${x.s?`<small>${esc(x.s)}</small>`:''}</b><span>${esc(x.t)}</span></li>`).join('');
-  ul.hidden=!vis.length;no.hidden=!!vis.length;no.textContent=vis.length?'':`No encontré «${q.value.trim()}». Prueba con el nombre de un juego, un disfraz o un lugar.`;marca(0)};
- const abre=()=>{if(document.querySelector('dialog[open]'))return;q.value='';lista();bus.showModal();q.focus()};
- const elige=i=>{const x=vis[i];if(!x)return;bus.close();x.go()};
+  ul.hidden=!vis.length;no.hidden=!!vis.length;sug.hidden=!!vis.length;no.textContent=vis.length?'':`No encontré «${q.value.trim()}». Puedes ir directo a:`;marca(0)};
+ const abre=()=>{if(document.querySelector('dialog[open]'))return;q.value='';lista();Capas.abre(bus);q.focus()};
+ const elige=i=>{const x=vis[i];if(!x)return;if(x.u){Capas.va(x.u);return}Capas.luego(x.go);bus.close()};
+ sug.addEventListener('click',e=>{const b=e.target.closest('[data-ir]');if(b){Capas.luego(ve(b.dataset.ir));bus.close()}});
  $('buscar').addEventListener('click',abre);$('busc').addEventListener('click',()=>bus.close());q.addEventListener('input',lista);
  q.addEventListener('keydown',e=>{const n=vis.length;if(e.key==='ArrowDown'&&n){e.preventDefault();marca((sel+1)%n)}else if(e.key==='ArrowUp'&&n){e.preventDefault();marca((sel-1+n)%n)}else if(e.key==='Enter'){e.preventDefault();elige(sel)}else if(e.key==='Escape'){e.preventDefault();bus.close()}});
  ul.addEventListener('click',e=>{const l=e.target.closest('li');if(l)elige(+l.dataset.i)});ul.addEventListener('pointermove',e=>{const l=e.target.closest('li');if(l&&+l.dataset.i!==sel)marca(+l.dataset.i)});

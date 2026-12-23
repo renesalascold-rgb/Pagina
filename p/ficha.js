@@ -28,12 +28,15 @@ const px=$('px'),tel=$('tel');
 if(px&&tel){const dibuja=()=>{const w=px.width=18,h=px.height=12,g=px.getContext('2d'),r=tel.naturalWidth/w;g.drawImage(tel,0,tel.naturalHeight*.12,tel.naturalWidth,h*r,0,0,w,h)};
  tel.complete&&tel.naturalWidth?dibuja():tel.addEventListener('load',dibuja)}
 
-/* Jugar o usar aquí mismo */
+/* Jugar o usar aquí mismo (la ventana está en ventana.js) */
 const vis=$('vis');
-if(vis){const f=$('vfr');
- $('jugar').addEventListener('click',()=>{f.src=vis.dataset.w;vis.showModal();clip?.pause();f.focus()});
- $('vcerrar').addEventListener('click',()=>vis.close());
- vis.addEventListener('close',()=>{f.src='about:blank'})}
+if(vis)$('jugar').addEventListener('click',()=>{Ventana.juega(vis.dataset);clip?.pause()});
+
+/* En iPhone y iPad el APK no sirve: no se ofrece */
+if(/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)){
+ const a=document.querySelector('[data-apk]'),ins=$('instalar');
+ if(a){if(vis)a.remove();else{const p=document.createElement('p');p.className='pronto';p.textContent='Solo para Android';a.replaceWith(p)}}
+ if(ins)ins.hidden=true}
 
 /* Compartir: la hoja del teléfono si existe; si no, copia el enlace */
 const co=$('compartir');co.hidden=false;

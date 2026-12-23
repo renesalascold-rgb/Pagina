@@ -56,13 +56,12 @@
     if (el && !el.closest('#sonido-btn')) tocar(cual(el));
   }, true);
 
-  // Hover solo con mouse (en celular no hay hover)
+  // Hover solo con mouse, y una sola vez por tarjeta para que no canse
   if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
-    let ultimo = null;
+    const ya = new WeakSet();
     addEventListener('pointerover', e => {
-      const el = e.target.closest('.btn, .cov, .pola, .card, nav a');
-      if (el && el !== ultimo) { ultimo = el; tocar('hover'); }
-      if (!el) ultimo = null;
+      const el = e.target.closest('.card');
+      if (el && !ya.has(el)) { ya.add(el); tocar('hover'); }
     }, true);
   }
 
