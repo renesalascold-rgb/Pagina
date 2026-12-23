@@ -101,8 +101,6 @@ input,textarea{accent-color:var(--ink);caret-color:var(--ink)}
 .btns{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .btn small{font-size:.92em;font-weight:500;opacity:.8}
 .btn .dl{margin-right:-4px}
-/* Donde también está «Jugar aquí» no cabe la palabra completa */
-.card:not(.g,.m) .btn:not(.k) .dl{display:none}
 @media(max-width:560px){.btn:not(.k) .dl{display:none}}
 
 /* ===== Menú ===== */
@@ -191,6 +189,8 @@ h1 b{display:inline-block;font-weight:inherit;animation:enfoca .9s var(--ease) b
 .fx-t{grid-area:1/1;margin:0 0 0 -.04em;font-weight:800;font-stretch:75%;text-transform:uppercase;letter-spacing:-.04em;line-height:.84;font-size:clamp(52px,10.4vw,176px);visibility:hidden;text-wrap:balance}
 .fx-t.on{visibility:visible}
 @media(min-width:901px){.concel .fx-t{font-size:clamp(48px,8.2vw,140px)}}
+/* El celular no tapa el nombre ni el resumen */
+@media(min-width:901px) and (max-width:1365px){.fx-cel{height:min(76svh,760px,55vw)}.concel .fx-info p{max-width:30vw}}
 .fx-m{display:inline-block;overflow:hidden;vertical-align:top;padding:.14em .04em .16em;margin:-.14em -.04em -.16em}
 .fx-w{display:inline-block}
 .fx-info p{max-width:58ch;min-height:2.9em;margin-top:16px;font-size:16.5px;line-height:1.45;color:rgba(255,255,255,.88);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
@@ -245,7 +245,7 @@ h2 b{display:inline-block;font-weight:inherit}
 .gp{grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr))}
 /* En pantallas anchas la primera fila se agranda para que nunca quede un hueco al final */
 @media(min-width:1080px){.gp{grid-template-columns:repeat(6,minmax(0,1fr))}.gp .card{grid-column:span 2}.gp .card.m{grid-column:span 3}.gp .card.g{grid-column:1/-1;flex-direction:row}.gp .card.g .cov{flex:1.7}.gp .card.g .bd{padding:20px clamp(16px,3vw,44px);justify-content:flex-end}.gp .card.g .acts{margin-top:8px}.gp .card.g h3{font-size:clamp(36px,4.4vw,68px);font-weight:800;font-stretch:75%;letter-spacing:-.035em;line-height:.92}.gp .card.m .cov{aspect-ratio:16/9}.gp .card.m h3{font-size:32px}}
-.card{position:relative;display:flex;flex-direction:column;padding:8px;border-radius:22px;transition:transform .45s var(--ease),box-shadow .45s var(--ease)}
+.card{container:tarjeta/inline-size;position:relative;display:flex;flex-direction:column;padding:8px;border-radius:22px;transition:transform .45s var(--ease),box-shadow .45s var(--ease)}
 .card>*{position:relative;z-index:1}
 .card::after{content:"";position:absolute;inset:0;z-index:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .35s;background:radial-gradient(380px circle at var(--mx,50%) var(--my,0%),var(--brillo),transparent 62%)}
 @media(hover:hover){.card:hover{transform:perspective(1100px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-4px);box-shadow:inset 0 1px 0 var(--edge),0 0 0 1px var(--rim),0 44px 70px -36px var(--shade)}.card:hover::after{opacity:1}}
@@ -267,9 +267,10 @@ button.cov{cursor:pointer}
 .meta{font-size:14px;color:var(--mute)}
 .d{font-size:15.5px;line-height:1.5;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
 .acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:auto;padding-top:10px}
-@media(min-width:721px) and (max-width:1100px){.acts{gap:6px!important}.acts .btn{padding:0 14px;font-size:14.5px}.acts .tx{padding:0 4px}}
-@media(max-width:560px){.acts{gap:6px}.acts .btn{padding:0 14px;gap:6px;font-size:14.5px}.acts .tx{padding:0 4px}}
-@media(max-width:380px){.acts .btn{padding:0 11px}.acts .tx{padding:0 2px}}
+/* Los botones se ajustan al ancho de su tarjeta, para que «Ver más» no caiga solo en otro renglón */
+@container tarjeta (max-width:500px){.acts .btn:not(.k) .dl{display:none}}
+@container tarjeta (max-width:400px){.acts .btn .dl{margin-right:-1px}.acts{gap:6px}.acts .btn{padding:0 14px;gap:6px;font-size:14.5px}.acts .tx{padding:0 4px}}
+@container tarjeta (max-width:345px){.acts{gap:4px}.acts .btn{padding:0 10px;gap:5px;font-size:14px}.acts .tx{padding:0 2px;font-size:14px}}
 .soon{display:flex;align-items:center;min-height:48px;padding-right:6px;font-size:14.5px;color:var(--mute)}
 
 /* Las tarjetas entran «desempañándose», como un vidrio que se aclara */
@@ -330,7 +331,8 @@ button.cov{cursor:pointer}
 .vid h3{font-weight:800;font-stretch:75%;font-size:clamp(36px,5vw,76px);line-height:.92;letter-spacing:-.03em;text-wrap:balance}
 .vid p{margin-top:12px;color:var(--mute)}
 @media(max-width:820px){.vid{grid-template-columns:minmax(0,1fr)}.vid figcaption{padding:16px 14px 14px}.vid p{margin-top:6px}}
-.polas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(46%,240px),1fr));gap:clamp(8px,1.2vw,14px);margin-top:clamp(12px,1.8vw,22px)}
+.polas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(8px,1.2vw,14px);margin-top:clamp(12px,1.8vw,22px)}
+@media(min-width:1100px){.polas{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .pola{padding:0;border:0;border-radius:18px;overflow:hidden;background:var(--line);cursor:pointer}
 .pola img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;transition:transform .3s var(--ease)}
 @media(hover:hover){.pola:hover img{transform:scale(1.04)}}
@@ -487,7 +489,16 @@ dialog[open]::backdrop{animation:velo .45s ease}
  .fx-info p{min-height:0;margin-top:0;font-size:15.5px}
  .fx-info .btns{flex-wrap:nowrap;margin-top:12px}.fx .dl{display:none}
  section{--sp:56px}
- .sh h2{margin-top:18px;font-size:clamp(48px,20vh,84px)}
+ .sh h2{margin-top:18px;font-size:clamp(48px,20vh,84px)}.sh::before{content:none}
+}
+/* Acostado y angosto: además está la barra de abajo */
+@media(max-height:500px) and (max-width:720px){
+ .hero{padding-top:64px;padding-bottom:84px}
+ h1{font-size:clamp(44px,16vh,64px)}
+ .lead{font-size:14px;line-height:1.25}.baja{display:none}
+ .fx-info{grid-template-columns:auto minmax(0,1fr);gap:0 24px}
+ .fx-t,.concel .fx-t{font-size:clamp(36px,13vh,56px)}
+ .fx-info .btns{gap:6px}.fx-info .btn{padding:0 15px}.fx-mas{padding:0 6px}
 }
 
 /* ===== Modo ligero para celulares: mismo diseño, menos trabajo para el teléfono ===== */
@@ -659,7 +670,7 @@ const JUEGOS=[
  {n:'La taquería 3D',v:1,c:'#dd0077',p:'Web y Android · Three.js · 3D',d:'El puesto de Doña Chela en 3D: mueve la cámara, ve girar el trompo y atiende la fila en las 11 colonias. Contratas taqueros, mejoras el puesto y decides precio y carne.',a:'descargar/apk/LaTaqueria3D.apk',w:'juegos/taqueria-3d/',i:'img/taqueria-3d.webp',m:'clips/taqueria-3d.mp4',b:'El puesto de Doña Chela en 3D: atiende la fila y mejora el puesto en las 11 colonias.',q:'tacos taquero comida cocina negocio pastor'}
 ];
 const APPS=[
- {n:'Teixnematli',v:4,c:'#1d4ed8',k:'estudio',p:'Android',s:'En prueba en Google Play',d:'Apuntes conectados por materia, como un mapa: notas enlazadas, imágenes y tarjetas de repaso.',w:'teixnematli/index.html',i:'img/teixnematli.webp',g:'img/teixnematli-ancha.webp',t:['Una materia como mapa de planetas: cada nota es un planeta conectado','Repaso con preguntas de opción múltiple','La lista de materias, con cuántas tarjetas faltan por repasar'],q:'notas escuela estudiar tareas flashcards'},
+ {n:'Teixnematli',v:4,c:'#1d4ed8',k:'estudio',p:'Android',s:'En prueba en Google Play',d:'Apuntes conectados por materia, como un mapa: notas enlazadas, imágenes y tarjetas de repaso.',b:'Apuntes conectados como un mapa, con imágenes y tarjetas de repaso.',w:'teixnematli/index.html',i:'img/teixnematli.webp',g:'img/teixnematli-ancha.webp',t:['Una materia como mapa de planetas: cada nota es un planeta conectado','Repaso con preguntas de opción múltiple','La lista de materias, con cuántas tarjetas faltan por repasar'],q:'notas escuela estudiar tareas flashcards'},
  {n:'Amoxcalli',c:'#7b5cff',k:'estudio',p:'Android',d:'«Casa de los libros» en náhuatl. Tu biblioteca de EPUB, PDF y videos, sin anuncios ni cuentas: pasas página con las teclas de volumen, eliges el estilo del cambio de hoja (deslizar, hoja que gira o fundido), lees PDF página por página y la portada crece hasta volverse el libro.',i:'img/amoxcalli.webp',il:1,b:'Tu biblioteca de EPUB, PDF y videos, sin anuncios ni cuentas.',t:['Tu biblioteca como planetas: PDF, EPUB, presentaciones y videos','La lista de libros con sus portadas y filtros','Los ajustes de lectura, con las teclas de volumen para pasar página'],q:'libros leer lector lectura ebook'},
  {n:'Memo',c:'#e63946',k:'musica',p:'Web y Android',d:'Memoriza letras de canciones con repaso activo: oculta palabras, deja solo las primeras letras, tarjetas de repaso y modo escenario. Ahora con look de escenario retro, 4 minijuegos de memoria (Arma el verso, Memorama, Palabra perdida y Ordena las líneas), XP y niveles de Aficionado a Leyenda, y un widget con tu verso del día.',a:'descargar/apk/Memo.apk',w:'apps/memo/',i:'img/memo-portada.webp',il:1,b:'Memoriza letras de canciones con repaso activo, modo escenario y 4 minijuegos.',t:['La letra de «Las mañanitas» con palabras ocultas para repasar','Los cuatro minijuegos de memoria','El modo escenario, con la letra en grande'],q:'cantar cantante memorizar letra'},
  {n:'Cuicacalli',c:'#ff7a00',k:'musica',p:'Android',d:'«Casa del canto» en náhuatl. Tu música sin anuncios ni internet: carpetas y playlists, letras sincronizadas, ecualizador y temporizador. Personalízala a tu gusto: temas con nombres en náhuatl, color libre, fondo vivo con la portada o una foto tuya, y portadas como disco que gira.',a:'descargar/apk/Cuicacalli.apk',i:'img/cuicacalli.webp',il:1,b:'Tu música sin anuncios ni internet, con letras sincronizadas y ecualizador.',q:'reproductor mp3 canciones escuchar'},
@@ -668,7 +679,7 @@ const APPS=[
  {n:'Rep',c:'#2a9d4b',k:'vida',p:'Web y Android',d:'Registra tus rutinas de calistenia y gym: más de 120 ejercicios animados, con las máquinas más usadas del gimnasio.',w:'apps/rep/',i:'img/rep.webp',a:'descargar/apk/Rep.apk',b:'Registra tus rutinas de calistenia y gym, con más de 120 ejercicios animados.',t:['La pantalla de hoy: tu rutina, tu racha y tu semana','Una rutina lista, con sus ejercicios, series y repeticiones'],q:'ejercicio gimnasio entrenar pesas deporte'},
  {n:'Ahorro a golpes',c:'#ffb703',k:'vida',p:'Web',d:'Tus metas de ahorro son villanos de cómic: véncelos con XP, rachas y notificaciones.',w:'apps/ahorro-a-golpes/',i:'img/ahorro.webp',t:['Tu primera meta convertida en villano','Un abono, que le pega al villano','La misión del día y los atajos para crear metas'],q:'dinero ahorrar finanzas guardar'},
  {n:'Costup',c:'#ff4fa3',k:'taller',p:'Android · Sin internet',d:'Aprende costura: tutoriales, moldes según tus medidas, perfiles de medidas y trucos. Más de 50 diseños de mujer y hombre.',a:'descargar/apk/Costup.apk',i:'img/costup.webp',il:1,b:'Aprende costura: tutoriales, trucos y moldes según tus medidas.',q:'coser ropa vestido patrones'},
- {n:'HerreroApp',v:5,c:'#455a64',k:'taller',p:'Android',d:'Diseña tus propios muebles y estructuras de herrería minimalistas, con planos y cortes.',a:'descargar/apk/HerreroApp.apk',i:'img/herreroapp.webp',q:'herreria muebles soldar metal mesa planos'},
+ {n:'HerreroApp',v:5,c:'#455a64',k:'taller',p:'Android',d:'Diseña tus propios muebles y estructuras de herrería minimalistas, con planos y cortes.',b:'Diseña muebles y estructuras de herrería, con planos y cortes.',a:'descargar/apk/HerreroApp.apk',i:'img/herreroapp.webp',q:'herreria muebles soldar metal mesa planos'},
  {n:'FotoShow',c:'#00a6c8',k:'foto',p:'Android',d:'Presenta tus fotos solas en el celular y ponles globos de cómic editables.',a:'descargar/apk/FotoShow.apk',i:'img/fotoshow.webp',il:1,q:'presentacion diapositivas globos comic'}
 ];
 
