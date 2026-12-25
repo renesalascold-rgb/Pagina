@@ -41,10 +41,10 @@ En vivo: https://renesalascold-rgb.github.io/Pagina/
 1. Abre `index.html` y busca `EDITA AQUÍ`.
 2. Copia un renglón de `JUEGOS` o de `APPS` y cambia los datos. `d` es la descripción completa, que sale en su ficha, y `b` un resumen
    de hasta 90 letras para la tarjeta y la vitrina.
-3. Si corre en el navegador, pon en `w` su carpeta (por ejemplo `apps/memo/`): sale el botón para abrirlo en una ventana.
+3. Si corre en el navegador, pon en `w` su carpeta (por ejemplo `apps/rep/`): sale el botón para abrirlo en una ventana.
    Si es un juego que se ve mejor con el celular acostado, agrega `h:1`: sale el aviso de girarlo.
 4. Si tiene APK, guárdalo en `descargar/apk/` y pon su ruta en `a`: sale el botón «Descargar APK» con su peso.
-5. Si tienes una captura, guárdala en `img/` y pon su ruta en `i` (por ejemplo `img/memo.webp`): las horizontales se muestran completas
+5. Si tienes una captura, guárdala en `img/` y pon su ruta en `i` (por ejemplo `img/rep.webp`): las horizontales se muestran completas
    y las verticales como un celular. Si la captura es de celular y tienes una ancha, ponla en `g` para la vitrina.
    Si es una ilustración y no una captura, agrega `il:1` para que la página no diga que es una captura.
    Para que salga en la vitrina, agrega `v` con su lugar (`v:6`).
@@ -68,16 +68,8 @@ versión, así el enlace nunca cambia. Para actualizar una app, baja el APK del 
 
 | Archivo | Repo | Versión |
 | --- | --- | --- |
-| `UltimaFogata.apk` | `UltimaFogata` | v1.20 |
 | `LaTaqueria3D.apk` | `LaTaqueria` (Release `3d-…`) | 3d-v1.11 |
-| `Linaje.apk` | `Linaje` | v1.17 |
-| `Memo.apk` | `Memo-` | v1.7 |
-| `Cuicacalli.apk` | `Music` | build-7 |
-| `Arco.apk` | `Arco` | v1.11 |
 | `Rep.apk` | `Ejercicio` | v1.28 |
-| `Costup.apk` | `costuapp` | v1.9 |
-| `HerreroApp.apk` | `HerreroApp` | v1.41 |
-| `FotoShow.apk` | `FotoShow` | v1.3 |
 
 GitHub no acepta archivos de más de 100 MB, y cada versión nueva se queda en el historial del repo.
 
@@ -106,11 +98,8 @@ No se descargan hasta que alguien les da reproducir.
 
 ## Capturas de las portadas
 
-Las de los juegos y las de Teixnematli, Arco, Rep, Ahorro a golpes y HerreroApp son capturas reales.
-Las de Memo, Amoxcalli, Cuicacalli, Grabadora, Costup y FotoShow son ilustraciones (`il:1`). Memo y Amoxcalli llevan enfrente
-su primera pantalla real. **A Cuicacalli, Grabadora, Costup y FotoShow les faltan pantallas reales:** tómalas en tu celular y agrégalas con `t`.
+Las de La taquería 3D, Teixnematli y Rep son capturas reales. La de Grabadora es una ilustración (`il:1`): **le faltan pantallas reales**.
 
-Las pantallas de `img/apps/` se tomaron con contenido de ejemplo: «Las mañanitas» en Memo y dos libros de dominio público en Amoxcalli.
 Si un proyecto cambia de aspecto, vuelve a tomar la captura y reemplaza el archivo con el mismo nombre.
 
 ## Verla en internet (GitHub Pages)
@@ -128,17 +117,11 @@ En la página se abre como las demás, con el botón «Usar aquí» de su tarjet
 
 | Carpeta | De dónde sale |
 | --- | --- |
-| `juegos/linaje/`, `juegos/ultima-fogata/` | Exportación web de Godot de los repos `Linaje` y `UltimaFogata` (preset «Web», sin hilos) |
 | `juegos/taqueria/` | La taquería 2D ya no existe: esta carpeta solo manda los enlaces viejos a la 3D |
-| `juegos/motor/` | El motor de Godot 4.8 para web, compartido por los juegos de Godot |
-| `juegos/ha-lugar/` | Copia del repo `ha-lugar` (sin `arte/` ni `pruebas/`). En `js/config.js`, `PUBLICO` apunta a esta página |
-| `apps/memo/`, `apps/arco/`, `apps/rep/` | Copia de la carpeta `www/` de `Memo-`, `Arco` y `Ejercicio` |
-| `apps/ahorro-a-golpes/` | Copia del `index.html` de `ahorro-a-golpes` |
+| `apps/rep/` | Copia de la carpeta `www/` de `Ejercicio` |
+| `juegos/taqueria-3d/` | Copia de `web3d/` de `LaTaqueria` |
 
-Cuando uno cambie, vuelve a copiar su carpeta. Para los juegos de Godot: Proyecto > Exportar > Web, y de lo exportado copia
-`index.pck` sobre el `.pck` de su carpeta (por ejemplo `juegos/linaje/linaje.pck`) y actualiza su tamaño en `fileSizes`,
-dentro del `index.html` de esa carpeta.
-Si cambias de versión de Godot, también hay que cambiar `juegos/motor/`.
+Cuando uno cambie, vuelve a copiar su carpeta.
 
 ## Ko-fi
 

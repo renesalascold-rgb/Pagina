@@ -2,7 +2,7 @@
    y los íconos en PNG a partir de icono.svg. Necesita Playwright.
    Uso, desde la carpeta de la página:
      python3 -m http.server 8123            (en otra terminal)
-     node herramientas/portadas.mjs         (todas)   o   node herramientas/portadas.mjs linaje
+     node herramientas/portadas.mjs         (todas)   o   node herramientas/portadas.mjs rep
      node herramientas/fichas.mjs           (para que las fichas usen la imagen nueva) */
 import {createRequire} from 'node:module';
 import {readdirSync,readFileSync} from 'node:fs';

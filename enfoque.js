@@ -6,7 +6,7 @@
    Sin WebGL2 deja una imagen normal, así que la página se ve bien igual.
 
    Uso:  const e = Enfoque(document.querySelector('canvas'));
-         e.pon({img:'img/linaje.webp', clip:'clips/linaje.mp4'});  e.nivel(5);  e.lente(1);  */
+         e.pon({img:'img/taqueria-3d.webp', clip:'clips/taqueria-3d.mp4'});  e.nivel(5);  e.lente(1);  */
 window.Enfoque = (lienzo, { calma = false } = {}) => {
   const VERT = `#version 300 es
 in vec2 a;void main(){gl_Position=vec4(a,0.,1.);}`;

@@ -573,7 +573,7 @@ dialog[open]::backdrop{animation:velo .45s ease}
 <main>
 <section id="juegos">
  <div class="wrap">
-  <div class="sh" id="sh-j"><h2>Juegos</h2><p>Pixel art, Godot, 3D y muchas ideas. Todos se juegan aquí mismo y varios se descargan para Android.</p></div>
+  <div class="sh" id="sh-j"><h2>Juegos</h2><p>Juégalo aquí mismo o descárgalo para Android.</p></div>
   <div class="grid gp" id="lj-play"></div>
   <h3 class="sub" id="lj-sub">En diseño</h3>
   <ul class="ideas" id="lj-idea"></ul>
@@ -641,7 +641,7 @@ dialog[open]::backdrop{animation:velo .45s ease}
  </div>
 </section>
 </main>
-<footer><div class="wrap"><!-- FICHAS:inicio (lo escribe herramientas/fichas.mjs) --><div class="indice"><div><h2>Juegos</h2><a href="p/ultima-fogata/">Última Fogata</a><a href="p/ha-lugar/">Ha lugar</a><a href="p/linaje/">Linaje</a><a href="p/casi-nada/">Casi nada</a><a href="p/la-taqueria-3d/">La taquería 3D</a></div><div><h2>Apps</h2><a href="p/teixnematli/">Teixnematli</a><a href="p/amoxcalli/">Amoxcalli</a><a href="p/memo/">Memo</a><a href="p/cuicacalli/">Cuicacalli</a><a href="p/arco/">Arco</a><a href="p/grabadora-con-teleprompter/">Grabadora con teleprompter</a><a href="p/rep/">Rep</a><a href="p/ahorro-a-golpes/">Ahorro a golpes</a><a href="p/costup/">Costup</a><a href="p/herreroapp/">HerreroApp</a><a href="p/fotoshow/">FotoShow</a></div></div><!-- FICHAS:fin -->
+<footer><div class="wrap"><!-- FICHAS:inicio (lo escribe herramientas/fichas.mjs) --><div class="indice"><div><h2>Juegos</h2><a href="p/la-taqueria-3d/">La taquería 3D</a></div><div><h2>Apps</h2><a href="p/teixnematli/">Teixnematli</a><a href="p/grabadora-con-teleprompter/">Grabadora con teleprompter</a><a href="p/rep/">Rep</a></div></div><!-- FICHAS:fin -->
 <p class="fnom" aria-hidden="true">René Salas</p><div class="fpie"><span>René Salas, Ciudad de México. Página, apps y juegos hechos con IA.</span><a class="btn" href="#top">Volver arriba</a></div></div></footer>
 
 <dialog class="vis glass" id="vis" aria-labelledby="vt"><div class="vbar"><h2 id="vt"></h2><button type="button" class="btn" id="vfull"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Pantalla completa</span></button><button type="button" class="btn k" id="vcerrar">Cerrar</button></div><div class="vgira" id="vgira" hidden><p>Gira tu celular para verlo más grande.</p><button type="button" class="btn ic" id="vgirax" aria-label="Quitar aviso"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div></dialog>
@@ -677,24 +677,12 @@ dialog[open]::backdrop{animation:velo .45s ease}
    q = otras palabras con las que alguien lo buscaría (opcional), para el buscador.
    Al terminar corre  node herramientas/fichas.mjs  (escribe las fichas, los enlaces y el peso de los APK). */
 const JUEGOS=[
- {n:'Última Fogata',v:2,c:'#ff7a00',p:'Web y Android · Godot',d:'Supervivencia zombie en pixel art: juntas recursos, construyes tu refugio y lo defiendes de noche. Armas que se rompen, objetos escondidos al azar, perks y multijugador en red local y por internet.',a:'descargar/apk/UltimaFogata.apk',w:'juegos/ultima-fogata/',i:'img/ultima-fogata.webp',m:'clips/ultima-fogata.mp4',h:1,b:'Supervivencia zombie en pixel art: juntas recursos, construyes tu refugio y lo defiendes.',q:'zombies terror sobrevivir apocalipsis multijugador'},
- {n:'Ha lugar',c:'#1d4ed8',p:'Web · Android y PC',d:'Duelo de preguntas reales de Derecho en un juzgado, con un profesor como host. Pixel art, power-ups y humor mexicano: divertido pero educativo.',w:'juegos/ha-lugar/',i:'img/ha-lugar.webp',m:'clips/ha-lugar.mp4',b:'Duelo de preguntas reales de Derecho en un juzgado, con humor mexicano.',q:'abogado leyes trivia estudiar'},
- {n:'Linaje',v:3,c:'#2a9d4b',p:'Web y Android · Godot',d:'Evolución de especies en pixel art: empiezas como célula en el mar y llegas a la tierra, la tribu, las naciones y el espacio. Lo que haces decide en qué te conviertes. Versión 0.8: el espacio trae guías, minijuegos y regatear en el mercado.',a:'descargar/apk/Linaje.apk',w:'juegos/linaje/',i:'img/linaje.webp',m:'clips/linaje.mp4',h:1,b:'De célula en el mar hasta el espacio: lo que haces decide en qué te conviertes.',q:'evolucion animales vida'},
- {n:'Casi nada',c:'#33553d',p:'Web · Pixel art · Historia',d:'Una historia corta y grotesca sobre la soledad en el trabajo. Decides una sola vez cómo vivir: ser de piedra, tenerlo todo o casi nada. Después solo vives noventa días: caminas, contestas correos, haces mole con tu mamá. Al final ves en cámara rápida las otras dos vidas.',w:'juegos/casi-nada/',i:'img/casi-nada.webp',m:'clips/casi-nada.mp4',b:'Historia corta y grotesca sobre la soledad en el trabajo. Decides una sola vez cómo vivir.',q:'terror cuento narrativa oficina'},
  {n:'La taquería 3D',v:1,c:'#dd0077',p:'Web y Android · Three.js · 3D',d:'El puesto de Doña Chela en 3D: mueve la cámara, ve girar el trompo y atiende la fila en las 11 colonias. Contratas taqueros, mejoras el puesto y decides precio y carne.',a:'descargar/apk/LaTaqueria3D.apk',w:'juegos/taqueria-3d/',i:'img/taqueria-3d.webp',m:'clips/taqueria-3d.mp4',b:'El puesto de Doña Chela en 3D: atiende la fila y mejora el puesto en las 11 colonias.',q:'tacos taquero comida cocina negocio pastor'}
 ];
 const APPS=[
- {n:'Teixnematli',v:4,c:'#1d4ed8',k:'estudio',p:'Android',s:'En prueba en Google Play',d:'Apuntes conectados por materia, como un mapa: notas enlazadas, imágenes y tarjetas de repaso.',b:'Apuntes conectados como un mapa, con imágenes y tarjetas de repaso.',w:'teixnematli/index.html',i:'img/teixnematli.webp',g:'img/teixnematli-ancha.webp',t:['Una materia como mapa de planetas: cada nota es un planeta conectado','Repaso con preguntas de opción múltiple','La lista de materias, con cuántas tarjetas faltan por repasar'],q:'notas escuela estudiar tareas flashcards'},
- {n:'Amoxcalli',c:'#7b5cff',k:'estudio',p:'Android',d:'«Casa de los libros» en náhuatl. Tu biblioteca de EPUB, PDF y videos, sin anuncios ni cuentas: pasas página con las teclas de volumen, eliges el estilo del cambio de hoja (deslizar, hoja que gira o fundido), lees PDF página por página y la portada crece hasta volverse el libro.',i:'img/amoxcalli.webp',il:1,b:'Tu biblioteca de EPUB, PDF y videos, sin anuncios ni cuentas.',t:['Tu biblioteca como planetas: PDF, EPUB, presentaciones y videos','La lista de libros con sus portadas y filtros','Los ajustes de lectura, con las teclas de volumen para pasar página'],q:'libros leer lector lectura ebook'},
- {n:'Memo',c:'#e63946',k:'musica',p:'Web y Android',d:'Memoriza letras de canciones con repaso activo: oculta palabras, deja solo las primeras letras, tarjetas de repaso y modo escenario. Ahora con look de escenario retro, 4 minijuegos de memoria (Arma el verso, Memorama, Palabra perdida y Ordena las líneas), XP y niveles de Aficionado a Leyenda, y un widget con tu verso del día.',a:'descargar/apk/Memo.apk',w:'apps/memo/',i:'img/memo-portada.webp',il:1,b:'Memoriza letras de canciones con repaso activo, modo escenario y 4 minijuegos.',t:['La letra de «Las mañanitas» con palabras ocultas para repasar','Los cuatro minijuegos de memoria','El modo escenario, con la letra en grande'],q:'cantar cantante memorizar letra'},
- {n:'Cuicacalli',c:'#ff7a00',k:'musica',p:'Android',d:'«Casa del canto» en náhuatl. Tu música sin anuncios ni internet: carpetas y playlists, letras sincronizadas, ecualizador y temporizador. Personalízala a tu gusto: temas con nombres en náhuatl, color libre, fondo vivo con la portada o una foto tuya, y portadas como disco que gira.',a:'descargar/apk/Cuicacalli.apk',i:'img/cuicacalli.webp',il:1,b:'Tu música sin anuncios ni internet, con letras sincronizadas y ecualizador.',q:'reproductor mp3 canciones escuchar'},
- {n:'Arco',c:'#8a4b2a',k:'musica',p:'Web y Android',d:'Aprende violín: lecciones, afinador, metrónomo y práctica con el micrófono.',a:'descargar/apk/Arco.apk',w:'apps/arco/',i:'img/arco.webp',t:['Una lección ilustrada: las partes del violín y del arco','El afinador, que escucha tu violín','El repertorio, de Estrellita a Cielito lindo'],q:'tocar instrumento cuerdas clases'},
+ {n:'Teixnematli',v:2,c:'#1d4ed8',k:'estudio',p:'Android',s:'En prueba en Google Play',d:'Apuntes conectados por materia, como un mapa: notas enlazadas, imágenes y tarjetas de repaso.',b:'Apuntes conectados como un mapa, con imágenes y tarjetas de repaso.',w:'teixnematli/index.html',i:'img/teixnematli.webp',g:'img/teixnematli-ancha.webp',t:['Una materia como mapa de planetas: cada nota es un planeta conectado','Repaso con preguntas de opción múltiple','La lista de materias, con cuántas tarjetas faltan por repasar'],q:'notas escuela estudiar tareas flashcards'},
  {n:'Grabadora con teleprompter',c:'#c1121f',k:'musica',p:'Linux y Android',d:'Graba leyendo tu guion en un teleprompter y mejora las frecuencias de tu voz.',i:'img/grabadora.webp',il:1,q:'grabar voz guion microfono podcast'},
- {n:'Rep',c:'#2a9d4b',k:'vida',p:'Web y Android',d:'Registra tus rutinas de calistenia y gym: más de 120 ejercicios animados, con las máquinas más usadas del gimnasio.',w:'apps/rep/',i:'img/rep.webp',a:'descargar/apk/Rep.apk',b:'Registra tus rutinas de calistenia y gym, con más de 120 ejercicios animados.',t:['La pantalla de hoy: tu rutina, tu racha y tu semana','Una rutina lista, con sus ejercicios, series y repeticiones'],q:'ejercicio gimnasio entrenar pesas deporte'},
- {n:'Ahorro a golpes',c:'#ffb703',k:'vida',p:'Web',d:'Tus metas de ahorro son villanos de cómic: véncelos con XP, rachas y notificaciones.',w:'apps/ahorro-a-golpes/',i:'img/ahorro.webp',t:['Tu primera meta convertida en villano','Un abono, que le pega al villano','La misión del día y los atajos para crear metas'],q:'dinero ahorrar finanzas guardar'},
- {n:'Costup',c:'#ff4fa3',k:'taller',p:'Android · Sin internet',d:'Aprende costura: tutoriales, moldes según tus medidas, perfiles de medidas y trucos. Más de 50 diseños de mujer y hombre.',a:'descargar/apk/Costup.apk',i:'img/costup.webp',il:1,b:'Aprende costura: tutoriales, trucos y moldes según tus medidas.',q:'coser ropa vestido patrones'},
- {n:'HerreroApp',v:5,c:'#455a64',k:'taller',p:'Android',d:'Diseña tus propios muebles y estructuras de herrería minimalistas, con planos y cortes.',b:'Diseña muebles y estructuras de herrería, con planos y cortes.',a:'descargar/apk/HerreroApp.apk',i:'img/herreroapp.webp',q:'herreria muebles soldar metal mesa planos'},
- {n:'FotoShow',c:'#00a6c8',k:'foto',p:'Android',d:'Presenta tus fotos solas en el celular y ponles globos de cómic editables.',a:'descargar/apk/FotoShow.apk',i:'img/fotoshow.webp',il:1,q:'presentacion diapositivas globos comic'}
+ {n:'Rep',c:'#2a9d4b',k:'vida',p:'Web y Android',d:'Registra tus rutinas de calistenia y gym: más de 120 ejercicios animados, con las máquinas más usadas del gimnasio.',w:'apps/rep/',i:'img/rep.webp',a:'descargar/apk/Rep.apk',b:'Registra tus rutinas de calistenia y gym, con más de 120 ejercicios animados.',t:['La pantalla de hoy: tu rutina, tu racha y tu semana','Una rutina lista, con sus ejercicios, series y repeticiones'],q:'ejercicio gimnasio entrenar pesas deporte'}
 ];
 
 /* Tus fotos. FOTOS sale en la tira de «Fotografía»: un cuadro por álbum.
@@ -779,7 +767,7 @@ const MUSICA_FOTOS=[
  {f:'fotos/en-vivo-4.webp',t:'Cantante con sombrero extiende la mano hacia el público'},
 ];
 /* ===== FIN DE LO EDITABLE ===== */
-/* PESOS:inicio (lo escribe herramientas/fichas.mjs) */const PESOS={"descargar/apk/UltimaFogata.apk":"26.7 MB","descargar/apk/Linaje.apk":"27.7 MB","descargar/apk/LaTaqueria3D.apk":"5.8 MB","descargar/apk/Memo.apk":"4.6 MB","descargar/apk/Cuicacalli.apk":"2.5 MB","descargar/apk/Arco.apk":"10.5 MB","descargar/apk/Rep.apk":"8.9 MB","descargar/apk/Costup.apk":"11.7 MB","descargar/apk/HerreroApp.apk":"23.7 MB","descargar/apk/FotoShow.apk":"10.1 MB"};/* PESOS:fin */
+/* PESOS:inicio (lo escribe herramientas/fichas.mjs) */const PESOS={"descargar/apk/LaTaqueria3D.apk":"5.8 MB","descargar/apk/Rep.apk":"8.9 MB"};/* PESOS:fin */
 
 const K={estudio:'Estudio',musica:'Música',vida:'Día a día',taller:'Taller',foto:'Foto'};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
@@ -791,7 +779,7 @@ const TODO=[...JUEGOS.map(x=>[x,1]),...APPS.map(x=>[x,0])];
 const G=window.gsap&&window.ScrollTrigger?gsap:null;if(G)G.registerPlugin(ScrollTrigger);
 const chico=matchMedia('(max-width:900px)');
 const WA='https://wa.me/525658105056?text=';
-/* Dirección de la ficha de cada proyecto: p/ultima-fogata/ (las crea herramientas/fichas.mjs) */
+/* Dirección de la ficha de cada proyecto: p/rep/ (las crea herramientas/fichas.mjs) */
 const slug=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const lee=k=>{try{return localStorage.getItem(k)}catch(e){return null}},guarda=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
 /* Clips: no se bajan si el teléfono ahorra datos, si pidió menos movimiento o si los pausaron con el botón */
@@ -844,7 +832,7 @@ $('la').innerHTML=APPS.map(card(0)).join('');
 /* La primera fila se agranda según cuántas tarjetas hay, para que la última no quede con huecos */
 const acomoda=el=>{const v=[...el.children].filter(c=>!c.hidden),r=v.length%3;v.forEach((c,i)=>{c.classList.toggle('g',r===1&&i===0);c.classList.toggle('m',r===2&&i<2);c.classList.toggle('i',v.length%2===1&&i===0)})};
 acomoda($('lj-play'));acomoda($('la'));
-$('sh-j').dataset.n=`${JUEGOS.length} juegos`;$('sh-a').dataset.n=`${APPS.length} apps`;
+$('sh-j').dataset.n=`${JUEGOS.length} ${JUEGOS.length===1?'juego':'juegos'}`;$('sh-a').dataset.n=`${APPS.length} ${APPS.length===1?'app':'apps'}`;
 /* Al abrir una ficha, la captura de esa tarjeta es la que viaja a la otra página */
 {const limpia=()=>{document.querySelectorAll('.cov').forEach(c=>{c.style.viewTransitionName=''});$('lienzo').style.viewTransitionName=''};
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="p/"]');if(!a)return;limpia();const t=a.closest('.card')?.querySelector('.cov')||(a.closest('.fx')?$('lienzo'):null);if(t)t.style.viewTransitionName='portada'});
@@ -1127,7 +1115,7 @@ if(MUSICA_FOTOS.length){const p=$('polas');p.hidden=false;p.innerHTML=MUSICA_FOT
 /* ---- Si llegaron con un enlace a una sección (por ejemplo #apps), ir ahí ya con todo dibujado.
         Los enlaces viejos a secciones que ya no existen llevan a la más cercana. ---- */
 const VIEJOS={'#sopren':'#musica','#teixnematli':'#apps','#probar':'#apps','#origen':'#top','#la-taqueria':'#la-taqueria-3d'};
-/* #ultima-fogata lleva a la tarjeta de ese proyecto */
+/* #rep lleva a la tarjeta de ese proyecto */
 document.querySelectorAll('.card').forEach(c=>{const id=slug(TODO[c.dataset.p][0].n);if(!document.getElementById(id)&&!VIEJOS['#'+id])c.id=id});
 if(location.hash.length>1){let t=null,toco=0;try{t=document.querySelector(VIEJOS[location.hash]||location.hash)}catch(e){}
  if(t){let yo=-1;const ir=()=>{if(toco)return;t.scrollIntoView({behavior:'instant'});yo=scrollY};['wheel','touchstart','keydown','pointerdown'].forEach(e=>addEventListener(e,()=>{toco=1},{once:true,passive:true}));
