@@ -829,6 +829,8 @@ $('lj-play').innerHTML=jugables.map(card(1)).join('');
 $('lj-idea').innerHTML=ideas.map(x=>`<li${x.i?' class="con"':''}>${x.i?`<img src="${esc(x.i)}" alt="" loading="lazy" decoding="async">`:''}<strong>${esc(x.n)}</strong><p>${esc(x.d)}</p><span>${esc(x.p)}</span></li>`).join('');
 $('lj-idea').hidden=$('lj-sub').hidden=!ideas.length;
 $('la').innerHTML=APPS.map(card(0)).join('');
+/* Un filtro sin apps no se muestra */
+[...$('filt').children].forEach(b=>{b.hidden=!!b.dataset.f&&!APPS.some(x=>x.k===b.dataset.f)});
 /* La primera fila se agranda según cuántas tarjetas hay, para que la última no quede con huecos */
 const acomoda=el=>{const v=[...el.children].filter(c=>!c.hidden),r=v.length%3;v.forEach((c,i)=>{c.classList.toggle('g',r===1&&i===0);c.classList.toggle('m',r===2&&i<2);c.classList.toggle('i',v.length%2===1&&i===0)})};
 acomoda($('lj-play'));acomoda($('la'));
